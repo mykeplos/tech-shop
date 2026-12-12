@@ -132,7 +132,7 @@ function GuideContent({ guide }: GuideContentProps) {
                   amount={0.3}
                   className="flex flex-col gap-4 rounded-card border border-bone/10 glass p-6 transition-[border-color] duration-300 hover:border-red/40"
                 >
-                  <h3 className="font-display text-2xl leading-none tracking-wide text-bone uppercase">{spec.name}</h3>
+                  <h3 className="text-xl leading-tight font-semibold text-bone">{spec.name}</h3>
                   <div>
                     <p className="mb-1 text-xs font-semibold font-mono tracking-[0.15em] text-bone/60 uppercase">Qué es</p>
                     <p className="text-sm text-bone/70">{spec.what}</p>

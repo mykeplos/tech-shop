@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import { placeholderImage } from '../../lib/placeholderImage'
 import type { Guide } from '../../types/guide'
+import { FallbackImage } from './FallbackImage'
 
 type GuideCardProps = {
   guide: Guide
@@ -12,6 +13,8 @@ type GuideCardProps = {
 const EASE = [0.22, 1, 0.36, 1] as const
 const TILT_DEG = 6
 const SPRING = { stiffness: 220, damping: 22, mass: 0.5 }
+const IMAGE_HOVER =
+  'transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100'
 
 export function GuideCard({ guide, index }: GuideCardProps) {
   const ref = useRef<HTMLElement>(null)
@@ -60,18 +63,20 @@ export function GuideCard({ guide, index }: GuideCardProps) {
       />
 
       <div className="relative aspect-[300/220] overflow-hidden bg-charcoal-700/60">
+        <FallbackImage
+          src={`/guides/${slug}.webp`}
+          fallbackSrc={placeholderImage(icon)}
+          alt=""
+          loading="lazy"
+          className={`size-full object-cover ${IMAGE_HOVER}`}
+          fallbackClassName={`size-full object-contain p-6 ${IMAGE_HOVER}`}
+        />
         <span
           aria-hidden="true"
-          className="absolute top-4 left-5 font-display text-5xl leading-none text-bone/10"
+          className="absolute top-3 left-3 rounded-lg bg-charcoal/70 px-2.5 py-1 font-display text-2xl leading-none text-bone/70"
         >
           {String(index + 1).padStart(2, '0')}
         </span>
-        <img
-          src={placeholderImage(icon)}
-          alt=""
-          loading="lazy"
-          className="size-full object-contain p-6 transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-        />
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-6">
@@ -85,13 +90,13 @@ export function GuideCard({ guide, index }: GuideCardProps) {
           </svg>
           Guía de compra
         </p>
-        <h3 className="font-display text-3xl leading-none tracking-wide text-bone uppercase">
+        <h3 className="text-2xl leading-tight font-semibold text-bone">
           <Link to={`/guias/${slug}`} className="after:absolute after:inset-0 after:z-30 focus-visible:outline-none">
             {name}
           </Link>
         </h3>
-        <p className="text-sm text-bone/60">{summary}</p>
-        <span className="mt-auto flex items-center gap-2 pt-3 text-sm font-semibold tracking-wide text-bone uppercase">
+        <p className="max-w-prose text-base leading-body text-bone/70">{summary}</p>
+        <span className="mt-auto flex items-center gap-2 pt-3 text-base font-semibold text-bone">
           Ver guía
           <svg
             viewBox="0 0 20 20"

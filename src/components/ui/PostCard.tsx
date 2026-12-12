@@ -67,7 +67,7 @@ export function PostCard({ post, featured = false }: PostCardProps) {
 
         <h3
           className={`leading-tight text-bone ${
-            featured ? 'font-display text-3xl uppercase md:text-5xl lg:text-6xl' : 'text-lg font-semibold'
+            featured ? 'text-2xl font-semibold md:text-4xl' : 'text-xl font-semibold'
           }`}
         >
           <a href={`#${id}`} className="after:absolute after:inset-0 focus-visible:outline-none">
@@ -75,7 +75,9 @@ export function PostCard({ post, featured = false }: PostCardProps) {
           </a>
         </h3>
 
-        <p className={`text-bone/60 ${featured ? 'max-w-xl text-base md:text-lg' : 'text-sm'}`}>{excerpt}</p>
+        <p className={`max-w-prose leading-body text-bone/70 ${featured ? 'text-base md:text-lg' : 'text-base'}`}>
+          {excerpt}
+        </p>
 
         <div className="mt-auto pt-3">
           <span
@@ -86,7 +88,7 @@ export function PostCard({ post, featured = false }: PostCardProps) {
             <time dateTime={date} className="font-mono text-xs text-bone/70">
               {formatDate(date)}
             </time>
-            <span className="flex items-center gap-2 font-semibold tracking-wide text-bone uppercase">
+            <span className="flex items-center gap-2 text-base font-semibold text-bone">
               Leer
               <svg
                 viewBox="0 0 20 20"

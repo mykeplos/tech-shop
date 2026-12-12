@@ -114,10 +114,10 @@ export function Contact() {
               </label>
 
               <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
-                <p className="text-sm text-bone/60">Se abrirá tu app de correo con tu mensaje.</p>
+                <p className="text-base leading-body text-bone/70">Se abrirá tu app de correo con tu mensaje.</p>
                 <button
                   type="submit"
-                  className="shrink-0 rounded-full bg-red px-8 py-3.5 text-sm font-semibold tracking-wide text-bone uppercase shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-[background-color,transform] duration-300 hover:bg-red-600 active:scale-95"
+                  className="shrink-0 rounded-full bg-red px-8 py-3.5 text-base font-semibold text-bone shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-[background-color,transform] duration-300 hover:bg-red-600 active:scale-95"
                 >
                   Enviar por email
                 </button>

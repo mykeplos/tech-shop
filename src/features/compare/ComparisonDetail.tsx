@@ -48,7 +48,7 @@ export function ComparisonDetail({ comparison }: ComparisonDetailProps) {
           {guide && (
             <Link
               to={`/guias/${guide.slug}`}
-              className="mt-8 inline-block rounded-full bg-red px-6 py-3 text-sm font-semibold tracking-wide text-bone uppercase shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-colors duration-300 hover:bg-red-600"
+              className="mt-8 inline-block rounded-full bg-red px-6 py-3 text-base font-semibold text-bone shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-colors duration-300 hover:bg-red-600"
             >
               Leer guía de {guide.name.toLowerCase()}
             </Link>

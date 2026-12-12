@@ -55,13 +55,13 @@ export function NotFoundPage() {
         <motion.div variants={item} className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row">
           <MagneticButton
             href="/"
-            className="rounded-full bg-red px-8 py-3.5 text-sm font-semibold tracking-wide text-bone uppercase shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-colors duration-300 hover:bg-red-600"
+            className="rounded-full bg-red px-8 py-3.5 text-base font-semibold text-bone shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-colors duration-300 hover:bg-red-600"
           >
             Volver al inicio
           </MagneticButton>
           <a
             href="/#guias"
-            className="text-sm font-semibold tracking-wide text-bone/70 uppercase transition-colors duration-300 hover:text-red"
+            className="text-base font-semibold text-bone/70 transition-colors duration-300 hover:text-red"
           >
             Ver guías
           </a>

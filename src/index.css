@@ -18,6 +18,9 @@
 
   --radius-card: 1rem;
 
+  /* Comfortable reading rhythm for body copy */
+  --leading-body: 1.6;
+
   --font-display: "Anton", sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -36,6 +39,8 @@
 
   body {
     @apply bg-charcoal text-bone font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: var(--leading-body);
   }
 
   /* Subtle circuit-like grid (lines + nodes) fading out radially */

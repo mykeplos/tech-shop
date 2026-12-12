@@ -51,7 +51,7 @@ export function Marquee() {
           </span>
         ))}
       </motion.div>
-      <p className="sr-only">Envío rápido, garantía y soporte experto.</p>
+      <p className="sr-only">Guías de compra, comparativas y tips.</p>
     </section>
   )
 }

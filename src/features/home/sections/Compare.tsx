@@ -39,7 +39,7 @@ export function Compare() {
           <Reveal delay={0.2}>
             <a
               href="/comparar"
-              className="inline-block rounded-full border border-bone/15 px-6 py-3 text-sm font-semibold tracking-wide text-bone uppercase transition-[border-color,box-shadow] duration-300 hover:border-red hover:shadow-[0_0_16px_-4px_rgba(179,38,30,0.7)]"
+              className="inline-block rounded-full border border-bone/15 px-6 py-3 text-base font-semibold text-bone transition-[border-color,box-shadow] duration-300 hover:border-red hover:shadow-[0_0_16px_-4px_rgba(179,38,30,0.7)]"
             >
               Ver todas
             </a>

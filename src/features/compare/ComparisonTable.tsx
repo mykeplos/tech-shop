@@ -108,7 +108,7 @@ export function ComparisonTable({ comparison }: ComparisonTableProps) {
             >
               <ComparisonPhoto option={option} />
               <div className="mt-4 mb-5 flex flex-wrap items-center gap-2">
-                <h3 className="font-display text-3xl leading-none tracking-wide text-bone uppercase">{option.name}</h3>
+                <h3 className="text-2xl leading-tight font-semibold text-bone">{option.name}</h3>
                 {recommended && <RecommendedBadge />}
               </div>
               <dl className="grid gap-5 text-sm">

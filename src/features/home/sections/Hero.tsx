@@ -9,6 +9,7 @@ import {
   type Variants,
 } from 'motion/react'
 import heroProduct from '../../../assets/hero-product.svg'
+import { FallbackImage } from '../../../components/ui/FallbackImage'
 import { MagneticButton } from '../../../components/ui/MagneticButton'
 import { ParallaxWord } from '../../../components/ui/ParallaxWord'
 import { usePreloader } from '../../../hooks/usePreloader'
@@ -40,6 +41,31 @@ const BADGES: Badge[] = [
     title: 'Tips prácticos',
     description: 'Saca más provecho a lo que ya tienes',
     icon: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z',
+  },
+]
+
+type HeroPhoto = {
+  src: string
+  alt: string
+  /** Grid placement inside the collage */
+  className: string
+}
+
+const HERO_PHOTOS: HeroPhoto[] = [
+  {
+    src: '/home/hero-1.webp',
+    alt: 'Persona estudiando con un notebook',
+    className: 'col-span-3 row-span-2',
+  },
+  {
+    src: '/home/hero-2.webp',
+    alt: 'Celular en la mano mostrando una app',
+    className: 'col-span-2',
+  },
+  {
+    src: '/home/hero-3.webp',
+    alt: 'Audífonos y tablet sobre un escritorio',
+    className: 'col-span-2',
   },
 ]
 
@@ -182,7 +208,7 @@ export function Hero() {
 
           <motion.p
             variants={item}
-            className="mx-auto mt-6 max-w-md text-base text-bone/70 md:mx-0 md:text-lg"
+            className="mx-auto mt-6 max-w-prose text-base leading-body text-bone/75 md:mx-0 md:text-lg"
           >
             Te contamos qué mirar, cuánto basta y qué evitar según cómo lo vas a usar. Sin jerga, sin
             gastar de más.
@@ -194,14 +220,14 @@ export function Hero() {
           >
             <MagneticButton
               href="/#guias"
-              className="rounded-full bg-red px-8 py-3.5 text-sm font-semibold tracking-wide text-bone uppercase shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-colors duration-300 hover:bg-red-600"
+              className="rounded-full bg-red px-8 py-3.5 text-base font-semibold text-bone shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-colors duration-300 hover:bg-red-600"
             >
               Ver guías
             </MagneticButton>
 
             <a
-              href="/#consejos"
-              className="group inline-flex items-center gap-2 rounded-full border border-bone/15 px-7 py-3.5 text-sm font-semibold tracking-wide text-bone uppercase glass transition-colors duration-300 hover:border-red-soft/60"
+              href="/comparar"
+              className="group inline-flex items-center gap-2 rounded-full border border-bone/15 px-7 py-3.5 text-base font-semibold text-bone glass transition-colors duration-300 hover:border-red-soft/60"
             >
               Comparar
               <svg
@@ -220,7 +246,7 @@ export function Hero() {
           initial={reduceMotion ? false : { opacity: 0, scale: 0.92 }}
           animate={done ? { opacity: 1, scale: 1 } : undefined}
           transition={{ duration: 0.9, ease: EASE, delay: 0.3 }}
-          className="relative mx-auto w-full max-w-sm perspective-[1000px]"
+          className="relative mx-auto w-full max-w-md perspective-[1000px]"
         >
           <div
             aria-hidden="true"
@@ -234,11 +260,22 @@ export function Hero() {
               animate={reduceMotion ? undefined : { y: [-8, 8] }}
               transition={{ duration: 4, ease: 'easeInOut', repeat: Infinity, repeatType: 'mirror' }}
             >
-              <img
-                src={heroProduct}
-                alt="Smartphone de última generación"
-                className="relative w-full drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
-              />
+              <div className="grid aspect-[5/6] grid-cols-5 grid-rows-2 gap-3 drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]">
+                {HERO_PHOTOS.map((photo) => (
+                  <div
+                    key={photo.src}
+                    className={`overflow-hidden rounded-card border border-bone/10 bg-charcoal-700/80 ${photo.className}`}
+                  >
+                    <FallbackImage
+                      src={photo.src}
+                      fallbackSrc={heroProduct}
+                      alt={photo.alt}
+                      className="size-full object-cover"
+                      fallbackClassName="size-full object-contain p-6"
+                    />
+                  </div>
+                ))}
+              </div>
             </motion.div>
           </motion.div>
         </motion.div>
@@ -268,8 +305,8 @@ export function Hero() {
               </svg>
             </span>
             <span>
-              <span className="block font-display text-lg tracking-wide text-bone uppercase">{badge.title}</span>
-              <span className="mt-1 block text-sm text-bone/70">{badge.description}</span>
+              <span className="block text-lg font-semibold text-bone">{badge.title}</span>
+              <span className="mt-1 block text-base leading-body text-bone/70">{badge.description}</span>
             </span>
           </motion.li>
         ))}

@@ -31,7 +31,7 @@ export function ComparisonCard({ comparison, index }: ComparisonCardProps) {
             {String(index + 1).padStart(2, '0')}
           </span>
         </p>
-        <h3 className="font-display text-3xl leading-none tracking-wide text-bone uppercase">
+        <h3 className="text-2xl leading-tight font-semibold text-bone">
           <Link
             to={`/comparar/${comparison.slug}`}
             className="after:absolute after:inset-0 after:z-20 focus-visible:outline-none"
@@ -39,11 +39,11 @@ export function ComparisonCard({ comparison, index }: ComparisonCardProps) {
             {COMPARISON_USE_LABELS[comparison.use]}
           </Link>
         </h3>
-        <p className="text-sm font-semibold text-bone/80">{comparisonTitle(comparison)}</p>
-        <p className="text-sm text-bone/60">{comparison.summary}</p>
+        <p className="text-base font-semibold text-bone/80">{comparisonTitle(comparison)}</p>
+        <p className="max-w-prose text-base leading-body text-bone/70">{comparison.summary}</p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
           {recommended && (
-            <span className="flex items-center gap-2 text-xs text-bone/60">
+            <span className="flex items-center gap-2 text-sm text-bone/70">
               <span aria-hidden="true" className="size-2 rounded-full bg-red shadow-[0_0_8px_var(--color-red)]" />
               Recomendado: <span className="font-semibold text-bone">{recommended.name}</span>
             </span>
