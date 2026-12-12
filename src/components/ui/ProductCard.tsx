@@ -3,6 +3,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import { useCart } from '../../features/cart/useCart'
 import { formatPrice } from '../../lib/formatPrice'
 import { CATEGORY_LABELS, type Product } from '../../types/product'
+import { FallbackImage } from './FallbackImage'
 
 type ProductCardProps = {
   product: Product
@@ -16,7 +17,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const ref = useRef<HTMLElement>(null)
   const reduceMotion = useReducedMotion()
   const { add } = useCart()
-  const { name, category, price, oldPrice, image, badge } = product
+  const { name, category, price, oldPrice, image, fallbackImage, badge } = product
 
   // Pointer position normalized to [-0.5, 0.5] across the card
   const pointerX = useSpring(useMotionValue(0), SPRING)
@@ -59,8 +60,9 @@ export function ProductCard({ product }: ProductCardProps) {
       )}
 
       <div className="aspect-[300/260] overflow-hidden bg-charcoal-700/60">
-        <img
+        <FallbackImage
           src={image}
+          fallbackSrc={fallbackImage}
           alt={name}
           loading="lazy"
           className="size-full object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"

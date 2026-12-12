@@ -24,6 +24,9 @@ export const CATALOG: readonly CatalogProduct[] = [
   { id: 'au-buds-pro', name: 'Buds Pro inalámbricos', category: 'audio', price: 129_990 },
   { id: 'ac-charger-65', name: 'Cargador GaN 65W', category: 'accessories', price: 39_990, badge: 'Top ventas' },
   { id: 'ac-mouse-air', name: 'Mouse Air inalámbrico', category: 'accessories', price: 34_990, oldPrice: 44_990 },
+  { id: 'nb-swift-13', name: 'Notebook Swift 13', category: 'laptops', price: 749_990, oldPrice: 899_990, badge: '-17%' },
+  { id: 'au-sound-go', name: 'Parlante Sound Go', category: 'audio', price: 59_990, oldPrice: 79_990, badge: '-25%' },
+  { id: 'ac-keys-k2', name: 'Teclado mecánico K2', category: 'accessories', price: 69_990, oldPrice: 84_990, badge: 'Oferta' },
 ]
 
 export const MAX_ITEM_QUANTITY = 99

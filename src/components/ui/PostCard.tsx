@@ -1,4 +1,5 @@
 import { POST_CATEGORY_LABELS, type Post } from '../../types/post'
+import { FallbackImage } from './FallbackImage'
 
 type PostCardProps = {
   post: Post
@@ -16,7 +17,7 @@ function formatDate(isoDate: string): string {
 }
 
 export function PostCard({ post, featured = false }: PostCardProps) {
-  const { id, title, excerpt, category, readingMinutes, date, image } = post
+  const { id, title, excerpt, category, readingMinutes, date, image, fallbackImage } = post
 
   return (
     <article
@@ -26,18 +27,24 @@ export function PostCard({ post, featured = false }: PostCardProps) {
     >
       <div
         className={`overflow-hidden bg-charcoal-700/60 ${
-          featured ? 'aspect-[16/10] lg:aspect-auto lg:w-3/5' : 'aspect-[16/10]'
+          featured
+            ? 'flex h-56 items-center justify-center sm:h-64 lg:h-auto lg:w-2/5 lg:shrink-0'
+            : 'aspect-[16/10]'
         }`}
       >
-        <img
+        <FallbackImage
           src={image}
-          alt=""
+          fallbackSrc={fallbackImage}
           loading="lazy"
-          className="size-full object-contain p-6 motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-110"
+          className={`object-contain motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-110 ${
+            featured ? 'size-full max-h-72 p-8 lg:max-h-80' : 'size-full p-6'
+          }`}
         />
       </div>
 
-      <div className={`flex flex-1 flex-col gap-3 ${featured ? 'p-6 md:p-8 lg:justify-center' : 'p-5'}`}>
+      <div
+        className={`flex flex-1 flex-col gap-3 ${featured ? 'p-6 md:p-10 lg:justify-center lg:py-12' : 'p-5'}`}
+      >
         <div className="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] uppercase">
           <span className="text-red">{POST_CATEGORY_LABELS[category]}</span>
           <span className="text-bone/40">·</span>
@@ -46,7 +53,7 @@ export function PostCard({ post, featured = false }: PostCardProps) {
 
         <h3
           className={`leading-tight text-bone ${
-            featured ? 'font-display text-3xl uppercase md:text-5xl' : 'text-lg font-semibold'
+            featured ? 'font-display text-3xl uppercase md:text-5xl lg:text-6xl' : 'text-lg font-semibold'
           }`}
         >
           <a href={`#${id}`} className="after:absolute after:inset-0 focus-visible:outline-none">
@@ -54,7 +61,7 @@ export function PostCard({ post, featured = false }: PostCardProps) {
           </a>
         </h3>
 
-        <p className={`text-bone/60 ${featured ? 'text-base md:text-lg' : 'text-sm'}`}>{excerpt}</p>
+        <p className={`text-bone/60 ${featured ? 'max-w-xl text-base md:text-lg' : 'text-sm'}`}>{excerpt}</p>
 
         <div className="mt-auto pt-3">
           <span

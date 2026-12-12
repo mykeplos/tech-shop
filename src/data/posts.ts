@@ -1,7 +1,7 @@
 import { placeholderImage } from '../lib/placeholderImage'
 import type { Post } from '../types/post'
 
-export const POSTS: Post[] = [
+const POST_ENTRIES: Omit<Post, 'image'>[] = [
   {
     id: 'guia-notebook-2027',
     title: 'Cómo elegir tu notebook ideal en 2027',
@@ -10,7 +10,7 @@ export const POSTS: Post[] = [
     category: 'buying-guide',
     readingMinutes: 8,
     date: '2027-12-08',
-    image: placeholderImage('laptops'),
+    fallbackImage: placeholderImage('laptops'),
     featured: true,
   },
   {
@@ -20,7 +20,7 @@ export const POSTS: Post[] = [
     category: 'tips',
     readingMinutes: 5,
     date: '2027-12-03',
-    image: placeholderImage('phones'),
+    fallbackImage: placeholderImage('phones'),
   },
   {
     id: 'elegir-audifonos',
@@ -29,7 +29,7 @@ export const POSTS: Post[] = [
     category: 'comparison',
     readingMinutes: 6,
     date: '2027-11-27',
-    image: placeholderImage('audio'),
+    fallbackImage: placeholderImage('audio'),
   },
   {
     id: 'cargadores-gan',
@@ -38,7 +38,7 @@ export const POSTS: Post[] = [
     category: 'buying-guide',
     readingMinutes: 4,
     date: '2027-11-20',
-    image: placeholderImage('accessories'),
+    fallbackImage: placeholderImage('accessories'),
   },
   {
     id: 'notebook-vs-tablet',
@@ -47,7 +47,7 @@ export const POSTS: Post[] = [
     category: 'comparison',
     readingMinutes: 7,
     date: '2027-11-14',
-    image: placeholderImage('laptops'),
+    fallbackImage: placeholderImage('laptops'),
   },
   {
     id: 'limpiar-equipos',
@@ -56,6 +56,11 @@ export const POSTS: Post[] = [
     category: 'tips',
     readingMinutes: 4,
     date: '2027-11-06',
-    image: placeholderImage('accessories'),
+    fallbackImage: placeholderImage('accessories'),
   },
 ]
+
+export const POSTS: Post[] = POST_ENTRIES.map((post) => ({
+  ...post,
+  image: `/posts/${post.id}.webp`,
+}))

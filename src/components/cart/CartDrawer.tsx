@@ -6,6 +6,8 @@ import { MAX_QUANTITY } from '../../features/cart/cartReducer'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
 import { formatPrice } from '../../lib/formatPrice'
 import { env } from '../../lib/env'
+import { placeholderImage } from '../../lib/placeholderImage'
+import { FallbackImage } from '../ui/FallbackImage'
 import { buildOrderMessage, buildWhatsAppUrl } from '../../features/cart/whatsapp'
 import { useCheckout } from '../../features/cart/useCheckout'
 
@@ -90,8 +92,9 @@ export function CartDrawer() {
                 <ul className="relative flex-1 divide-y divide-bone/10 overflow-y-auto px-6">
                   {items.map(({ product, quantity }) => (
                     <li key={product.id} className="flex gap-4 py-5">
-                      <img
+                      <FallbackImage
                         src={product.image}
+                        fallbackSrc={placeholderImage(product.category)}
                         alt=""
                         className="size-20 shrink-0 rounded-xl border border-bone/10 bg-charcoal-700/60 object-contain p-2"
                       />

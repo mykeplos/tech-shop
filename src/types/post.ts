@@ -8,7 +8,10 @@ export type Post = {
   readingMinutes: number
   /** ISO date (YYYY-MM-DD) */
   date: string
+  /** Public path (/posts/{id}.webp); may not exist */
   image: string
+  /** Used when `image` fails to load */
+  fallbackImage: string
   featured?: boolean
 }
 

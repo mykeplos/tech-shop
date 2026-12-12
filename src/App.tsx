@@ -11,6 +11,7 @@ import { Deals } from './features/home/sections/Deals'
 import { FeaturedProducts } from './features/home/sections/FeaturedProducts'
 import { Hero } from './features/home/sections/Hero'
 import { Marquee } from './features/home/sections/Marquee'
+import { Contact } from './features/home/sections/Contact'
 import { Tips } from './features/home/sections/Tips'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { CheckoutResultPage, readCheckoutStatus } from './pages/CheckoutResultPage'
@@ -37,6 +38,7 @@ export default function App() {
                 <FeaturedProducts />
                 <Deals />
                 <Tips />
+                <Contact />
               </>
             )}
           </main>

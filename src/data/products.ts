@@ -4,5 +4,6 @@ import type { Product } from '../types/product'
 
 export const PRODUCTS: Product[] = CATALOG.map((product) => ({
   ...product,
-  image: placeholderImage(product.category),
+  image: `/products/${product.id}.webp`,
+  fallbackImage: placeholderImage(product.category),
 }))

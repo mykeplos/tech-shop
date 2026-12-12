@@ -1,4 +1,5 @@
 import { AnimatedCounter } from '../../../components/ui/AnimatedCounter'
+import { FallbackImage } from '../../../components/ui/FallbackImage'
 import { MagneticButton } from '../../../components/ui/MagneticButton'
 import { ParallaxWord } from '../../../components/ui/ParallaxWord'
 import { Reveal } from '../../../components/ui/Reveal'
@@ -28,7 +29,7 @@ export function Deals() {
         <div className="relative mb-10 text-center md:text-left">
           <ParallaxWord
             distance={-15}
-            className="absolute -top-6 left-1/2 -z-10 -translate-x-1/2 font-display text-[22vw] leading-none whitespace-nowrap text-bone/3 uppercase md:left-0 md:translate-x-0 md:text-[14vw]"
+            className="absolute -top-6 left-1/2 -z-10 -translate-x-1/2 font-display text-[22vw] leading-none whitespace-nowrap text-bone/2 uppercase md:left-0 md:translate-x-0 md:text-[14vw]"
           >
             Ofertas
           </ParallaxWord>
@@ -45,7 +46,7 @@ export function Deals() {
         </div>
 
         <Reveal className="mb-12">
-          <article className="relative grid items-center gap-8 overflow-hidden rounded-3xl border border-bone/10 bg-charcoal-600/70 p-6 shadow-[0_0_48px_-16px_rgba(179,38,30,0.5)] md:grid-cols-[1.1fr_1fr] md:p-10">
+          <article className="relative isolate grid items-center gap-8 overflow-hidden rounded-3xl border border-bone/10 bg-charcoal-600 p-6 shadow-[0_0_48px_-16px_rgba(179,38,30,0.5)] md:grid-cols-[1.1fr_1fr] md:p-10">
             <div
               aria-hidden="true"
               className="absolute -top-1/3 -right-1/4 -z-10 size-[28rem] rounded-full bg-red/20 blur-3xl"
@@ -88,8 +89,9 @@ export function Deals() {
               </div>
             </div>
 
-            <img
+            <FallbackImage
               src={topDeal.image}
+              fallbackSrc={topDeal.fallbackImage}
               alt={topDeal.name}
               loading="lazy"
               className="mx-auto w-full max-w-md drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
