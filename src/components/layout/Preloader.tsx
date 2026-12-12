@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react'
+import { AnimatePresence, motion, type Variants } from 'motion/react'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
+import { usePreloader } from '../../hooks/usePreloader'
 
 const WORD = 'TECH SHOP'
 const HOLD_MS = 700 // letters reveal, then the curtain lifts (~0.5s) → ~1.2s total
@@ -17,8 +18,8 @@ const letter: Variants = {
 }
 
 export function Preloader() {
-  const reduceMotion = useReducedMotion()
-  const [visible, setVisible] = useState(!reduceMotion)
+  const { enabled, markDone } = usePreloader()
+  const [visible, setVisible] = useState(enabled)
 
   useLockBodyScroll(visible)
 
@@ -29,7 +30,7 @@ export function Preloader() {
   }, [visible])
 
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={markDone}>
       {visible && (
         <motion.div
           aria-hidden="true"

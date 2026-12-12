@@ -55,6 +55,8 @@ public/        estáticos servidos tal cual
 ## Animaciones
 - Librería `motion`.
 - Fluidas: ease suave, 60fps, animar solo `transform` y `opacity`.
+- Excepción: `filter: blur` permitido solo en reveals de una sola vez (entradas, no loops ni scroll continuo).
+- Entradas del hero esperan al Preloader (`usePreloader().done`); sin preloader (reduced-motion) no hay delay.
 - Respetar `prefers-reduced-motion`.
 
 ## Convenciones

@@ -1,16 +1,25 @@
-import { useRef } from 'react'
+import { useRef, type PointerEvent } from 'react'
 import {
   motion,
+  useMotionValue,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
   type Variants,
 } from 'motion/react'
 import heroProduct from '../../../assets/hero-product.svg'
+import { MagneticButton } from '../../../components/ui/MagneticButton'
+import { usePreloader } from '../../../hooks/usePreloader'
 
 type Badge = {
   title: string
   description: string
+}
+
+type TitleWord = {
+  text: string
+  accent?: boolean
 }
 
 const BADGES: Badge[] = [
@@ -19,7 +28,18 @@ const BADGES: Badge[] = [
   { title: 'Soporte experto', description: 'Asesoría antes y después' },
 ]
 
+const TITLE: TitleWord[] = [
+  { text: 'Tecnología' },
+  { text: 'que' },
+  { text: 'habla', accent: true },
+  { text: 'por' },
+  { text: 'ti' },
+]
+
 const EASE = [0.22, 1, 0.36, 1] as const
+const TILT_DEG = 12
+const GLOW_SIZE = 640
+const SPRING = { stiffness: 120, damping: 20, mass: 0.5 }
 
 const container: Variants = {
   hidden: {},
@@ -31,9 +51,20 @@ const item: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 }
 
+const titleWords: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08 } },
+}
+
+const titleWord: Variants = {
+  hidden: { y: '110%' },
+  visible: { y: '0%', transition: { duration: 0.8, ease: EASE } },
+}
+
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
   const reduceMotion = useReducedMotion()
+  const { done } = usePreloader()
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -41,13 +72,56 @@ export function Hero() {
   })
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '35%'])
 
+  // Pointer position normalized to [-0.5, 0.5] across the section
+  const pointerX = useSpring(useMotionValue(0), SPRING)
+  const pointerY = useSpring(useMotionValue(0), SPRING)
+  const rotateY = useTransform(pointerX, [-0.5, 0.5], [-TILT_DEG, TILT_DEG])
+  const rotateX = useTransform(pointerY, [-0.5, 0.5], [TILT_DEG, -TILT_DEG])
+  const imageX = useTransform(pointerX, [-0.5, 0.5], [-16, 16])
+  const imageY = useTransform(pointerY, [-0.5, 0.5], [-16, 16])
+
+  // Glow position in px relative to the section
+  const glowX = useSpring(useMotionValue(0), SPRING)
+  const glowY = useSpring(useMotionValue(0), SPRING)
+  const glowOpacity = useSpring(0, { stiffness: 80, damping: 20 })
+
+  function handlePointerMove(event: PointerEvent<HTMLElement>) {
+    if (reduceMotion || event.pointerType !== 'mouse' || !sectionRef.current) return
+    const rect = sectionRef.current.getBoundingClientRect()
+    const localX = event.clientX - rect.left
+    const localY = event.clientY - rect.top
+    pointerX.set(localX / rect.width - 0.5)
+    pointerY.set(localY / rect.height - 0.5)
+    glowX.set(localX - GLOW_SIZE / 2)
+    glowY.set(localY - GLOW_SIZE / 2)
+    glowOpacity.set(1)
+  }
+
+  function handlePointerLeave() {
+    pointerX.set(0)
+    pointerY.set(0)
+    glowOpacity.set(0)
+  }
+
   const initial = reduceMotion ? false : 'hidden'
+  const entrance = done ? 'visible' : 'hidden'
 
   return (
     <section
       ref={sectionRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       className="relative isolate overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24"
     >
+      {/* Cursor-following red glow */}
+      {!reduceMotion && (
+        <motion.div
+          aria-hidden="true"
+          style={{ x: glowX, y: glowY, opacity: glowOpacity, width: GLOW_SIZE, height: GLOW_SIZE }}
+          className="pointer-events-none absolute top-0 left-0 -z-10 rounded-full bg-[radial-gradient(circle,rgba(179,38,30,0.22)_0%,transparent_65%)]"
+        />
+      )}
+
       {/* Giant background word with scroll parallax */}
       <motion.div
         aria-hidden="true"
@@ -64,7 +138,7 @@ export function Hero() {
         <motion.div
           variants={container}
           initial={initial}
-          animate="visible"
+          animate={entrance}
           className="text-center md:text-left"
         >
           <motion.p
@@ -75,10 +149,20 @@ export function Hero() {
           </motion.p>
 
           <motion.h1
-            variants={item}
+            variants={titleWords}
             className="font-display text-5xl leading-[0.95] text-bone uppercase sm:text-6xl lg:text-7xl"
           >
-            Tecnología que <span className="text-red">habla</span> por ti
+            {TITLE.map((word, index) => (
+              <span key={index} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+                <motion.span
+                  variants={titleWord}
+                  className={`inline-block ${word.accent ? 'text-red' : ''}`}
+                >
+                  {word.text}
+                </motion.span>
+                {index < TITLE.length - 1 && ' '}
+              </span>
+            ))}
           </motion.h1>
 
           <motion.p
@@ -93,12 +177,12 @@ export function Hero() {
             variants={item}
             className="mt-8 flex flex-col items-center gap-6 sm:flex-row md:justify-start"
           >
-            <a
-              href="#productos"
+            <MagneticButton
+              href="/#productos"
               className="rounded-full bg-red px-8 py-3.5 text-sm font-semibold tracking-wide text-bone uppercase shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-colors duration-300 hover:bg-red-600"
             >
               Explorar productos
-            </a>
+            </MagneticButton>
 
             <div className="flex items-center gap-3" aria-label="Valoración 4,9 de 5">
               <div className="flex gap-0.5 text-red" aria-hidden="true">
@@ -115,28 +199,31 @@ export function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Product image with red glow */}
+        {/* Product image with red glow and 3D tilt */}
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
+          animate={done ? { opacity: 1, scale: 1 } : undefined}
           transition={{ duration: 0.9, ease: EASE, delay: 0.3 }}
-          className="relative mx-auto w-full max-w-sm"
+          className="relative mx-auto w-full max-w-sm perspective-[1000px]"
         >
           <div
             aria-hidden="true"
             className="absolute inset-0 -z-10 m-auto size-3/4 rounded-full bg-red/40 blur-3xl"
           />
           <motion.div
-            animate={reduceMotion ? undefined : { y: [-8, 8] }}
-            transition={{ duration: 4, ease: 'easeInOut', repeat: Infinity, repeatType: 'mirror' }}
+            style={reduceMotion ? undefined : { rotateX, rotateY, x: imageX, y: imageY }}
+            className="transform-3d"
           >
-            <motion.img
-              src={heroProduct}
-              alt="Smartphone de última generación"
-              whileHover={reduceMotion ? undefined : { rotate: -4, scale: 1.03 }}
-              transition={{ duration: 0.5, ease: EASE }}
-              className="relative w-full drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
-            />
+            <motion.div
+              animate={reduceMotion ? undefined : { y: [-8, 8] }}
+              transition={{ duration: 4, ease: 'easeInOut', repeat: Infinity, repeatType: 'mirror' }}
+            >
+              <img
+                src={heroProduct}
+                alt="Smartphone de última generación"
+                className="relative w-full drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
+              />
+            </motion.div>
           </motion.div>
         </motion.div>
       </div>
@@ -145,7 +232,7 @@ export function Hero() {
       <motion.ul
         variants={container}
         initial={initial}
-        whileInView="visible"
+        whileInView={done ? 'visible' : undefined}
         viewport={{ once: true, amount: 0.4 }}
         className="mx-auto mt-16 grid max-w-7xl gap-4 px-6 sm:grid-cols-3"
       >
