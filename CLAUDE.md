@@ -28,6 +28,24 @@ src/
 public/        estáticos servidos tal cual
 ```
 
+## Orden
+- Cada sección de la home en `src/features/home/sections/`.
+- UI reutilizable en `src/components/ui/`.
+- Design tokens solo en `index.css` (`@theme`).
+
+## Design system
+- Paleta:
+  - charcoal `#1C1C1C`: fondo dominante.
+  - bone `#EDE6D8`: texto y superficies claras.
+  - red `#B3261E`: acento (CTAs, hover, detalles).
+- Estilo dark premium: mucho contraste, bordes sutiles, glow rojo leve.
+- Tipografía display enorme como recurso de fondo (estilo palabra gigante tipo "BARBER").
+
+## Animaciones
+- Librería `motion`.
+- Fluidas: ease suave, 60fps, animar solo `transform` y `opacity`.
+- Respetar `prefers-reduced-motion`.
+
 ## Convenciones
 - Código en inglés: nombres de archivos, variables, funciones, tipos, comentarios.
 - UI en español: todo texto visible al usuario.
@@ -37,6 +55,7 @@ public/        estáticos servidos tal cual
 - Tipar props con `type` (`type ProductCardProps = {...}`); sin `any`.
 
 ## Reglas de trabajo
+- Terminal: usar solo CMD; PowerShell solo si es imprescindible.
 - Tareas pequeñas y acotadas; una cosa por vez.
 - Respuestas breves, sin explicaciones largas.
 - No agregar dependencias sin pedirlo.
