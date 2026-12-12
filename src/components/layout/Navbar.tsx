@@ -15,11 +15,13 @@ type NavLink = {
 const NAV_LINKS: NavLink[] = [
   { label: 'Consejos', href: '/#consejos' },
   { label: 'Guías', href: '/#guias' },
+  { label: 'Comparar', href: '/comparar' },
   { label: 'Contacto', href: '/#contacto' },
 ]
 
 const sectionId = (href: string) => href.split('#')[1] ?? ''
-const SECTION_IDS = NAV_LINKS.map((link) => sectionId(link.href))
+// Route links also light up while their home section (same id as the path) is in view
+const SECTION_IDS = NAV_LINKS.map((link) => sectionId(link.href) || link.href.slice(1))
 
 export function Navbar() {
   const scrolled = useScrolled()
@@ -54,7 +56,10 @@ export function Navbar() {
 
           <ul className="hidden items-center gap-8 md:flex">
             {NAV_LINKS.map((link) => {
-              const active = activeSection === sectionId(link.href)
+              // Section links ("/#id") follow scroll; route links follow the pathname
+              const active = link.href.includes('#')
+                ? activeSection === sectionId(link.href)
+                : pathname.startsWith(link.href) || activeSection === link.href.slice(1)
               return (
                 <li key={link.href}>
                   <a

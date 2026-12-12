@@ -6,8 +6,14 @@ export type PlaceholderIcon =
   | 'monitors'
   | 'watches'
   | 'accessories'
+  | 'desktops'
+  | 'consoles'
 
 const ICONS: Record<PlaceholderIcon, string> = {
+  desktops:
+    '<rect x="45" y="70" width="140" height="95" rx="8" fill="none" stroke="#EDE6D8" stroke-width="6"/><path d="M115 165v22M85 192h60" stroke="#EDE6D8" stroke-width="6" stroke-linecap="round"/><rect x="205" y="68" width="48" height="126" rx="6" fill="none" stroke="#EDE6D8" stroke-width="6"/><circle cx="229" cy="94" r="6" fill="#B3261E"/>',
+  consoles:
+    '<path d="M105 95h90a42 42 0 0 1 40 54l-10 30a18 18 0 0 1-31 6l-18-22h-62l-18 22a18 18 0 0 1-31-6l-10-30a42 42 0 0 1 40-54z" fill="none" stroke="#EDE6D8" stroke-width="6" stroke-linejoin="round"/><path d="M108 122v32M92 138h32" stroke="#EDE6D8" stroke-width="6" stroke-linecap="round"/><circle cx="192" cy="128" r="7" fill="#B3261E"/><circle cx="210" cy="148" r="7" fill="#B3261E"/>',
   laptops:
     '<rect x="70" y="80" width="160" height="100" rx="8" fill="none" stroke="#EDE6D8" stroke-width="6"/><path d="M50 196h200l-14 18H64z" fill="#EDE6D8"/>',
   phones:

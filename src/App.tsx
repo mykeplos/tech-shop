@@ -6,6 +6,7 @@ import { PreloaderProvider } from './components/layout/PreloaderContext'
 import { ScrollManager } from './components/layout/ScrollManager'
 import { ScrollProgress } from './components/layout/ScrollProgress'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
+import { ComparePage } from './pages/ComparePage'
 import { GuidePage } from './pages/GuidePage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -24,6 +25,8 @@ export default function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/guias/:slug" element={<GuidePage />} />
+              <Route path="/comparar" element={<ComparePage />} />
+              <Route path="/comparar/:slug" element={<ComparePage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>
