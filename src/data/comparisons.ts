@@ -13,7 +13,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'estudiar-notebook',
         name: 'Notebook',
         icon: 'laptops',
-        credit: null,
+        credit: { author: 'Annie Spratt', source: 'Unsplash', url: 'https://unsplash.com/photos/xKJUnFwfz3s' },
         forWho: 'Estudiantes que toman apuntes en clase, hacen trabajos y se mueven entre casa, sede y biblioteca.',
         pros: [
           'Sirve para todo: escribir, investigar, videollamadas y programas de la carrera',
@@ -33,7 +33,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'estudiar-tablet',
         name: 'Tablet',
         icon: 'tablets',
-        credit: null,
+        credit: { author: 'Jakub Żerdzicki', source: 'Unsplash', url: 'https://unsplash.com/photos/IWAiMMBVY9E' },
         forWho: 'Quienes leen mucho, toman apuntes a mano y quieren algo liviano para clases.',
         pros: [
           'Muy liviana, enciende al instante y dura todo el día',
@@ -53,7 +53,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'estudiar-pc',
         name: 'PC de escritorio',
         icon: 'desktops',
-        credit: null,
+        credit: { author: 'Nikita Kachanovsky', source: 'Unsplash', url: 'https://unsplash.com/photos/OVbeSXRk_9E' },
         forWho: 'Estudiantes que trabajan siempre desde el mismo escritorio o usan programas exigentes.',
         pros: [
           'Más potencia y mejor refrigeración que un portátil equivalente',
@@ -83,7 +83,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'oficina-notebook',
         name: 'Notebook + monitor',
         icon: 'laptops',
-        credit: null,
+        credit: { author: 'Serena Tyrrell', source: 'Unsplash', url: 'https://unsplash.com/photos/tc-88PIEPQ8' },
         forWho: 'Trabajo híbrido: días en casa, días en la oficina o reuniones fuera.',
         pros: [
           'Te lo llevas a reuniones y trabajas desde cualquier lugar',
@@ -103,7 +103,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'oficina-pc',
         name: 'PC de escritorio',
         icon: 'desktops',
-        credit: null,
+        credit: { author: 'Workperch', source: 'Unsplash', url: 'https://unsplash.com/photos/zSyJcyPwBsY' },
         forWho: 'Puestos fijos con muchas horas frente a planillas, documentos y sistemas.',
         pros: [
           'Admite uno o dos monitores grandes: más espacio para trabajar',
@@ -123,7 +123,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'oficina-todo-en-uno',
         name: 'Todo en uno',
         icon: 'monitors',
-        credit: null,
+        credit: { author: 'Sora Sagano', source: 'Unsplash', url: 'https://unsplash.com/photos/WFSap6CIXuw' },
         forWho: 'Escritorios donde importan el orden y el espacio: recepciones, hogares u oficinas pequeñas.',
         pros: [
           'Pantalla y computador en una sola pieza: casi sin cables',
@@ -153,7 +153,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'gaming-pc',
         name: 'PC gamer',
         icon: 'desktops',
-        credit: null,
+        credit: { author: 'ELLA DON', source: 'Unsplash', url: 'https://unsplash.com/photos/0oqMvhc1ntw' },
         forWho: 'Jugadores que quieren el máximo rendimiento y mejorar el equipo con los años.',
         pros: [
           'El mayor rendimiento y calidad gráfica posible',
@@ -173,7 +173,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'gaming-notebook',
         name: 'Notebook gamer',
         icon: 'laptops',
-        credit: null,
+        credit: { author: 'Onur Binay', source: 'Unsplash', url: 'https://unsplash.com/photos/auf3GwpVaOM' },
         forWho: 'Quien quiere jugar en serio pero necesita moverse con el equipo.',
         pros: [
           'Rendimiento alto en formato portátil',
@@ -193,7 +193,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'gaming-consola',
         name: 'Consola',
         icon: 'consoles',
-        credit: null,
+        credit: { author: 'Jakub Żerdzicki', source: 'Unsplash', url: 'https://unsplash.com/photos/C6oEx8wBTw8' },
         forWho: 'Jugadores casuales o en familia que quieren enchufar y jugar en el living.',
         pros: [
           'Enchufar y jugar: sin configuraciones ni drivers',
@@ -223,7 +223,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'contenido-notebook',
         name: 'Notebook potente',
         icon: 'laptops',
-        credit: null,
+        credit: { author: 'Zulfugar Karimov', source: 'Unsplash', url: 'https://unsplash.com/photos/PevdsGAUrKA' },
         forWho: 'Creadores que graban y editan en distintos lugares.',
         pros: [
           'Edita donde estés: en terreno, de viaje o con clientes',
@@ -243,7 +243,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'contenido-pc',
         name: 'PC de escritorio',
         icon: 'desktops',
-        credit: null,
+        credit: { author: 'Jakob Owens', source: 'Unsplash', url: 'https://unsplash.com/photos/Eznp0kLNkkI' },
         forWho: 'Editores de video, 3D y fotografía que trabajan con archivos pesados.',
         pros: [
           'Máxima potencia para renderizar y exportar más rápido',
@@ -263,7 +263,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'contenido-tablet',
         name: 'Tablet con lápiz',
         icon: 'tablets',
-        credit: null,
+        credit: { author: 'CHARLI', source: 'Unsplash', url: 'https://unsplash.com/photos/xIoA-PC53XA' },
         forWho: 'Ilustradores, diseñadores y quienes editan contenido corto para redes.',
         pros: [
           'El lápiz permite dibujar y retocar con precisión natural',
@@ -293,7 +293,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'viajar-notebook',
         name: 'Notebook ultraliviano',
         icon: 'laptops',
-        credit: null,
+        credit: { author: 'Daniel Gomez', source: 'Unsplash', url: 'https://unsplash.com/photos/iNK8lpCBlfg' },
         forWho: 'Quienes trabajan o estudian mientras viajan.',
         pros: [
           'Teclado y programas completos: trabajas igual que en casa',
@@ -313,7 +313,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'viajar-tablet',
         name: 'Tablet',
         icon: 'tablets',
-        credit: null,
+        credit: { author: 'Roberto Hund', source: 'Pexels', url: 'https://www.pexels.com/photo/5356294/' },
         forWho: 'Viajeros que quieren entretención, lectura y algo de trabajo liviano.',
         pros: [
           'Pantalla grande para películas, mapas y lectura en formato liviano',
@@ -333,7 +333,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'viajar-celular',
         name: 'Celular de pantalla grande',
         icon: 'phones',
-        credit: null,
+        credit: { author: 'Stanislav Kondratiev', source: 'Pexels', url: 'https://www.pexels.com/photo/8824105/' },
         forWho: 'Quienes viajan liviano y quieren un solo dispositivo.',
         pros: [
           'Ya lo llevas: cero peso extra',
@@ -363,7 +363,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'basico-tablet',
         name: 'Tablet',
         icon: 'tablets',
-        credit: null,
+        credit: { author: 'Marcus Aurelius', source: 'Pexels', url: 'https://www.pexels.com/photo/6787953/' },
         forWho: 'Personas que quieren videollamadas, fotos, noticias y redes de forma simple.',
         pros: [
           'Pantalla grande con letras e íconos fáciles de ver',
@@ -383,7 +383,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'basico-celular',
         name: 'Celular de pantalla grande',
         icon: 'phones',
-        credit: null,
+        credit: { author: 'Anna Shvets', source: 'Pexels', url: 'https://www.pexels.com/photo/4226342/' },
         forWho: 'Quienes necesitan estar ubicables y usar mensajería todo el día.',
         pros: [
           'Llamadas, mensajes y emergencias siempre a mano',
@@ -403,7 +403,7 @@ export const COMPARISONS: Comparison[] = [
         id: 'basico-notebook',
         name: 'Notebook',
         icon: 'laptops',
-        credit: null,
+        credit: { author: 'Kampus Production', source: 'Pexels', url: 'https://www.pexels.com/photo/6667793/' },
         forWho: 'Quienes hacen trámites en línea, escriben o ya están acostumbrados al computador.',
         pros: [
           'Pantalla y teclado cómodos para trámites, banca en línea y correos',
