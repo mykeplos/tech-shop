@@ -1,16 +1,17 @@
 import { motion, useReducedMotion } from 'motion/react'
+import { useCart } from '../../features/cart/useCart'
 import { formatPrice } from '../../lib/formatPrice'
 import { CATEGORY_LABELS, type Product } from '../../types/product'
 
 type ProductCardProps = {
   product: Product
-  onAdd?: (product: Product) => void
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
-export function ProductCard({ product, onAdd }: ProductCardProps) {
+export function ProductCard({ product }: ProductCardProps) {
   const reduceMotion = useReducedMotion()
+  const { add } = useCart()
   const { name, category, price, oldPrice, image, badge } = product
 
   return (
@@ -44,7 +45,7 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
 
         <button
           type="button"
-          onClick={() => onAdd?.(product)}
+          onClick={() => add(product)}
           className="mt-2 rounded-full border border-red bg-red/10 px-5 py-2.5 text-sm font-semibold tracking-wide text-bone uppercase transition-colors duration-300 hover:bg-red"
         >
           Agregar

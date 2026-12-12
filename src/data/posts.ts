@@ -3,13 +3,13 @@ import type { Post } from '../types/post'
 
 export const POSTS: Post[] = [
   {
-    id: 'guia-notebook-2026',
-    title: 'Cómo elegir tu notebook ideal en 2026',
+    id: 'guia-notebook-2027',
+    title: 'Cómo elegir tu notebook ideal en 2027',
     excerpt:
       'Procesador, RAM, pantalla y batería: lo que de verdad importa según si estudias, trabajas o juegas, y en qué no vale la pena gastar de más.',
     category: 'buying-guide',
     readingMinutes: 8,
-    date: '2026-12-08',
+    date: '2027-12-08',
     image: placeholderImage('laptops'),
     featured: true,
   },
@@ -19,7 +19,7 @@ export const POSTS: Post[] = [
     excerpt: 'Carga inteligente, temperatura y ajustes clave para que tu batería dure años.',
     category: 'tips',
     readingMinutes: 5,
-    date: '2026-12-03',
+    date: '2027-12-03',
     image: placeholderImage('phones'),
   },
   {
@@ -28,7 +28,7 @@ export const POSTS: Post[] = [
     excerpt: 'Comodidad, aislamiento y cancelación de ruido: cuál formato va contigo.',
     category: 'comparison',
     readingMinutes: 6,
-    date: '2026-11-27',
+    date: '2027-11-27',
     image: placeholderImage('audio'),
   },
   {
@@ -37,7 +37,7 @@ export const POSTS: Post[] = [
     excerpt: 'Más potencia en menos tamaño. Te explicamos qué mirar antes de comprar uno.',
     category: 'buying-guide',
     readingMinutes: 4,
-    date: '2026-11-20',
+    date: '2027-11-20',
     image: placeholderImage('accessories'),
   },
   {
@@ -46,7 +46,7 @@ export const POSTS: Post[] = [
     excerpt: 'Ventajas, límites y la combinación que recomendamos según tu carrera.',
     category: 'comparison',
     readingMinutes: 7,
-    date: '2026-11-14',
+    date: '2027-11-14',
     image: placeholderImage('laptops'),
   },
   {
@@ -55,7 +55,7 @@ export const POSTS: Post[] = [
     excerpt: 'Pantallas, teclados y puertos: productos seguros y errores comunes.',
     category: 'tips',
     readingMinutes: 4,
-    date: '2026-11-06',
+    date: '2027-11-06',
     image: placeholderImage('accessories'),
   },
 ]

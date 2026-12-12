@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useScrolled } from '../../hooks/useScrolled'
+import { CartButton } from '../cart/CartButton'
 import { MenuToggle } from './MenuToggle'
 import { MobileMenu } from './MobileMenu'
 
@@ -56,18 +57,22 @@ export function Navbar() {
             ))}
           </ul>
 
-          <a
-            href="#productos"
-            className="hidden rounded-full bg-red px-5 py-2 text-sm font-semibold text-bone shadow-[0_0_24px_-6px] shadow-red/60 transition-colors hover:bg-red-600 md:inline-block"
-          >
-            Ver tienda
-          </a>
+          <div className="flex items-center gap-3">
+            <a
+              href="#productos"
+              className="hidden rounded-full bg-red px-5 py-2 text-sm font-semibold text-bone shadow-[0_0_24px_-6px] shadow-red/60 transition-colors hover:bg-red-600 md:inline-block"
+            >
+              Ver tienda
+            </a>
 
-          <MenuToggle
-            open={menuOpen}
-            onToggle={() => setMenuOpen((open) => !open)}
-            controls="mobile-menu"
-          />
+            <CartButton />
+
+            <MenuToggle
+              open={menuOpen}
+              onToggle={() => setMenuOpen((open) => !open)}
+              controls="mobile-menu"
+            />
+          </div>
         </nav>
       </motion.header>
 
