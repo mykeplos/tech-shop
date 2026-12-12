@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 @theme {
   --color-charcoal: #1c1c1c;
@@ -19,16 +20,10 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
   }
 
   body {
     @apply bg-charcoal text-bone font-sans antialiased;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
   }
 }

@@ -1,3 +1,4 @@
+import { Reveal } from '../../../components/ui/Reveal'
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react'
 import { ProductCard } from '../../../components/ui/ProductCard'
@@ -45,12 +46,16 @@ export function FeaturedProducts() {
           >
             Destacados
           </span>
-          <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-red uppercase">
-            Selección de la semana
-          </p>
-          <h2 className="font-display text-5xl leading-none text-bone uppercase md:text-7xl">
-            Destacados
-          </h2>
+          <Reveal>
+            <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-red uppercase">
+              Selección de la semana
+            </p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <h2 className="font-display text-5xl leading-none text-bone uppercase md:text-7xl">
+              Destacados
+            </h2>
+          </Reveal>
         </div>
 
         <div role="tablist" aria-label="Filtrar por categoría" className="mb-10 flex flex-wrap justify-center gap-2 md:justify-start">

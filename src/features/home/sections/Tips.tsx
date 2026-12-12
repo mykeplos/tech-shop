@@ -1,3 +1,4 @@
+import { Reveal } from '../../../components/ui/Reveal'
 import { motion, useReducedMotion, type Variants } from 'motion/react'
 import { PostCard } from '../../../components/ui/PostCard'
 import { POSTS } from '../../../data/posts'
@@ -31,12 +32,16 @@ export function Tips() {
           >
             Consejos
           </span>
-          <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-red uppercase">
-            Aprende antes de comprar
-          </p>
-          <h2 className="font-display text-5xl leading-none text-bone uppercase md:text-7xl">
-            Consejos
-          </h2>
+          <Reveal>
+            <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-red uppercase">
+              Aprende antes de comprar
+            </p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <h2 className="font-display text-5xl leading-none text-bone uppercase md:text-7xl">
+              Consejos
+            </h2>
+          </Reveal>
         </div>
 
         <motion.div
