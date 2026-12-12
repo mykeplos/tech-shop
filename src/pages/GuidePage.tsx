@@ -18,6 +18,7 @@ const SECTIONS: GuideSection[] = [
   { id: 'perfiles', label: 'Según tu perfil' },
   { id: 'errores', label: 'Errores comunes' },
   { id: 'mitos', label: 'Mitos' },
+  { id: 'fuentes', label: 'Fuentes' },
 ]
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -182,6 +183,32 @@ function GuideContent({ guide }: GuideContentProps) {
                   ),
                 }))}
               />
+            </Reveal>
+          </GuideBlock>
+
+          <GuideBlock id="fuentes" eyebrow="Para profundizar" title="Fuentes">
+            <Reveal amount={0.2}>
+              <ul className="flex flex-col gap-3">
+                {guide.sources.map((source) => (
+                  <li key={source.url + source.label}>
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 rounded-card border border-bone/10 glass px-5 py-4 transition-[border-color] duration-300 hover:border-red/40"
+                    >
+                      <span className="min-w-0">
+                        <span className="block text-bone">{source.label}</span>
+                        <span className="block truncate font-mono text-xs text-bone/50">{new URL(source.url).hostname}</span>
+                      </span>
+                      <span aria-hidden="true" className="text-red-soft transition-transform duration-300 group-hover:translate-x-1">
+                        ↗
+                      </span>
+                      <span className="sr-only">(se abre en una pestaña nueva)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           </GuideBlock>
 

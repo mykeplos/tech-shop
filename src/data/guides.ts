@@ -146,6 +146,11 @@ export const GUIDES: Guide[] = [
         body: 'Los equipos actuales gestionan la carga. Lo que más daña la batería es el calor; muchos permiten limitar la carga al 80% si lo usas siempre conectado.',
       },
     ],
+    sources: [
+      { label: 'Microsoft: requisitos de Windows 11', url: 'https://www.microsoft.com/en-us/windows/windows-11-specifications' },
+      { label: 'Notebookcheck: análisis de notebooks', url: 'https://www.notebookcheck.net/' },
+      { label: 'RTINGS: pruebas de notebooks', url: 'https://www.rtings.com/laptop' },
+    ],
   },
   {
     slug: 'celular',
@@ -283,6 +288,11 @@ export const GUIDES: Guide[] = [
         body: 'El celular regula la velocidad para protegerla. Lo que la desgasta es el calor excesivo, por ejemplo jugar mientras carga.',
       },
     ],
+    sources: [
+      { label: 'DXOMARK: pruebas de cámara, batería y pantalla', url: 'https://www.dxomark.com/' },
+      { label: 'Notebookcheck: análisis de smartphones', url: 'https://www.notebookcheck.net/' },
+      { label: 'Android: boletines de seguridad', url: 'https://source.android.com/docs/security/bulletin' },
+    ],
   },
   {
     slug: 'tablet',
@@ -412,6 +422,10 @@ export const GUIDES: Guide[] = [
         title: 'Los niños necesitan una tablet cara',
         body: 'Para apps educativas y videos basta una gama de entrada con buena funda protectora y controles parentales.',
       },
+    ],
+    sources: [
+      { label: 'Notebookcheck: análisis de tablets', url: 'https://www.notebookcheck.net/' },
+      { label: 'Android: boletines de seguridad', url: 'https://source.android.com/docs/security/bulletin' },
     ],
   },
   {
@@ -548,6 +562,11 @@ export const GUIDES: Guide[] = [
         body: 'No hay evidencia sólida de que el sonido cambie con las horas de uso. Lo que cambia es que tu oído se acostumbra.',
       },
     ],
+    sources: [
+      { label: 'RTINGS: pruebas y comparativas de audífonos', url: 'https://www.rtings.com/headphones' },
+      { label: 'OMS: sordera y pérdida de audición', url: 'https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss' },
+      { label: 'Bluetooth SIG: tecnología Bluetooth', url: 'https://www.bluetooth.com/' },
+    ],
   },
   {
     slug: 'monitor',
@@ -677,6 +696,10 @@ export const GUIDES: Guide[] = [
         title: 'HDR siempre mejora la imagen',
         body: 'Muchos monitores dicen tener HDR, pero sin brillo alto (600 nits o más) ni atenuación local, el efecto es pobre o incluso peor.',
       },
+    ],
+    sources: [
+      { label: 'RTINGS: pruebas y comparativas de monitores', url: 'https://www.rtings.com/monitor' },
+      { label: 'VESA DisplayHDR: certificación HDR de pantallas', url: 'https://displayhdr.org/' },
     ],
   },
   {
@@ -812,6 +835,304 @@ export const GUIDES: Guide[] = [
         title: 'Si es resistente al agua, aguanta todo',
         body: 'El agua caliente, el jabón y los saunas afectan los sellos. Una resistencia de 5 ATM no lo vuelve apto para todo uso.',
       },
+    ],
+    sources: [
+      { label: 'Notebookcheck: análisis de smartwatches y wearables', url: 'https://www.notebookcheck.net/' },
+      { label: 'IEC: qué significan las clasificaciones IP', url: 'https://www.iec.ch/ip-ratings' },
+    ],
+  },
+  {
+    slug: 'pc-escritorio',
+    name: 'PC de escritorio',
+    icon: 'desktops',
+    summary:
+      'El equipo con más potencia por peso invertido y el único que puedes mejorar pieza por pieza. Ideal si trabajas, estudias o juegas siempre en el mismo lugar.',
+    uses: [
+      'Trabajar o estudiar muchas horas con monitores grandes y periféricos cómodos.',
+      'Jugar títulos actuales con la mejor calidad gráfica y fluidez.',
+      'Editar video, foto, audio o modelar en 3D con archivos pesados.',
+      'Programar, usar máquinas virtuales o correr varios programas a la vez.',
+      'Hacer streaming o grabar contenido mientras juegas o trabajas.',
+    ],
+    specs: [
+      {
+        name: 'Procesador (CPU)',
+        what: 'Define la rapidez general del equipo: abrir programas, exportar, compilar. En escritorio rinde más que en notebook porque tiene mejor refrigeración.',
+        enough:
+          'Gama media de las últimas generaciones alcanza para casi todo, incluso para jugar. Gama alta solo si editas video, renderizas o haces streaming exigente.',
+      },
+      {
+        name: 'Tarjeta de video (GPU)',
+        what: 'Procesa los gráficos. Es la pieza que más influye en juegos, edición de video acelerada y 3D.',
+        enough:
+          'La integrada basta para oficina y estudio. Para jugar en Full HD, una dedicada de gama media; para 1440p o 4K, gama media-alta o superior.',
+      },
+      {
+        name: 'Memoria RAM',
+        what: 'El espacio de trabajo del equipo. En escritorio casi siempre se puede ampliar después.',
+        enough:
+          '16 GB es lo recomendable hoy. 32 GB para edición de video, máquinas virtuales o juegos exigentes. Prefiere dos módulos iguales (doble canal).',
+      },
+      {
+        name: 'Almacenamiento (SSD)',
+        what: 'Donde viven el sistema, los programas y tus archivos. Los SSD NVMe son varias veces más rápidos que los SATA y que los discos mecánicos.',
+        enough:
+          'SSD NVMe de 1 TB como disco principal. Si guardas mucho video o juegos, suma un segundo disco: es fácil en un PC de escritorio.',
+      },
+      {
+        name: 'Fuente de poder',
+        what: 'Entrega energía a todas las piezas. Una mala fuente puede causar reinicios o dañar componentes.',
+        enough:
+          'Elige una con certificación de eficiencia 80 PLUS y algo de margen sobre el consumo total. Para equipos sin GPU dedicada bastan potencias bajas; con GPU, revisa lo que pide el fabricante de la tarjeta.',
+      },
+      {
+        name: 'Placa madre y gabinete',
+        what: 'La placa conecta todo y define qué puedes agregar después. El gabinete determina el flujo de aire y el espacio para piezas.',
+        enough:
+          'Busca puertos USB suficientes, espacio para ampliar RAM y discos, y un gabinete con buena ventilación frontal. Wifi integrado si no tendrás cable de red.',
+      },
+      {
+        name: 'Monitor y periféricos',
+        what: 'Pantalla, teclado y mouse no vienen incluidos: son parte del presupuesto y de la comodidad diaria.',
+        enough:
+          'Un monitor Full HD de 24" o 1440p de 27" cubre a la mayoría. Para jugar, 144 Hz o más. Teclado y mouse cómodos valen más que luces RGB.',
+      },
+    ],
+    profiles: [
+      {
+        id: 'student',
+        specs: [
+          { label: 'Procesador', value: 'Gama media reciente' },
+          { label: 'RAM', value: '16 GB' },
+          { label: 'GPU', value: 'Integrada o dedicada de entrada' },
+          { label: 'Almacenamiento', value: 'SSD 512 GB–1 TB' },
+          { label: 'Monitor', value: '24" Full HD' },
+        ],
+        why: 'Estudiar en un escritorio fijo con pantalla grande cansa menos que un notebook. Deja espacio para agregar una tarjeta de video si la carrera lo pide.',
+      },
+      {
+        id: 'office',
+        specs: [
+          { label: 'Procesador', value: 'Gama media' },
+          { label: 'RAM', value: '16 GB' },
+          { label: 'GPU', value: 'Integrada' },
+          { label: 'Almacenamiento', value: 'SSD 512 GB' },
+          { label: 'Monitor', value: 'Uno o dos de 24–27"' },
+        ],
+        why: 'Planillas y sistemas no piden potencia, pero dos monitores y buena ergonomía sí cambian la productividad de una jornada completa.',
+      },
+      {
+        id: 'gamer',
+        specs: [
+          { label: 'Procesador', value: 'Gama media-alta' },
+          { label: 'RAM', value: '16–32 GB' },
+          { label: 'GPU', value: 'Dedicada de gama media-alta' },
+          { label: 'Almacenamiento', value: 'SSD NVMe 1–2 TB' },
+          { label: 'Monitor', value: '144 Hz o más' },
+        ],
+        why: 'La GPU define cuántos cuadros por segundo tendrás. Invierte primero ahí y en un monitor rápido; el resto puede mejorarse más adelante.',
+      },
+      {
+        id: 'creator',
+        specs: [
+          { label: 'Procesador', value: 'Gama alta, muchos núcleos' },
+          { label: 'RAM', value: '32–64 GB' },
+          { label: 'GPU', value: 'Dedicada con buena memoria de video' },
+          { label: 'Almacenamiento', value: 'SSD NVMe 2 TB + disco de respaldo' },
+          { label: 'Monitor', value: 'Cobertura de color sRGB 100% o más' },
+        ],
+        why: 'Renderizar y exportar aprovecha cada núcleo y cada GB de RAM. Un monitor con colores fieles y un buen respaldo protegen tu trabajo.',
+      },
+      {
+        id: 'basic',
+        specs: [
+          { label: 'Procesador', value: 'Gama de entrada reciente' },
+          { label: 'RAM', value: '8–16 GB' },
+          { label: 'GPU', value: 'Integrada' },
+          { label: 'Almacenamiento', value: 'SSD 256–512 GB' },
+        ],
+        why: 'Para navegar, ver series y hacer trámites basta un equipo compacto. Con SSD y RAM suficiente se mantiene ágil por años.',
+      },
+    ],
+    mistakes: [
+      {
+        title: 'Ahorrar en la fuente de poder',
+        body: 'Una fuente genérica puede fallar con la carga y llevarse otras piezas con ella. Es lo último donde conviene recortar.',
+      },
+      {
+        title: 'Gastar todo en el procesador',
+        body: 'Para jugar, la tarjeta de video pesa mucho más. Un procesador tope de línea con una GPU básica rinde peor que un equilibrio entre ambos.',
+      },
+      {
+        title: 'Olvidar el monitor y los periféricos',
+        body: 'Un gran PC conectado a un monitor lento o chico desperdicia potencia. Presupuesta pantalla, teclado y mouse desde el inicio.',
+      },
+      {
+        title: 'No revisar compatibilidad',
+        body: 'Socket del procesador, tipo de RAM, tamaño de la GPU y del gabinete deben calzar entre sí. Revisa las especificaciones de cada pieza antes de comprar.',
+      },
+    ],
+    myths: [
+      {
+        title: 'Armar un PC es muy difícil',
+        body: 'Las piezas encajan de una sola forma y hay guías paso a paso. Con paciencia y cuidado, la mayoría lo logra en una tarde.',
+      },
+      {
+        title: 'Más luces RGB, más rendimiento',
+        body: 'Las luces son solo estética. El rendimiento depende de las piezas y de una buena ventilación.',
+      },
+      {
+        title: 'Hay que cambiar el PC completo cada pocos años',
+        body: 'Esa es justamente su ventaja: puedes cambiar solo la GPU, sumar RAM o un disco y extender su vida varios años.',
+      },
+    ],
+    sources: [
+      { label: 'Microsoft: requisitos de Windows 11', url: 'https://www.microsoft.com/en-us/windows/windows-11-specifications' },
+      { label: 'Steam: encuesta de hardware y software', url: 'https://store.steampowered.com/hwsurvey' },
+      { label: 'Adobe: requisitos de sistema de Premiere Pro', url: 'https://helpx.adobe.com/premiere-pro/system-requirements.html' },
+    ],
+  },
+  {
+    slug: 'consola',
+    name: 'Consola',
+    icon: 'consoles',
+    summary:
+      'Enchufar y jugar en la TV del living. Antes de elegir, piensa en qué juegos quieres, con quién juegas y qué pantalla tienes.',
+    uses: [
+      'Jugar en la TV del living sin configurar nada.',
+      'Partidas locales en familia o con amigos en la misma pantalla.',
+      'Jugar en línea con amigos y comunidades.',
+      'Ver series, películas y música desde apps de streaming.',
+      'Jugar en modo portátil, en el caso de las consolas híbridas o de mano.',
+    ],
+    specs: [
+      {
+        name: 'Catálogo de juegos',
+        what: 'Cada plataforma tiene juegos exclusivos y servicios propios. Es lo que más define la experiencia, más que la potencia.',
+        enough:
+          'Revisa que los juegos que más te interesan (y los que juegan tus amigos) estén en esa plataforma antes de fijarte en specs.',
+      },
+      {
+        name: 'Resolución y cuadros por segundo',
+        what: 'Qué tan nítida (1080p, 1440p, 4K) y qué tan fluida (30, 60 o 120 fps) se ve la imagen.',
+        enough:
+          'Con una TV 4K, una consola de generación actual aprovecha mejor la pantalla. Para juegos de acción, 60 fps se nota más que la resolución.',
+      },
+      {
+        name: 'Almacenamiento',
+        what: 'Los juegos actuales ocupan decenas de GB cada uno, y parte del disco viene ocupado por el sistema.',
+        enough:
+          'Considera que el espacio interno alcanza para unos pocos juegos grandes. Si juegas mucho en digital, revisa si admite ampliar con SSD o tarjeta de memoria.',
+      },
+      {
+        name: 'Formato físico o digital',
+        what: 'Algunos modelos traen lector de discos y otros solo permiten comprar juegos descargables.',
+        enough:
+          'Con lector puedes comprar, vender o prestar juegos usados. La versión digital es más simple, pero depende de la tienda en línea y de tu conexión.',
+      },
+      {
+        name: 'Conexión a la TV',
+        what: 'Las funciones avanzadas (120 Hz, VRR, modo de baja latencia) dependen de que la TV y el cable HDMI las soporten.',
+        enough:
+          'Para 4K a 60 fps basta HDMI 2.0. Para 120 Hz y VRR necesitas una TV con HDMI 2.1 y activar el modo juego.',
+      },
+      {
+        name: 'Suscripciones en línea',
+        what: 'Jugar en línea y acceder a catálogos de juegos suele requerir una suscripción mensual o anual.',
+        enough:
+          'Si juegas solo, puedes prescindir de ella. Si juegas en línea o pruebas muchos títulos, un plan de catálogo suele salir más conveniente que comprar cada juego.',
+      },
+      {
+        name: 'Portabilidad',
+        what: 'Las consolas híbridas o de mano se pueden usar fuera de la TV con su propia pantalla y batería.',
+        enough:
+          'Si viajas o compartes la TV, una portátil gana. Si solo juegas en casa y buscas la mejor imagen, una de sobremesa rinde más.',
+      },
+    ],
+    profiles: [
+      {
+        id: 'student',
+        specs: [
+          { label: 'Tipo', value: 'Portátil o híbrida' },
+          { label: 'Almacenamiento', value: 'Ampliable con tarjeta' },
+          { label: 'Formato', value: 'Físico, para revender juegos' },
+        ],
+        why: 'Se lleva entre casa y pensión o se usa en ratos libres sin ocupar la TV. Los juegos físicos se pueden vender o intercambiar.',
+      },
+      {
+        id: 'office',
+        specs: [
+          { label: 'Tipo', value: 'Sobremesa, versión básica' },
+          { label: 'Uso', value: 'Juego de fin de semana y streaming' },
+          { label: 'Suscripción', value: 'Opcional' },
+        ],
+        why: 'Para desconectarse después del trabajo no hace falta el modelo más potente. Encender y jugar sin complicaciones es lo que más vale.',
+      },
+      {
+        id: 'gamer',
+        specs: [
+          { label: 'Tipo', value: 'Sobremesa de generación actual' },
+          { label: 'Imagen', value: '4K / 120 Hz con TV HDMI 2.1' },
+          { label: 'Almacenamiento', value: '1 TB o más, ampliable' },
+          { label: 'Suscripción', value: 'Para jugar en línea' },
+        ],
+        why: 'Sacar el máximo depende tanto de la consola como de la TV: alta tasa de refresco, VRR y modo juego reducen la latencia.',
+      },
+      {
+        id: 'creator',
+        specs: [
+          { label: 'Tipo', value: 'Sobremesa de generación actual' },
+          { label: 'Captura', value: 'Grabación integrada o capturadora externa' },
+          { label: 'Conexión', value: 'Internet por cable' },
+        ],
+        why: 'Para transmitir o grabar partidas, una conexión estable y una capturadora dan mejor calidad que la grabación básica del sistema.',
+      },
+      {
+        id: 'basic',
+        specs: [
+          { label: 'Tipo', value: 'Híbrida o sobremesa simple' },
+          { label: 'Juegos', value: 'Familiares y multijugador local' },
+          { label: 'Controles', value: 'Uno extra para jugar de a dos' },
+        ],
+        why: 'Para jugar en familia importan los juegos fáciles y tener controles suficientes, no la potencia gráfica.',
+      },
+    ],
+    mistakes: [
+      {
+        title: 'Elegir por potencia y no por juegos',
+        body: 'De nada sirve la consola más potente si los juegos que quieres están en otra plataforma. Parte por el catálogo.',
+      },
+      {
+        title: 'No activar el modo juego de la TV',
+        body: 'Sin él, la TV procesa la imagen y agrega retardo. Activarlo mejora notablemente la respuesta de los controles.',
+      },
+      {
+        title: 'Olvidar el costo de controles y suscripción',
+        body: 'Un segundo control y la suscripción en línea son gastos frecuentes. Súmalos al decidir.',
+      },
+      {
+        title: 'Quedarse sin espacio a las semanas',
+        body: 'Con pocos juegos grandes el disco se llena. Revisa cuánto espacio libre trae realmente y si se puede ampliar.',
+      },
+    ],
+    myths: [
+      {
+        title: 'Cualquier cable HDMI sirve igual',
+        body: 'Para 4K a 120 Hz se necesita un cable certificado para HDMI 2.1. Usa el que viene con la consola o uno certificado.',
+      },
+      {
+        title: 'Las consolas no se pueden mejorar en nada',
+        body: 'El procesador y la gráfica no cambian, pero muchas permiten ampliar el almacenamiento y reciben mejoras de sistema por años.',
+      },
+      {
+        title: 'Si la TV es 4K, todo se verá en 4K',
+        body: 'Depende del juego y de la consola: muchos títulos priorizan fluidez y escalan la imagen desde una resolución menor.',
+      },
+    ],
+    sources: [
+      { label: 'RTINGS: TVs para jugar (latencia, HDMI 2.1, VRR)', url: 'https://www.rtings.com/tv' },
+      { label: 'HDMI Licensing: especificación HDMI 2.1', url: 'https://www.hdmi.org/' },
+      { label: 'PEGI: clasificación de edad de videojuegos', url: 'https://pegi.info/' },
     ],
   },
 ]

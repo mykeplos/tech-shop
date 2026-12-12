@@ -33,6 +33,13 @@ export type Guide = {
   profiles: GuideProfile[]
   mistakes: GuideNote[]
   myths: GuideNote[]
+  /** External references backing the guide */
+  sources: GuideSource[]
+}
+
+export type GuideSource = {
+  label: string
+  url: string
 }
 
 export const GUIDE_PROFILE_LABELS: Record<GuideProfileId, string> = {
