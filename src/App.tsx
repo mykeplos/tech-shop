@@ -7,6 +7,7 @@ import { Preloader } from './components/layout/Preloader'
 import { PreloaderProvider } from './components/layout/PreloaderContext'
 import { ScrollProgress } from './components/layout/ScrollProgress'
 import { CartProvider } from './features/cart/CartContext'
+import { Deals } from './features/home/sections/Deals'
 import { FeaturedProducts } from './features/home/sections/FeaturedProducts'
 import { Hero } from './features/home/sections/Hero'
 import { Marquee } from './features/home/sections/Marquee'
@@ -34,6 +35,7 @@ export default function App() {
                 <Hero />
                 <Marquee />
                 <FeaturedProducts />
+                <Deals />
                 <Tips />
               </>
             )}
