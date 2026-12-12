@@ -10,6 +10,7 @@ import {
 } from 'motion/react'
 import heroProduct from '../../../assets/hero-product.svg'
 import { MagneticButton } from '../../../components/ui/MagneticButton'
+import { ParallaxWord } from '../../../components/ui/ParallaxWord'
 import { usePreloader } from '../../../hooks/usePreloader'
 
 type Badge = {
@@ -128,9 +129,12 @@ export function Hero() {
         style={reduceMotion ? undefined : { y: bgY }}
         className="pointer-events-none absolute inset-x-0 top-8 -z-10 flex justify-center select-none"
       >
-        <span className="font-display text-[38vw] leading-none tracking-tight text-bone/3 uppercase md:text-[30vw]">
+        <ParallaxWord
+          distance={-20}
+          className="font-display text-[38vw] leading-none tracking-tight text-bone/3 uppercase md:text-[30vw]"
+        >
           Tech
-        </span>
+        </ParallaxWord>
       </motion.div>
 
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-2">

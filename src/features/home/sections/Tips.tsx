@@ -1,4 +1,5 @@
 import { Reveal } from '../../../components/ui/Reveal'
+import { ParallaxWord } from '../../../components/ui/ParallaxWord'
 import { motion, useReducedMotion, type Variants } from 'motion/react'
 import { PostCard } from '../../../components/ui/PostCard'
 import { POSTS } from '../../../data/posts'
@@ -26,12 +27,12 @@ export function Tips() {
     <section id="consejos" className="relative isolate overflow-hidden py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-6">
         <div className="relative mb-10 text-center md:text-left">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-6 left-1/2 -z-10 -translate-x-1/2 font-display text-[22vw] leading-none text-bone/3 uppercase select-none md:left-0 md:translate-x-0 md:text-[14vw]"
+          <ParallaxWord
+            distance={15}
+            className="absolute -top-6 left-1/2 -z-10 -translate-x-1/2 font-display text-[22vw] leading-none whitespace-nowrap text-bone/3 uppercase md:left-0 md:translate-x-0 md:text-[14vw]"
           >
             Consejos
-          </span>
+          </ParallaxWord>
           <Reveal>
             <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-red uppercase">
               Aprende antes de comprar
