@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## Objetivo
-TechUso: sitio de consejos de tecnología: guías de compra, tips y comparativas de dispositivos. No es tienda: sin precios, carrito ni pagos.
+TechUso: sitio de consejos de tecnología: guías de compra, tips y comparativas de dispositivos. No es tienda: sin carrito ni pagos; las guías muestran modelos recomendados con rangos de precio referenciales (CLP) y link a Solotodo.
 La versión tienda está respaldada en el tag `v0-shop`.
 
 ## Stack
@@ -25,11 +25,11 @@ src/
   hooks/       hooks compartidos (useX)
   lib/         utilidades y helpers puros
   types/       tipos compartidos
-  data/        datos mock (posts, guides; sin precios ni marcas)
+  data/        datos mock (posts, guides, guideModels: modelos y rangos CLP verificados)
   App.tsx
   main.tsx
   index.css
-public/        estáticos servidos tal cual (posts/, devices/)
+public/        estáticos servidos tal cual (posts/, compare/, models/)
 ```
 
 ## Sitio

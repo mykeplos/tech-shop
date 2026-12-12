@@ -1,6 +1,9 @@
 import type { Guide } from '../types/guide'
+import { GUIDE_MODELS, PRICES_UPDATED_AT } from './guideModels'
 
-export const GUIDES: Guide[] = [
+type GuideContent = Omit<Guide, 'models' | 'pricesUpdatedAt'>
+
+const GUIDE_CONTENT: GuideContent[] = [
   {
     slug: 'notebook',
     name: 'Notebook',
@@ -1410,6 +1413,12 @@ export const GUIDES: Guide[] = [
     ],
   },
 ]
+
+export const GUIDES: Guide[] = GUIDE_CONTENT.map((guide) => ({
+  ...guide,
+  models: GUIDE_MODELS[guide.slug] ?? [],
+  pricesUpdatedAt: PRICES_UPDATED_AT,
+}))
 
 export function findGuide(slug: string | undefined): Guide | undefined {
   return GUIDES.find((guide) => guide.slug === slug)

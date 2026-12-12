@@ -7,6 +7,7 @@ import { Reveal } from '../components/ui/Reveal'
 import { findGuide, GUIDES } from '../data/guides'
 import { GuideToc, type GuideSection } from '../features/guides/GuideToc'
 import { ProfileTabs } from '../features/guides/ProfileTabs'
+import { RecommendedModels } from '../features/guides/RecommendedModels'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { usePreloader } from '../hooks/usePreloader'
 import type { Guide } from '../types/guide'
@@ -16,6 +17,7 @@ const SECTIONS: GuideSection[] = [
   { id: 'para-que-sirve', label: 'Para qué sirve' },
   { id: 'que-mirar', label: 'Qué mirar al elegir' },
   { id: 'perfiles', label: 'Según tu perfil' },
+  { id: 'modelos', label: 'Modelos recomendados' },
   { id: 'errores', label: 'Errores comunes' },
   { id: 'mitos', label: 'Mitos' },
   { id: 'fuentes', label: 'Fuentes' },
@@ -93,7 +95,7 @@ function GuideContent({ guide }: GuideContentProps) {
           <motion.ul variants={heroItem} className="mt-8 flex flex-wrap gap-3 text-sm text-bone/60">
             <li className="rounded-full border border-bone/15 px-4 py-1.5">{guide.specs.length} specs explicadas</li>
             <li className="rounded-full border border-bone/15 px-4 py-1.5">{guide.profiles.length} perfiles de uso</li>
-            <li className="rounded-full border border-bone/15 px-4 py-1.5">Sin marcas ni precios</li>
+            <li className="rounded-full border border-bone/15 px-4 py-1.5">{guide.models.length} modelos recomendados</li>
           </motion.ul>
         </motion.div>
       </section>
@@ -149,6 +151,12 @@ function GuideContent({ guide }: GuideContentProps) {
           <GuideBlock id="perfiles" eyebrow="Lo recomendado para ti" title="Según tu perfil">
             <Reveal amount={0.2}>
               <ProfileTabs profiles={guide.profiles} />
+            </Reveal>
+          </GuideBlock>
+
+          <GuideBlock id="modelos" eyebrow="Marcas y precios en Chile" title="Modelos recomendados">
+            <Reveal amount={0.1}>
+              <RecommendedModels models={guide.models} pricesUpdatedAt={guide.pricesUpdatedAt} icon={guide.icon} />
             </Reveal>
           </GuideBlock>
 
