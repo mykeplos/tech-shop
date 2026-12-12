@@ -8,8 +8,13 @@ export type PlaceholderIcon =
   | 'accessories'
   | 'desktops'
   | 'consoles'
+  | 'os'
+  | 'speakers'
 
 const ICONS: Record<PlaceholderIcon, string> = {
+  os: '<rect x="60" y="60" width="180" height="140" rx="10" fill="none" stroke="#EDE6D8" stroke-width="6"/><path d="M60 88h180" stroke="#EDE6D8" stroke-width="6"/><circle cx="80" cy="74" r="5" fill="#B3261E"/><circle cx="98" cy="74" r="5" fill="#EDE6D8"/><rect x="82" y="108" width="50" height="38" rx="4" fill="none" stroke="#EDE6D8" stroke-width="5"/><rect x="146" y="108" width="72" height="72" rx="4" fill="none" stroke="#EDE6D8" stroke-width="5"/><rect x="82" y="158" width="50" height="22" rx="4" fill="#B3261E"/>',
+  speakers:
+    '<rect x="95" y="45" width="110" height="170" rx="14" fill="none" stroke="#EDE6D8" stroke-width="6"/><circle cx="150" cy="88" r="16" fill="none" stroke="#EDE6D8" stroke-width="6"/><circle cx="150" cy="158" r="34" fill="none" stroke="#EDE6D8" stroke-width="6"/><circle cx="150" cy="158" r="10" fill="#B3261E"/>',
   desktops:
     '<rect x="45" y="70" width="140" height="95" rx="8" fill="none" stroke="#EDE6D8" stroke-width="6"/><path d="M115 165v22M85 192h60" stroke="#EDE6D8" stroke-width="6" stroke-linecap="round"/><rect x="205" y="68" width="48" height="126" rx="6" fill="none" stroke="#EDE6D8" stroke-width="6"/><circle cx="229" cy="94" r="6" fill="#B3261E"/>',
   consoles:

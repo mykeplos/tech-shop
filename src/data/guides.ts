@@ -1135,6 +1135,280 @@ export const GUIDES: Guide[] = [
       { label: 'PEGI: clasificación de edad de videojuegos', url: 'https://pegi.info/' },
     ],
   },
+  {
+    slug: 'sistemas-operativos',
+    name: 'Sistemas operativos',
+    icon: 'os',
+    summary:
+      'Windows, macOS, Linux (Ubuntu) o ChromeOS: el sistema define qué programas y juegos puedes usar. Elige según lo que haces a diario, no por moda.',
+    uses: [
+      'Windows: el más compatible con programas de oficina, software específico de trabajo y juegos de PC.',
+      'macOS: integración con iPhone/iPad, edición de video, foto y música, y equipos muy eficientes en batería.',
+      'Linux (Ubuntu): programación, servidores, revivir equipos antiguos y quien quiere control total y gratis.',
+      'ChromeOS: estudio y navegación basados en la web, con equipos simples, baratos y fáciles de administrar.',
+    ],
+    specs: [
+      {
+        name: 'Windows',
+        what: 'Para quién: la mayoría de usuarios, oficinas y gamers. Pros: enorme catálogo de programas y juegos, amplia variedad de equipos y precios. Contras: más mantenimiento (actualizaciones, antivirus), publicidad y apps preinstaladas.',
+        enough:
+          'Compatibilidad: prácticamente todo el software de escritorio y casi todos los juegos de PC. Es la opción segura si no sabes qué programa vas a necesitar.',
+      },
+      {
+        name: 'macOS',
+        what: 'Para quién: creadores, estudiantes y quien ya usa iPhone. Pros: muy estable, gran batería en chips Apple Silicon, buena integración entre dispositivos. Contras: solo en equipos Apple, ampliar RAM o disco no es posible después de comprar.',
+        enough:
+          'Compatibilidad: excelente en apps creativas y de productividad; algunos programas técnicos o de empresa solo existen para Windows. En juegos el catálogo es mucho menor.',
+      },
+      {
+        name: 'Linux (Ubuntu)',
+        what: 'Para quién: programadores, curiosos y equipos antiguos. Pros: gratis, liviano, seguro y muy personalizable. Contras: requiere aprender algo más y algunos programas comerciales no tienen versión oficial.',
+        enough:
+          'Compatibilidad: muy buena en desarrollo y herramientas libres; para Office o Adobe hay que usar versiones web o alternativas. Muchos juegos de Steam funcionan con Proton, pero varios con anti-trampas en línea no.',
+      },
+      {
+        name: 'ChromeOS',
+        what: 'Para quién: estudiantes, uso básico y colegios. Pros: enciende rápido, casi no requiere mantenimiento, actualizaciones automáticas y equipos económicos. Contras: depende mucho de internet y del navegador.',
+        enough:
+          'Compatibilidad: apps web y de Android; los programas de escritorio de Windows no funcionan. Para jugar depende del juego en la nube. Revisa la fecha de fin de actualizaciones del modelo antes de comprar.',
+      },
+      {
+        name: 'Programas que necesitas',
+        what: 'Antes de elegir, anota los programas obligatorios de tu trabajo o carrera y revisa en qué sistemas existen.',
+        enough:
+          'Si alguno es exclusivo de un sistema, la decisión está tomada. Si todo es web (correo, documentos, videollamadas), cualquiera sirve.',
+      },
+      {
+        name: 'Juegos',
+        what: 'La mayoría de los juegos de PC se publica para Windows; Mac y Linux reciben solo una parte.',
+        enough:
+          'Si jugar es prioridad, Windows es la opción más simple. En Linux revisa la compatibilidad juego por juego antes de cambiarte.',
+      },
+    ],
+    profiles: [
+      {
+        id: 'student',
+        specs: [
+          { label: 'Sistema', value: 'ChromeOS, Windows o macOS' },
+          { label: 'Clave', value: 'Programas que pide la carrera' },
+          { label: 'Alternativa', value: 'Linux si estudias informática' },
+        ],
+        why: 'Si todo es web, un Chromebook basta. Carreras con software específico (ingeniería, diseño, arquitectura) suelen pedir Windows o macOS.',
+      },
+      {
+        id: 'office',
+        specs: [
+          { label: 'Sistema', value: 'Windows' },
+          { label: 'Alternativa', value: 'macOS si la empresa lo soporta' },
+          { label: 'Clave', value: 'Compatibilidad con software de la empresa' },
+        ],
+        why: 'Windows sigue siendo el estándar en la mayoría de las oficinas: programas contables, ERP y periféricos suelen asumirlo.',
+      },
+      {
+        id: 'gamer',
+        specs: [
+          { label: 'Sistema', value: 'Windows' },
+          { label: 'Alternativa', value: 'Linux con Proton (revisar cada juego)' },
+          { label: 'Evitar', value: 'macOS o ChromeOS para jugar en local' },
+        ],
+        why: 'Casi todo el catálogo de PC y los sistemas anti-trampas funcionan en Windows. Linux mejoró mucho, pero no es universal.',
+      },
+      {
+        id: 'creator',
+        specs: [
+          { label: 'Sistema', value: 'macOS o Windows' },
+          { label: 'Clave', value: 'Tu programa de edición' },
+          { label: 'Alternativa', value: 'Linux con herramientas libres' },
+        ],
+        why: 'Ambos tienen los programas profesionales de video, foto y audio. Algunos son exclusivos de Mac; otros rinden mejor con tarjetas de video que solo hay en PC.',
+      },
+      {
+        id: 'basic',
+        specs: [
+          { label: 'Sistema', value: 'ChromeOS o Windows' },
+          { label: 'Alternativa', value: 'Linux en un equipo antiguo' },
+          { label: 'Clave', value: 'Simplicidad y seguridad' },
+        ],
+        why: 'Para navegar, ver series y videollamadas, ChromeOS casi no requiere mantenimiento. Linux puede darle una segunda vida a un PC viejo.',
+      },
+    ],
+    mistakes: [
+      {
+        title: 'No revisar los programas obligatorios',
+        body: 'Cambiarse de sistema y descubrir que el software del trabajo o la universidad no existe ahí es el error más caro. Revisa antes.',
+      },
+      {
+        title: 'Comprar un Chromebook para jugar o editar',
+        body: 'ChromeOS no corre juegos ni programas de escritorio de Windows. Para eso necesitas otro sistema.',
+      },
+      {
+        title: 'Ignorar el fin de soporte',
+        body: 'Un sistema sin actualizaciones de seguridad es riesgoso. Revisa hasta cuándo recibe soporte la versión o el modelo que compras.',
+      },
+      {
+        title: 'Instalar Linux sin respaldo',
+        body: 'Instalarlo junto a otro sistema puede borrar datos si te equivocas de disco. Respalda todo antes de empezar.',
+      },
+    ],
+    myths: [
+      {
+        title: 'Mac y Linux no tienen virus',
+        body: 'Son blancos menos frecuentes, pero no inmunes. Mantener el sistema actualizado y cuidar lo que descargas aplica a todos.',
+      },
+      {
+        title: 'Linux es solo para expertos',
+        body: 'Distribuciones como Ubuntu tienen instalador gráfico y tienda de apps. Para uso básico no necesitas la terminal.',
+      },
+      {
+        title: 'Un Chromebook no sirve sin internet',
+        body: 'Puedes usar documentos, correo y apps offline si los configuras antes. Pero sí está pensado para estar conectado.',
+      },
+    ],
+    sources: [
+      { label: 'Microsoft: requisitos de Windows 11', url: 'https://www.microsoft.com/windows/windows-11-specifications' },
+      { label: 'Apple: soporte de macOS', url: 'https://support.apple.com/macos' },
+      { label: 'Ubuntu: documentación oficial', url: 'https://help.ubuntu.com/' },
+      { label: 'Google: política de actualizaciones de ChromeOS', url: 'https://support.google.com/chrome/a/answer/6220366' },
+      { label: 'ProtonDB: compatibilidad de juegos en Linux', url: 'https://www.protondb.com/' },
+    ],
+  },
+  {
+    slug: 'parlantes',
+    name: 'Parlantes',
+    icon: 'speakers',
+    summary:
+      'Desde un parlante Bluetooth para la mochila hasta una barra de sonido para la TV. Lo importante es el lugar donde los usarás y cómo los conectas.',
+    uses: [
+      'Escuchar música en casa o en el escritorio con mejor sonido que el del computador.',
+      'Llevar música a la playa, el parque o un asado con un parlante portátil.',
+      'Mejorar el sonido de la TV con una barra de sonido.',
+      'Jugar y ver películas con sonido envolvente.',
+      'Controlar música y la casa por voz con un parlante inteligente.',
+    ],
+    specs: [
+      {
+        name: 'Tipo de parlante',
+        what: 'Portátil Bluetooth, parlantes de escritorio, barra de sonido, inteligente o equipo de estantería. Cada uno resuelve un uso distinto.',
+        enough:
+          'Portátil para moverte, escritorio para el PC, barra de sonido para la TV. No esperes que un portátil chico llene un living grande.',
+      },
+      {
+        name: 'Potencia y tamaño',
+        what: 'La potencia (W) da una idea del volumen, pero el tamaño de los conos y la caja define cuánto bajo pueden reproducir.',
+        enough:
+          'Para escritorio o pieza bastan parlantes pequeños. Para un living o exteriores busca un equipo más grande o con subwoofer.',
+      },
+      {
+        name: 'Conectividad',
+        what: 'Bluetooth, Wi-Fi, cable (3,5 mm, óptico, HDMI ARC/eARC) o USB.',
+        enough:
+          'Bluetooth basta para música del celular. Para la TV, HDMI ARC/eARC permite usar el control de la TV. Wi-Fi permite multiroom y mejor calidad.',
+      },
+      {
+        name: 'Batería',
+        what: 'En los portátiles, cuántas horas suena sin enchufe. Baja bastante a volumen alto.',
+        enough:
+          'Apunta a 10 horas o más declaradas para uso de un día completo. Carga por USB-C es lo más práctico.',
+      },
+      {
+        name: 'Resistencia al agua (IP)',
+        what: 'La certificación IP indica protección contra polvo y agua. IPX7 o IP67 aguanta inmersión breve.',
+        enough:
+          'Si lo llevas a la playa o piscina, busca IP67. Para uso en casa no es necesario.',
+      },
+      {
+        name: 'Subwoofer y canales',
+        what: 'El subwoofer reproduce los graves. Los canales (2.0, 2.1, 5.1) indican cuántas fuentes de sonido hay.',
+        enough:
+          'Para música en escritorio, 2.0 o 2.1. Para cine en casa, una barra con subwoofer o un sistema 5.1 da sonido envolvente real.',
+      },
+    ],
+    profiles: [
+      {
+        id: 'student',
+        specs: [
+          { label: 'Tipo', value: 'Portátil Bluetooth' },
+          { label: 'Batería', value: '10 h o más' },
+          { label: 'Extra', value: 'Resistente al agua' },
+        ],
+        why: 'Un parlante portátil sirve en la pieza, en la pensión y en salidas. Compacto y resistente para llevarlo a todas partes.',
+      },
+      {
+        id: 'office',
+        specs: [
+          { label: 'Tipo', value: 'Parlantes de escritorio 2.0' },
+          { label: 'Conexión', value: 'USB o 3,5 mm' },
+          { label: 'Extra', value: 'Control de volumen al alcance' },
+        ],
+        why: 'Para música de fondo y videollamadas basta un par compacto. Mejoran mucho el sonido del computador sin ocupar espacio.',
+      },
+      {
+        id: 'gamer',
+        specs: [
+          { label: 'Tipo', value: '2.1 de escritorio o barra con subwoofer' },
+          { label: 'Conexión', value: 'Cable u óptico (menor latencia)' },
+          { label: 'Extra', value: 'Sonido envolvente virtual' },
+        ],
+        why: 'El subwoofer da impacto a explosiones y música. Bluetooth puede tener retardo; por cable el sonido va sincronizado con la imagen.',
+      },
+      {
+        id: 'creator',
+        specs: [
+          { label: 'Tipo', value: 'Monitores de estudio' },
+          { label: 'Sonido', value: 'Respuesta plana' },
+          { label: 'Conexión', value: 'Interfaz de audio (XLR o TRS)' },
+        ],
+        why: 'Para mezclar audio o editar video necesitas escuchar el sonido tal cual es, sin bajos exagerados. Los monitores de estudio están hechos para eso.',
+      },
+      {
+        id: 'basic',
+        specs: [
+          { label: 'Tipo', value: 'Barra de sonido o parlante inteligente' },
+          { label: 'Conexión', value: 'HDMI ARC o Wi-Fi' },
+          { label: 'Extra', value: 'Control por voz o con el control de la TV' },
+        ],
+        why: 'Una barra de sonido mejora diálogos de la TV de inmediato. Un parlante inteligente pone música con solo pedirla.',
+      },
+    ],
+    mistakes: [
+      {
+        title: 'Fijarse solo en los watts',
+        body: 'Los watts "pico" o "PMPO" son cifras de marketing. Compara potencia RMS o, mejor, reseñas con mediciones.',
+      },
+      {
+        title: 'Usar Bluetooth para juegos o TV',
+        body: 'El retardo del Bluetooth puede desincronizar sonido e imagen. Para la TV usa HDMI ARC u óptico.',
+      },
+      {
+        title: 'Ponerlos en cualquier lugar',
+        body: 'Pegados a una pared o en el suelo cambian mucho los graves. A la altura de los oídos y separados suenan mejor.',
+      },
+      {
+        title: 'Comprar una barra sin revisar puertos de la TV',
+        body: 'Si tu TV no tiene HDMI ARC u óptico, la conexión será limitada. Revisa antes de comprar.',
+      },
+    ],
+    myths: [
+      {
+        title: 'Más watts es mejor sonido',
+        body: 'La potencia solo indica volumen posible. La calidad depende del diseño, los componentes y la afinación.',
+      },
+      {
+        title: 'Un parlante grande siempre suena mejor',
+        body: 'Más tamaño ayuda con los graves, pero un parlante pequeño bien diseñado puede sonar más claro que uno grande barato.',
+      },
+      {
+        title: 'Las barras de sonido reemplazan un 5.1 real',
+        body: 'Simulan sonido envolvente, pero un sistema con parlantes traseros reales sigue siendo más inmersivo.',
+      },
+    ],
+    sources: [
+      { label: 'RTINGS: reseñas y mediciones de parlantes y barras de sonido', url: 'https://www.rtings.com/speaker' },
+      { label: 'IEC: códigos de protección IP (IEC 60529)', url: 'https://www.iec.ch/ip-ratings' },
+      { label: 'HDMI Licensing: ARC y eARC', url: 'https://www.hdmi.org/' },
+      { label: 'Bluetooth SIG: tecnología de audio Bluetooth', url: 'https://www.bluetooth.com/' },
+    ],
+  },
 ]
 
 export function findGuide(slug: string | undefined): Guide | undefined {
