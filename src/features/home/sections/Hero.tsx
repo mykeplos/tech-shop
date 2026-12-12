@@ -54,7 +54,7 @@ export function Hero() {
         style={reduceMotion ? undefined : { y: bgY }}
         className="pointer-events-none absolute inset-x-0 top-8 -z-10 flex justify-center select-none"
       >
-        <span className="font-display text-[38vw] leading-none tracking-tight text-bone/5 uppercase md:text-[30vw]">
+        <span className="font-display text-[38vw] leading-none tracking-tight text-bone/3 uppercase md:text-[30vw]">
           Tech
         </span>
       </motion.div>
@@ -126,11 +126,18 @@ export function Hero() {
             aria-hidden="true"
             className="absolute inset-0 -z-10 m-auto size-3/4 rounded-full bg-red/40 blur-3xl"
           />
-          <img
-            src={heroProduct}
-            alt="Smartphone de última generación"
-            className="relative w-full drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
-          />
+          <motion.div
+            animate={reduceMotion ? undefined : { y: [-8, 8] }}
+            transition={{ duration: 4, ease: 'easeInOut', repeat: Infinity, repeatType: 'mirror' }}
+          >
+            <motion.img
+              src={heroProduct}
+              alt="Smartphone de última generación"
+              whileHover={reduceMotion ? undefined : { rotate: -4, scale: 1.03 }}
+              transition={{ duration: 0.5, ease: EASE }}
+              className="relative w-full drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
+            />
+          </motion.div>
         </motion.div>
       </div>
 
