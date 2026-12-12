@@ -5,6 +5,8 @@ import { useCart } from '../../features/cart/useCart'
 import { MAX_QUANTITY } from '../../features/cart/cartReducer'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
 import { formatPrice } from '../../lib/formatPrice'
+import { env } from '../../lib/env'
+import { buildOrderMessage, buildWhatsAppUrl } from '../../features/cart/whatsapp'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -142,13 +144,30 @@ export function CartDrawer() {
                     <span className="text-sm tracking-[0.2em] text-bone/60 uppercase">Subtotal</span>
                     <span className="text-2xl font-bold text-bone">{formatPrice(total)}</span>
                   </div>
-                  <button
-                    type="button"
-                    disabled
-                    className="rounded-full bg-red px-6 py-3 text-sm font-semibold tracking-wide text-bone uppercase shadow-[0_0_24px_-6px] shadow-red/60 disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    Pedir por WhatsApp
-                  </button>
+                  {env.whatsappNumber ? (
+                    <a
+                      href={buildWhatsAppUrl(env.whatsappNumber, buildOrderMessage(items, total))}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full bg-red px-6 py-3 text-center text-sm font-semibold tracking-wide text-bone uppercase shadow-[0_0_24px_-6px] shadow-red/60 transition-opacity hover:opacity-90"
+                    >
+                      Pedir por WhatsApp
+                    </a>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        disabled
+                        aria-describedby="whatsapp-unavailable"
+                        className="rounded-full bg-red px-6 py-3 text-sm font-semibold tracking-wide text-bone uppercase shadow-[0_0_24px_-6px] shadow-red/60 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        Pedir por WhatsApp
+                      </button>
+                      <p id="whatsapp-unavailable" className="text-center text-xs text-red">
+                        Pedidos por WhatsApp no disponibles por ahora.
+                      </p>
+                    </>
+                  )}
                   <button
                     type="button"
                     disabled
@@ -156,7 +175,7 @@ export function CartDrawer() {
                   >
                     Pagar online
                   </button>
-                  <p className="text-center text-xs text-bone/40">Pronto disponible</p>
+                  <p className="text-center text-xs text-bone/40">Pago online pronto disponible</p>
                 </footer>
               </>
             )}
