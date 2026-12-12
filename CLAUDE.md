@@ -58,6 +58,7 @@ public/        estáticos servidos tal cual
 - Responder SIEMPRE en español (código y commits en inglés).
 - La regla CMD aplica a comandos que se le indiquen al usuario. La herramienta Bash interna se usa normal (no envolver en `cmd //c`). Commits con `-m` simple.
 - Terminal: usar solo CMD; PowerShell solo si es imprescindible.
+- No hay Python en este equipo; editar archivos con Edit/Write, no scripts.
 - Tareas pequeñas y acotadas; una cosa por vez.
 - Respuestas breves, sin explicaciones largas.
 - No agregar dependencias sin pedirlo.

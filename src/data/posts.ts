@@ -1,0 +1,61 @@
+import { placeholderImage } from '../lib/placeholderImage'
+import type { Post } from '../types/post'
+
+export const POSTS: Post[] = [
+  {
+    id: 'guia-notebook-2026',
+    title: 'Cómo elegir tu notebook ideal en 2026',
+    excerpt:
+      'Procesador, RAM, pantalla y batería: lo que de verdad importa según si estudias, trabajas o juegas, y en qué no vale la pena gastar de más.',
+    category: 'buying-guide',
+    readingMinutes: 8,
+    date: '2026-12-08',
+    image: placeholderImage('laptops'),
+    featured: true,
+  },
+  {
+    id: 'cuidar-bateria',
+    title: '7 hábitos para cuidar la batería de tu celular',
+    excerpt: 'Carga inteligente, temperatura y ajustes clave para que tu batería dure años.',
+    category: 'tips',
+    readingMinutes: 5,
+    date: '2026-12-03',
+    image: placeholderImage('phones'),
+  },
+  {
+    id: 'elegir-audifonos',
+    title: 'Audífonos: in-ear, on-ear u over-ear',
+    excerpt: 'Comodidad, aislamiento y cancelación de ruido: cuál formato va contigo.',
+    category: 'comparison',
+    readingMinutes: 6,
+    date: '2026-11-27',
+    image: placeholderImage('audio'),
+  },
+  {
+    id: 'cargadores-gan',
+    title: 'Cargadores GaN: por qué conviene dar el salto',
+    excerpt: 'Más potencia en menos tamaño. Te explicamos qué mirar antes de comprar uno.',
+    category: 'buying-guide',
+    readingMinutes: 4,
+    date: '2026-11-20',
+    image: placeholderImage('accessories'),
+  },
+  {
+    id: 'notebook-vs-tablet',
+    title: 'Notebook vs. tablet para estudiar',
+    excerpt: 'Ventajas, límites y la combinación que recomendamos según tu carrera.',
+    category: 'comparison',
+    readingMinutes: 7,
+    date: '2026-11-14',
+    image: placeholderImage('laptops'),
+  },
+  {
+    id: 'limpiar-equipos',
+    title: 'Cómo limpiar tus equipos sin dañarlos',
+    excerpt: 'Pantallas, teclados y puertos: productos seguros y errores comunes.',
+    category: 'tips',
+    readingMinutes: 4,
+    date: '2026-11-06',
+    image: placeholderImage('accessories'),
+  },
+]
