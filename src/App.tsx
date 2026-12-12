@@ -1,35 +1,38 @@
+import { BrowserRouter, Route, Routes } from 'react-router'
 import { CustomCursor } from './components/layout/CustomCursor'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
 import { Preloader } from './components/layout/Preloader'
 import { PreloaderProvider } from './components/layout/PreloaderContext'
+import { ScrollManager } from './components/layout/ScrollManager'
 import { ScrollProgress } from './components/layout/ScrollProgress'
-import { Contact } from './features/home/sections/Contact'
-import { Devices } from './features/home/sections/Devices'
-import { Hero } from './features/home/sections/Hero'
-import { Marquee } from './features/home/sections/Marquee'
-import { Tips } from './features/home/sections/Tips'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
+import { GuidePage } from './pages/GuidePage'
+import { HomePage } from './pages/HomePage'
+import { NotFoundPage } from './pages/NotFoundPage'
 
 export default function App() {
   useSmoothScroll()
 
   return (
-    <PreloaderProvider>
-      <Preloader />
-      <ScrollProgress />
-      <div className="flex min-h-screen flex-col">
-        <Navbar />
-        <main className="flex-1">
-          <Hero />
-          <Marquee />
-          <Tips />
-          <Devices />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
-      <CustomCursor />
-    </PreloaderProvider>
+    <BrowserRouter>
+      <PreloaderProvider>
+        <Preloader />
+        <ScrollProgress />
+        <div className="flex min-h-screen flex-col">
+          <Navbar />
+          <main className="flex-1">
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/guias/:slug" element={<GuidePage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+        <ScrollManager />
+        <CustomCursor />
+      </PreloaderProvider>
+    </BrowserRouter>
   )
 }

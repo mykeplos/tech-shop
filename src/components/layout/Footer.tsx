@@ -9,7 +9,7 @@ type FooterLink = {
 
 const SITE_LINKS: FooterLink[] = [
   { label: 'Consejos', href: '/#consejos' },
-  { label: 'Dispositivos', href: '/#dispositivos' },
+  { label: 'Guías', href: '/#guias' },
   { label: 'Contacto', href: '/#contacto' },
 ]
 

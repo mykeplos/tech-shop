@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
+import { useLocation } from 'react-router'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { useScrolled } from '../../hooks/useScrolled'
 import { SITE_NAME_ACCENT, SITE_NAME_BASE } from '../../config/site'
@@ -13,7 +14,7 @@ type NavLink = {
 
 const NAV_LINKS: NavLink[] = [
   { label: 'Consejos', href: '/#consejos' },
-  { label: 'Dispositivos', href: '/#dispositivos' },
+  { label: 'Guías', href: '/#guias' },
   { label: 'Contacto', href: '/#contacto' },
 ]
 
@@ -22,7 +23,9 @@ const SECTION_IDS = NAV_LINKS.map((link) => sectionId(link.href))
 
 export function Navbar() {
   const scrolled = useScrolled()
-  const activeSection = useActiveSection(SECTION_IDS)
+  const { pathname } = useLocation()
+  const sectionInView = useActiveSection(SECTION_IDS)
+  const activeSection = pathname.startsWith('/guias/') ? 'guias' : sectionInView
   const reduceMotion = useReducedMotion()
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])

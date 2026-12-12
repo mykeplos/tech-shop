@@ -9,6 +9,7 @@ La versión tienda está respaldada en el tag `v0-shop`.
 - Vite
 - Tailwind CSS v4 (plugin `@tailwindcss/vite`, sin `tailwind.config`)
 - npm
+- react-router (rutas del cliente)
 - Solo frontend estático, sin API.
 
 Comandos: `npm run dev` · `npm run build` · `npm run preview`
@@ -19,12 +20,12 @@ src/
   assets/      imágenes y estáticos importados
   components/  componentes UI reutilizables (layout/, ui/)
   config/      configuración del sitio (site.ts: nombre del sitio)
-  features/    módulos por dominio: home/, contact/
-  pages/       vistas de nivel ruta (BlogPostPage...)
+  features/    módulos por dominio: home/, contact/, guides/
+  pages/       vistas de nivel ruta (HomePage, GuidePage, NotFoundPage)
   hooks/       hooks compartidos (useX)
   lib/         utilidades y helpers puros
   types/       tipos compartidos
-  data/        datos mock (posts, devices sin precios)
+  data/        datos mock (posts, guides; sin precios ni marcas)
   App.tsx
   main.tsx
   index.css
@@ -34,6 +35,7 @@ public/        estáticos servidos tal cual (posts/, devices/)
 ## Sitio
 - Nombre en `src/config/site.ts`: `SITE_NAME` ("TechUso") y `SITE_NAME_BASE` + `SITE_NAME_ACCENT` para el logo ("Tech" bone + "Uso" rojo). No hardcodear el nombre en componentes; `index.html` (title/meta) se edita a mano.
 - Contacto por `mailto:` (sin backend); email y redes en `src/features/contact/contactInfo.ts`.
+- Rutas con `react-router`: `/`, `/guias/:slug`, 404. `ScrollManager` enruta los `<a href>` internos y maneja el scroll (hash, arriba, back/forward).
 - Links internos con `/#seccion` (no `#seccion`) para funcionar fuera de la home.
 
 ## Orden

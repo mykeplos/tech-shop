@@ -188,10 +188,10 @@ export function Hero() {
             </MagneticButton>
 
             <a
-              href="/#dispositivos"
+              href="/#guias"
               className="text-sm font-semibold tracking-wide text-bone/70 uppercase transition-colors duration-300 hover:text-red"
             >
-              Ver dispositivos
+              Ver guías
             </a>
           </motion.div>
         </motion.div>
