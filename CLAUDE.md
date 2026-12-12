@@ -55,6 +55,8 @@ public/        estáticos servidos tal cual
 - Tipar props con `type` (`type ProductCardProps = {...}`); sin `any`.
 
 ## Reglas de trabajo
+- Responder SIEMPRE en español (código y commits en inglés).
+- La regla CMD aplica a comandos que se le indiquen al usuario. La herramienta Bash interna se usa normal (no envolver en `cmd //c`). Commits con `-m` simple.
 - Terminal: usar solo CMD; PowerShell solo si es imprescindible.
 - Tareas pequeñas y acotadas; una cosa por vez.
 - Respuestas breves, sin explicaciones largas.
