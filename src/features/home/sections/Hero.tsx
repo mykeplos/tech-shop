@@ -64,7 +64,7 @@ const HERO_PHOTOS: HeroPhoto[] = [
   },
   {
     src: '/home/hero-3.webp',
-    alt: 'Audífonos y tablet sobre un escritorio',
+    alt: 'Audífonos sobre un escritorio con luz roja',
     className: 'col-span-2',
   },
 ]

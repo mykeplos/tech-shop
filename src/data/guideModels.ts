@@ -1,4 +1,5 @@
 import type { RecommendedModel } from '../types/guide'
+import { MODEL_CREDITS } from './modelCredits'
 
 /** Date the price ranges below were checked at Chilean retailers */
 export const PRICES_UPDATED_AT = '2026-12-12'
@@ -16,7 +17,7 @@ function model({ query, ...input }: ModelInput): RecommendedModel {
   return {
     ...input,
     image: `/models/${input.id}.webp`,
-    credit: null,
+    credit: MODEL_CREDITS[input.id] ?? null,
     searchUrl: solotodoSearch(query ?? `${input.brand} ${input.model}`),
   }
 }
