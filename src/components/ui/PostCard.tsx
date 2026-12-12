@@ -20,11 +20,18 @@ export function PostCard({ post, featured = false }: PostCardProps) {
   const { id, title, excerpt, category, readingMinutes, date, image, fallbackImage } = post
 
   return (
-    <article
-      className={`group relative flex h-full overflow-hidden rounded-2xl border border-bone/10 bg-charcoal-600/70 transition-[border-color,box-shadow] duration-300 hover:border-red/50 hover:shadow-[0_0_32px_-8px_rgba(179,38,30,0.5)] ${
-        featured ? 'flex-col lg:flex-row' : 'flex-col'
-      }`}
-    >
+    <article className="group relative h-full rounded-card motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:hover:-translate-y-1.5">
+      {/* Lit border + outer glow, revealed with opacity only */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] border border-red-soft/60 opacity-0 shadow-[0_0_36px_-8px_rgba(179,38,30,0.55)] transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100"
+      />
+
+      <div
+        className={`relative flex h-full overflow-hidden rounded-[inherit] border border-bone/10 glass ${
+          featured ? 'flex-col lg:flex-row' : 'flex-col'
+        }`}
+      >
       <div
         className={`overflow-hidden bg-charcoal-700/60 ${
           featured
@@ -45,10 +52,17 @@ export function PostCard({ post, featured = false }: PostCardProps) {
       <div
         className={`flex flex-1 flex-col gap-3 ${featured ? 'p-6 md:p-10 lg:justify-center lg:py-12' : 'p-5'}`}
       >
-        <div className="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] uppercase">
-          <span className="text-red">{POST_CATEGORY_LABELS[category]}</span>
-          <span className="text-bone/40">·</span>
-          <span className="text-bone/50">{readingMinutes} min de lectura</span>
+        <div className="flex flex-wrap items-center gap-3 font-mono text-xs font-medium tracking-[0.12em] uppercase">
+          <span className="rounded-full border border-red-soft/30 px-2.5 py-1 text-red-soft">
+            {POST_CATEGORY_LABELS[category]}
+          </span>
+          <span className="flex items-center gap-1.5 text-bone/70">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="size-3.5 fill-none stroke-current stroke-[1.5]">
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M12 7.5V12l3 2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            {readingMinutes} min de lectura
+          </span>
         </div>
 
         <h3
@@ -69,7 +83,7 @@ export function PostCard({ post, featured = false }: PostCardProps) {
             className="mb-4 block h-px w-full origin-left scale-x-0 bg-red motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-focus-within:scale-x-100"
           />
           <div className="flex items-center justify-between text-sm">
-            <time dateTime={date} className="text-bone/50">
+            <time dateTime={date} className="font-mono text-xs text-bone/70">
               {formatDate(date)}
             </time>
             <span className="flex items-center gap-2 font-semibold tracking-wide text-bone uppercase">
@@ -84,6 +98,7 @@ export function PostCard({ post, featured = false }: PostCardProps) {
             </span>
           </div>
         </div>
+      </div>
       </div>
     </article>
   )

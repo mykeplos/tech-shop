@@ -40,14 +40,14 @@ export function NotFoundPage() {
         animate={done ? 'visible' : 'hidden'}
         className="mx-auto max-w-3xl px-6 text-center"
       >
-        <motion.p variants={item} className="mb-4 text-xs font-semibold tracking-[0.3em] text-red uppercase">
+        <motion.p variants={item} className="mb-4 text-xs font-semibold font-mono tracking-[0.2em] text-red-soft uppercase">
           Error 404
         </motion.p>
         <motion.h1
           variants={item}
           className="font-display text-6xl leading-[0.9] tracking-wide text-bone uppercase md:text-8xl"
         >
-          Página no <span className="text-red">encontrada</span>
+          Página no <span className="text-red-soft">encontrada</span>
         </motion.h1>
         <motion.p variants={item} className="mx-auto mt-6 max-w-md text-bone/70 md:text-lg">
           El enlace está roto o la página ya no existe. Vuelve al inicio o revisa nuestras guías.

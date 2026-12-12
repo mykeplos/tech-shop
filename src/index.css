@@ -13,9 +13,20 @@
   --color-red: #b3261e;
   --color-red-600: #9a1f18;
   --color-red-700: #7f1913;
+  /* Softer red derived from the accent: readable as small text on charcoal (AA ≥ 4.5:1) */
+  --color-red-soft: #e5675d;
+
+  --radius-card: 1rem;
 
   --font-display: "Anton", sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Glass surface: translucent bone tint + static blur. Pair with `border border-bone/10`. */
+@utility glass {
+  background-color: rgb(237 230 216 / 0.05);
+  backdrop-filter: blur(12px);
 }
 
 @layer base {
@@ -25,5 +36,21 @@
 
   body {
     @apply bg-charcoal text-bone font-sans antialiased;
+  }
+
+  /* Subtle circuit-like grid (lines + nodes) fading out radially */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle, rgb(237 230 216 / 0.12) 1px, transparent 1.5px),
+      linear-gradient(to right, rgb(237 230 216 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(237 230 216 / 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -24px -24px, 0 0, 0 0;
+    mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 25%, transparent 100%);
   }
 }

@@ -27,7 +27,7 @@ export function Guides() {
             Equipos
           </ParallaxWord>
           <Reveal>
-            <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-red uppercase">
+            <p className="mb-3 text-xs font-semibold font-mono tracking-[0.2em] text-red-soft uppercase">
               Qué mirar antes de elegir
             </p>
           </Reveal>

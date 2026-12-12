@@ -26,7 +26,7 @@ export function Footer() {
             {SITE_NAME_BASE}
             <span className="text-red">{SITE_NAME_ACCENT}</span>
           </a>
-          <p className="max-w-xs text-sm text-bone/50">
+          <p className="max-w-xs text-sm text-bone/60">
             Guías, comparativas y consejos claros para elegir y aprovechar mejor tu tecnología.
           </p>
           <ul className="flex gap-3">
@@ -47,7 +47,7 @@ export function Footer() {
         </div>
 
         <nav aria-label="Secciones">
-          <p className="mb-4 text-xs font-semibold tracking-[0.3em] text-bone/40 uppercase">Explorar</p>
+          <p className="mb-4 text-xs font-semibold font-mono tracking-[0.2em] text-bone/60 uppercase">Explorar</p>
           <ul className="flex flex-col gap-2 text-sm">
             {SITE_LINKS.map(({ label, href }) => (
               <li key={href}>
@@ -60,7 +60,7 @@ export function Footer() {
         </nav>
 
         <div>
-          <p className="mb-4 text-xs font-semibold tracking-[0.3em] text-bone/40 uppercase">Contacto</p>
+          <p className="mb-4 text-xs font-semibold font-mono tracking-[0.2em] text-bone/60 uppercase">Contacto</p>
           <ul className="flex flex-col gap-2 text-sm">
             <li>
               <a href={`mailto:${CONTACT_EMAIL}`} className={LINK_CLASS}>
@@ -72,7 +72,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-bone/10">
-        <div className="mx-auto max-w-7xl px-6 py-6 text-xs text-bone/40">
+        <div className="mx-auto max-w-7xl px-6 py-6 text-xs text-bone/60">
           <p>
             © {year} {SITE_NAME}. Todos los derechos reservados.
           </p>

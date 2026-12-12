@@ -16,6 +16,8 @@ import { usePreloader } from '../../../hooks/usePreloader'
 type Badge = {
   title: string
   description: string
+  /** SVG path data for a 24×24 line icon */
+  icon: string
 }
 
 type TitleWord = {
@@ -24,18 +26,24 @@ type TitleWord = {
 }
 
 const BADGES: Badge[] = [
-  { title: 'Guías de compra', description: 'Qué mirar antes de elegir' },
-  { title: 'Comparativas', description: 'Equipos frente a frente, sin rodeos' },
-  { title: 'Tips prácticos', description: 'Saca más provecho a lo que ya tienes' },
+  {
+    title: 'Guías de compra',
+    description: 'Qué mirar antes de elegir',
+    icon: 'M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13zM7 8h1M7 11h1M16 8h1M16 11h1',
+  },
+  {
+    title: 'Comparativas',
+    description: 'Equipos frente a frente, sin rodeos',
+    icon: 'M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 21h8',
+  },
+  {
+    title: 'Tips prácticos',
+    description: 'Saca más provecho a lo que ya tienes',
+    icon: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z',
+  },
 ]
 
-const TITLE: TitleWord[] = [
-  { text: 'Tecnología' },
-  { text: 'que' },
-  { text: 'habla', accent: true },
-  { text: 'por' },
-  { text: 'ti' },
-]
+const TITLE: TitleWord[] = [{ text: '¿Qué' }, { text: 'equipo' }, { text: 'necesitas?', accent: true }]
 
 const EASE = [0.22, 1, 0.36, 1] as const
 const TILT_DEG = 12
@@ -147,9 +155,12 @@ export function Hero() {
         >
           <motion.p
             variants={item}
-            className="mb-4 text-xs font-semibold tracking-[0.3em] text-red uppercase"
+            className="mb-4 text-xs font-semibold font-mono tracking-[0.2em] text-red-soft uppercase"
           >
-            Guías y consejos
+            <span className="inline-flex items-center gap-2 rounded-full border border-bone/10 px-3 py-1.5 glass">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-red-soft" />
+              Guías y consejos sin tecnicismos
+            </span>
           </motion.p>
 
           <motion.h1
@@ -160,7 +171,7 @@ export function Hero() {
               <span key={index} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
                 <motion.span
                   variants={titleWord}
-                  className={`inline-block ${word.accent ? 'text-red' : ''}`}
+                  className={`inline-block ${word.accent ? 'text-red-soft' : ''}`}
                 >
                   {word.text}
                 </motion.span>
@@ -173,25 +184,33 @@ export function Hero() {
             variants={item}
             className="mx-auto mt-6 max-w-md text-base text-bone/70 md:mx-0 md:text-lg"
           >
-            Guías de compra, comparativas y trucos para elegir y aprovechar mejor tu tecnología.
+            Te contamos qué mirar, cuánto basta y qué evitar según cómo lo vas a usar. Sin jerga, sin
+            gastar de más.
           </motion.p>
 
           <motion.div
             variants={item}
-            className="mt-8 flex flex-col items-center gap-6 sm:flex-row md:justify-start"
+            className="mt-8 flex flex-col items-center gap-4 sm:flex-row md:justify-start"
           >
             <MagneticButton
-              href="/#consejos"
+              href="/#guias"
               className="rounded-full bg-red px-8 py-3.5 text-sm font-semibold tracking-wide text-bone uppercase shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-colors duration-300 hover:bg-red-600"
             >
-              Ver consejos
+              Ver guías
             </MagneticButton>
 
             <a
-              href="/#guias"
-              className="text-sm font-semibold tracking-wide text-bone/70 uppercase transition-colors duration-300 hover:text-red"
+              href="/#consejos"
+              className="group inline-flex items-center gap-2 rounded-full border border-bone/15 px-7 py-3.5 text-sm font-semibold tracking-wide text-bone uppercase glass transition-colors duration-300 hover:border-red-soft/60"
             >
-              Ver guías
+              Comparar
+              <svg
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+                className="size-4 fill-none stroke-red-soft stroke-[1.75] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1"
+              >
+                <path d="M4 10h12M11 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </a>
           </motion.div>
         </motion.div>
@@ -237,10 +256,21 @@ export function Hero() {
           <motion.li
             key={badge.title}
             variants={item}
-            className="rounded-2xl border border-bone/10 bg-charcoal-600/60 p-5 backdrop-blur-sm transition-colors duration-300 hover:border-red/40"
+            className="flex items-start gap-4 rounded-card border border-bone/10 p-5 glass transition-colors duration-300 hover:border-red-soft/40"
           >
-            <p className="font-display text-lg tracking-wide text-bone uppercase">{badge.title}</p>
-            <p className="mt-1 text-sm text-bone/60">{badge.description}</p>
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-bone/10 bg-charcoal-700/60">
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="size-5 fill-none stroke-red-soft stroke-[1.5]"
+              >
+                <path d={badge.icon} strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <span>
+              <span className="block font-display text-lg tracking-wide text-bone uppercase">{badge.title}</span>
+              <span className="mt-1 block text-sm text-bone/70">{badge.description}</span>
+            </span>
           </motion.li>
         ))}
       </motion.ul>

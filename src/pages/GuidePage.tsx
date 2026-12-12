@@ -71,11 +71,11 @@ function GuideContent({ guide }: GuideContentProps) {
           className="mx-auto max-w-7xl px-6"
         >
           <motion.nav variants={heroItem} aria-label="Ruta" className="mb-6 text-xs font-semibold tracking-[0.3em] uppercase">
-            <Link to="/#guias" className="text-bone/50 transition-colors duration-300 hover:text-red">
+            <Link to="/#guias" className="text-bone/60 transition-colors duration-300 hover:text-red">
               Guías
             </Link>
             <span className="mx-3 text-bone/30">/</span>
-            <span className="text-red">{guide.name}</span>
+            <span className="text-red-soft">{guide.name}</span>
           </motion.nav>
 
           <motion.h1
@@ -113,8 +113,8 @@ function GuideContent({ guide }: GuideContentProps) {
             <ol className="grid gap-4 md:grid-cols-2">
               {guide.uses.map((use, index) => (
                 <li key={use}>
-                  <Reveal delay={(index % 2) * 0.08} amount={0.4} className="flex h-full gap-4 rounded-2xl border border-bone/10 bg-charcoal-600/70 p-5">
-                    <span className="font-display text-3xl leading-none text-red">{String(index + 1).padStart(2, '0')}</span>
+                  <Reveal delay={(index % 2) * 0.08} amount={0.4} className="flex h-full gap-4 rounded-card border border-bone/10 glass p-5">
+                    <span className="font-display text-3xl leading-none text-red-soft">{String(index + 1).padStart(2, '0')}</span>
                     <p className="text-bone/80">{use}</p>
                   </Reveal>
                 </li>
@@ -129,15 +129,15 @@ function GuideContent({ guide }: GuideContentProps) {
                   key={spec.name}
                   delay={(index % 2) * 0.08}
                   amount={0.3}
-                  className="flex flex-col gap-4 rounded-2xl border border-bone/10 bg-charcoal-600/70 p-6 transition-[border-color] duration-300 hover:border-red/40"
+                  className="flex flex-col gap-4 rounded-card border border-bone/10 glass p-6 transition-[border-color] duration-300 hover:border-red/40"
                 >
                   <h3 className="font-display text-2xl leading-none tracking-wide text-bone uppercase">{spec.name}</h3>
                   <div>
-                    <p className="mb-1 text-xs font-semibold tracking-[0.2em] text-bone/40 uppercase">Qué es</p>
+                    <p className="mb-1 text-xs font-semibold font-mono tracking-[0.15em] text-bone/60 uppercase">Qué es</p>
                     <p className="text-sm text-bone/70">{spec.what}</p>
                   </div>
                   <div className="mt-auto border-l-2 border-red pl-4">
-                    <p className="mb-1 text-xs font-semibold tracking-[0.2em] text-red uppercase">Cuánto basta</p>
+                    <p className="mb-1 text-xs font-semibold font-mono tracking-[0.15em] text-red-soft uppercase">Cuánto basta</p>
                     <p className="text-sm text-bone">{spec.enough}</p>
                   </div>
                 </Reveal>
@@ -170,7 +170,7 @@ function GuideContent({ guide }: GuideContentProps) {
                   id: `mito-${index}`,
                   title: (
                     <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <span className="text-xs font-semibold tracking-[0.2em] text-red uppercase">Mito</span>
+                      <span className="text-xs font-semibold font-mono tracking-[0.15em] text-red-soft uppercase">Mito</span>
                       {myth.title}
                     </span>
                   ),
@@ -186,7 +186,7 @@ function GuideContent({ guide }: GuideContentProps) {
           </GuideBlock>
 
           <nav aria-label="Otras guías" className="border-t border-bone/10 pt-10">
-            <p className="mb-5 text-xs font-semibold tracking-[0.3em] text-bone/40 uppercase">Otras guías</p>
+            <p className="mb-5 text-xs font-semibold font-mono tracking-[0.2em] text-bone/60 uppercase">Otras guías</p>
             <ul className="flex flex-wrap gap-3">
               {otherGuides.map((other) => (
                 <li key={other.slug}>
@@ -217,7 +217,7 @@ function GuideBlock({ id, eyebrow, title, children }: GuideBlockProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16 lg:scroll-mt-8">
       <Reveal className="mb-8">
-        <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-red uppercase">{eyebrow}</p>
+        <p className="mb-3 text-xs font-semibold font-mono tracking-[0.2em] text-red-soft uppercase">{eyebrow}</p>
         <h2 id={`${id}-title`} className="font-display text-4xl leading-none text-bone uppercase md:text-6xl">
           {title}
         </h2>

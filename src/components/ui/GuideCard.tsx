@@ -44,8 +44,15 @@ export function GuideCard({ guide, index }: GuideCardProps) {
       style={reduceMotion ? undefined : { rotateX, rotateY, transformPerspective: 900 }}
       whileHover={reduceMotion ? undefined : { y: -8 }}
       transition={{ duration: 0.4, ease: EASE }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-bone/10 bg-charcoal-600/70 transition-[border-color,box-shadow] duration-300 focus-within:border-red/60 hover:border-red/60 hover:shadow-[0_0_32px_-8px_rgba(179,38,30,0.55)]"
+      className="group relative h-full rounded-card"
     >
+      {/* Lit border + outer glow, revealed with opacity only */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-40 rounded-[inherit] border border-red-soft/60 opacity-0 shadow-[0_0_36px_-8px_rgba(179,38,30,0.6)] transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100"
+      />
+
+      <div className="relative flex h-full flex-col overflow-hidden rounded-[inherit] border border-bone/10 glass">
       {/* Diagonal shine sweeping across on hover */}
       <span
         aria-hidden="true"
@@ -68,7 +75,16 @@ export function GuideCard({ guide, index }: GuideCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-6">
-        <p className="text-xs font-semibold tracking-[0.2em] text-red uppercase">Guía de compra</p>
+        <p className="flex items-center gap-2 font-mono text-xs font-medium tracking-[0.15em] text-red-soft uppercase">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-none stroke-current stroke-[1.5]">
+            <path
+              d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          Guía de compra
+        </p>
         <h3 className="font-display text-3xl leading-none tracking-wide text-bone uppercase">
           <Link to={`/guias/${slug}`} className="after:absolute after:inset-0 after:z-30 focus-visible:outline-none">
             {name}
@@ -85,6 +101,7 @@ export function GuideCard({ guide, index }: GuideCardProps) {
             <path d="M4 10h12M11 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
+      </div>
       </div>
     </motion.article>
   )

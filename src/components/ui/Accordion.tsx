@@ -31,7 +31,7 @@ export function Accordion({ items }: AccordionProps) {
               key={id}
               layout={reduceMotion ? false : 'position'}
               transition={{ duration: 0.35, ease: EASE }}
-              className={`overflow-hidden rounded-2xl border bg-charcoal-600/70 transition-[border-color,box-shadow] duration-300 ${
+              className={`overflow-hidden rounded-card border glass transition-[border-color,box-shadow] duration-300 ${
                 open
                   ? 'border-red/50 shadow-[0_0_32px_-12px_rgba(179,38,30,0.6)]'
                   : 'border-bone/10 hover:border-bone/25'

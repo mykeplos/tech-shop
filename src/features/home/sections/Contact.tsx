@@ -10,8 +10,8 @@ type ContactItemProps = {
 
 function ContactItem({ label, children }: ContactItemProps) {
   return (
-    <div className="rounded-2xl border border-bone/10 bg-charcoal-600/70 p-5 transition-colors duration-300 hover:border-red/50">
-      <p className="mb-2 text-xs font-semibold tracking-[0.3em] text-red uppercase">{label}</p>
+    <div className="rounded-card border border-bone/10 glass p-5 transition-colors duration-300 hover:border-red/50">
+      <p className="mb-2 text-xs font-semibold font-mono tracking-[0.2em] text-red-soft uppercase">{label}</p>
       <div className="text-lg text-bone">{children}</div>
     </div>
   )
@@ -40,7 +40,7 @@ export function Contact() {
             Contacto
           </ParallaxWord>
           <Reveal>
-            <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-red uppercase">
+            <p className="mb-3 text-xs font-semibold font-mono tracking-[0.2em] text-red-soft uppercase">
               ¿Tienes una duda? Escríbenos
             </p>
           </Reveal>
@@ -114,7 +114,7 @@ export function Contact() {
               </label>
 
               <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
-                <p className="text-sm text-bone/50">Se abrirá tu app de correo con tu mensaje.</p>
+                <p className="text-sm text-bone/60">Se abrirá tu app de correo con tu mensaje.</p>
                 <button
                   type="submit"
                   className="shrink-0 rounded-full bg-red px-8 py-3.5 text-sm font-semibold tracking-wide text-bone uppercase shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-[background-color,transform] duration-300 hover:bg-red-600 active:scale-95"
