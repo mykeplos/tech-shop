@@ -1,42 +1,39 @@
 # CLAUDE.md
 
 ## Objetivo
-Tech Shop: tienda web de productos tecnológicos con un blog de consejos (guías de compra, tips, comparativas).
+Sitio de consejos de tecnología: guías de compra, tips y comparativas de dispositivos. No es tienda: sin precios, carrito ni pagos.
+La versión tienda está respaldada en el tag `v0-shop`.
 
 ## Stack
 - React 19 + TypeScript (strict)
 - Vite
 - Tailwind CSS v4 (plugin `@tailwindcss/vite`, sin `tailwind.config`)
 - npm
-- API (`server/`): Express 5 + TypeScript + zod + SDK `mercadopago` + dotenv (paquete npm propio)
+- Solo frontend estático, sin API.
 
-Comandos: `npm run dev` · `npm run dev:all` (web + API con concurrently) · `npm run build` · `npm run preview` · `npm --prefix server run dev|build|start`
+Comandos: `npm run dev` · `npm run build` · `npm run preview`
 
 ## Estructura
 ```
 src/
   assets/      imágenes y estáticos importados
-  components/  componentes UI reutilizables (Button, Card...)
-  features/    módulos por dominio: shop/, cart/, blog/
-  pages/       vistas de nivel ruta (HomePage, ProductPage, BlogPostPage...)
+  components/  componentes UI reutilizables (layout/, ui/)
+  config/      configuración del sitio (site.ts: SITE_NAME)
+  features/    módulos por dominio: home/, contact/
+  pages/       vistas de nivel ruta (BlogPostPage...)
   hooks/       hooks compartidos (useX)
   lib/         utilidades y helpers puros
   types/       tipos compartidos
-  data/        datos mock (productos = catálogo compartido + imagen, posts)
+  data/        datos mock (posts, devices sin precios)
   App.tsx
   main.tsx
   index.css
-shared/        código sin dependencias usado por web y API (catalog.ts: productos y precios)
-server/        API Express: src/routes, src/middleware, src/lib, env.ts (validado con zod)
-public/        estáticos servidos tal cual
+public/        estáticos servidos tal cual (posts/, devices/)
 ```
 
-## Pagos (Mercado Pago Checkout Pro)
-- Precios SIEMPRE desde `shared/catalog.ts` en el servidor; el cliente solo envía `{ id, quantity }`.
-- `POST /api/checkout` crea la preferencia y devuelve `init_point`; `POST /api/webhooks/mercadopago` solo loguea (pendiente: validar firma y persistir).
-- Retorno: `/?status=success|failure|pending` → `src/pages/CheckoutResultPage.tsx` (success vacía el carrito).
-- Errores de la API: mensajes genéricos al cliente, detalle solo en log. CORS solo `FRONTEND_URL`.
-- Vite proxy `/api` → `localhost:3001`. Secretos solo en `server/.env` (ver `.env.example`).
+## Sitio
+- Nombre provisional en `src/config/site.ts` (`SITE_NAME`); no hardcodear el nombre en componentes.
+- Contacto por `mailto:` (sin backend); email y redes en `src/features/contact/contactInfo.ts`.
 - Links internos con `/#seccion` (no `#seccion`) para funcionar fuera de la home.
 
 ## Orden

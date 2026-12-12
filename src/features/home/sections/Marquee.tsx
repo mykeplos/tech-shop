@@ -11,7 +11,7 @@ import {
 } from 'motion/react'
 import { wrap } from '../../../lib/wrap'
 
-const PHRASE = 'Envío rápido • Garantía • Soporte experto • '
+const PHRASE = 'Guías de compra • Comparativas • Tips • '
 const COPIES = 4
 const BASE_SPEED = 3 // % of the track per second
 

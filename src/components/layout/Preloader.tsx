@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, type Variants } from 'motion/react'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
+import { SITE_NAME } from '../../config/site'
 import { usePreloader } from '../../hooks/usePreloader'
 
-const WORD = 'TECH SHOP'
+const WORD = SITE_NAME.toUpperCase()
 const HOLD_MS = 700 // letters reveal, then the curtain lifts (~0.5s) → ~1.2s total
 const EASE = [0.76, 0, 0.24, 1] as const
 

@@ -1,6 +1,6 @@
-import type { ProductCategory } from '../types/product'
+import type { DeviceCategory } from '../types/device'
 
-const ICONS: Record<ProductCategory, string> = {
+const ICONS: Record<DeviceCategory, string> = {
   laptops:
     '<rect x="70" y="80" width="160" height="100" rx="8" fill="none" stroke="#EDE6D8" stroke-width="6"/><path d="M50 196h200l-14 18H64z" fill="#EDE6D8"/>',
   phones:
@@ -11,8 +11,8 @@ const ICONS: Record<ProductCategory, string> = {
     '<rect x="95" y="85" width="110" height="90" rx="45" fill="none" stroke="#EDE6D8" stroke-width="6"/><path d="M150 85v40" stroke="#EDE6D8" stroke-width="6"/><circle cx="150" cy="105" r="6" fill="#B3261E"/>',
 }
 
-/** Builds an inline SVG placeholder (data URI) for a product category. */
-export function placeholderImage(category: ProductCategory): string {
+/** Builds an inline SVG placeholder (data URI) for a device category. */
+export function placeholderImage(category: DeviceCategory): string {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260"><defs><radialGradient id="g" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#B3261E" stop-opacity=".25"/><stop offset="1" stop-color="#1C1C1C" stop-opacity="0"/></radialGradient></defs><rect width="300" height="260" fill="url(#g)"/>${ICONS[category]}</svg>`
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
 }

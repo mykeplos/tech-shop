@@ -1,9 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { ParallaxWord } from '../../../components/ui/ParallaxWord'
 import { Reveal } from '../../../components/ui/Reveal'
-import { env } from '../../../lib/env'
-import { buildWhatsAppUrl } from '../../cart/whatsapp'
-import { BUSINESS_HOURS, CONTACT_EMAIL, buildContactMessage, formatPhone } from '../../contact/contactInfo'
+import { CONTACT_EMAIL, SOCIAL_LINKS, buildMailtoUrl } from '../../contact/contactInfo'
 
 type ContactItemProps = {
   label: string
@@ -25,13 +23,10 @@ const FIELD_CLASS =
 export function Contact() {
   const [name, setName] = useState('')
   const [message, setMessage] = useState('')
-  const phone = env.whatsappNumber
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!phone) return
-    const url = buildWhatsAppUrl(phone, buildContactMessage(name.trim(), message.trim()))
-    window.open(url, '_blank', 'noopener,noreferrer')
+    window.location.href = buildMailtoUrl(name.trim(), message.trim())
   }
 
   return (
@@ -46,7 +41,7 @@ export function Contact() {
           </ParallaxWord>
           <Reveal>
             <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-red uppercase">
-              Te asesoramos sin compromiso
+              ¿Tienes una duda? Escríbenos
             </p>
           </Reveal>
           <Reveal delay={0.1}>
@@ -58,27 +53,26 @@ export function Contact() {
 
         <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
           <Reveal className="flex flex-col gap-4">
-            {phone && (
-              <ContactItem label="WhatsApp">
-                <a
-                  href={buildWhatsAppUrl(phone, '¡Hola!')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors duration-300 hover:text-red"
-                >
-                  {formatPhone(phone)}
-                </a>
-              </ContactItem>
-            )}
             <ContactItem label="Email">
               <a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors duration-300 hover:text-red">
                 {CONTACT_EMAIL}
               </a>
             </ContactItem>
-            <ContactItem label="Horario">
-              {BUSINESS_HOURS.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
+            <ContactItem label="Redes">
+              <ul className="flex flex-wrap gap-x-5 gap-y-1">
+                {SOCIAL_LINKS.map(({ network, label, href }) => (
+                  <li key={network}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition-colors duration-300 hover:text-red"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </ContactItem>
           </Reveal>
 
@@ -114,21 +108,18 @@ export function Contact() {
                   maxLength={1000}
                   value={message}
                   onChange={(event) => setMessage(event.target.value)}
-                  placeholder="Cuéntanos qué buscas o en qué te ayudamos"
+                  placeholder="Cuéntanos tu duda o qué te gustaría que analicemos"
                   className={`${FIELD_CLASS} flex-1 resize-none`}
                 />
               </label>
 
               <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
-                <p className="text-sm text-bone/50">
-                  {phone ? 'Se abrirá WhatsApp con tu mensaje.' : `WhatsApp no disponible. Escríbenos a ${CONTACT_EMAIL}.`}
-                </p>
+                <p className="text-sm text-bone/50">Se abrirá tu app de correo con tu mensaje.</p>
                 <button
                   type="submit"
-                  disabled={!phone}
-                  className="shrink-0 rounded-full bg-red px-8 py-3.5 text-sm font-semibold tracking-wide text-bone uppercase shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-[background-color,transform] duration-300 hover:bg-red-600 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="shrink-0 rounded-full bg-red px-8 py-3.5 text-sm font-semibold tracking-wide text-bone uppercase shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-[background-color,transform] duration-300 hover:bg-red-600 active:scale-95"
                 >
-                  Enviar por WhatsApp
+                  Enviar por email
                 </button>
               </div>
             </form>

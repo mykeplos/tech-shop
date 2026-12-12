@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { useScrolled } from '../../hooks/useScrolled'
-import { CartButton } from '../cart/CartButton'
+import { SITE_NAME } from '../../config/site'
 import { MenuToggle } from './MenuToggle'
 import { MobileMenu } from './MobileMenu'
 
@@ -12,9 +12,8 @@ type NavLink = {
 }
 
 const NAV_LINKS: NavLink[] = [
-  { label: 'Productos', href: '/#productos' },
   { label: 'Consejos', href: '/#consejos' },
-  { label: 'Ofertas', href: '/#ofertas' },
+  { label: 'Dispositivos', href: '/#dispositivos' },
   { label: 'Contacto', href: '/#contacto' },
 ]
 
@@ -46,7 +45,7 @@ export function Navbar() {
 
         <nav className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
           <a href="/" onClick={closeMenu} className="font-display text-2xl tracking-wide text-bone uppercase">
-            Tech <span className="text-red">Shop</span>
+            {SITE_NAME}<span className="text-red">.</span>
           </a>
 
           <ul className="hidden items-center gap-8 md:flex">
@@ -79,13 +78,11 @@ export function Navbar() {
 
           <div className="flex items-center gap-3">
             <a
-              href="/#productos"
+              href="/#consejos"
               className="hidden rounded-full bg-red px-5 py-2 text-sm font-semibold text-bone shadow-[0_0_24px_-6px] shadow-red/60 transition-colors hover:bg-red-600 md:inline-block"
             >
-              Ver tienda
+              Ver consejos
             </a>
-
-            <CartButton />
 
             <MenuToggle
               open={menuOpen}

@@ -24,9 +24,9 @@ type TitleWord = {
 }
 
 const BADGES: Badge[] = [
-  { title: 'Envío rápido', description: '24-48 h a todo el país' },
-  { title: 'Garantía', description: '12 meses en todos los equipos' },
-  { title: 'Soporte experto', description: 'Asesoría antes y después' },
+  { title: 'Guías de compra', description: 'Qué mirar antes de elegir' },
+  { title: 'Comparativas', description: 'Equipos frente a frente, sin rodeos' },
+  { title: 'Tips prácticos', description: 'Saca más provecho a lo que ya tienes' },
 ]
 
 const TITLE: TitleWord[] = [
@@ -149,7 +149,7 @@ export function Hero() {
             variants={item}
             className="mb-4 text-xs font-semibold tracking-[0.3em] text-red uppercase"
           >
-            Nueva temporada
+            Guías y consejos
           </motion.p>
 
           <motion.h1
@@ -173,8 +173,7 @@ export function Hero() {
             variants={item}
             className="mx-auto mt-6 max-w-md text-base text-bone/70 md:mx-0 md:text-lg"
           >
-            Equipos seleccionados por expertos, con el rendimiento y el diseño que tu día a día
-            merece.
+            Guías de compra, comparativas y trucos para elegir y aprovechar mejor tu tecnología.
           </motion.p>
 
           <motion.div
@@ -182,24 +181,18 @@ export function Hero() {
             className="mt-8 flex flex-col items-center gap-6 sm:flex-row md:justify-start"
           >
             <MagneticButton
-              href="/#productos"
+              href="/#consejos"
               className="rounded-full bg-red px-8 py-3.5 text-sm font-semibold tracking-wide text-bone uppercase shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-colors duration-300 hover:bg-red-600"
             >
-              Explorar productos
+              Ver consejos
             </MagneticButton>
 
-            <div className="flex items-center gap-3" aria-label="Valoración 4,9 de 5">
-              <div className="flex gap-0.5 text-red" aria-hidden="true">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <svg key={i} viewBox="0 0 20 20" className="size-4 fill-current">
-                    <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z" />
-                  </svg>
-                ))}
-              </div>
-              <p className="text-sm text-bone/70">
-                <span className="font-semibold text-bone">4,9</span> · +2.000 reseñas
-              </p>
-            </div>
+            <a
+              href="/#dispositivos"
+              className="text-sm font-semibold tracking-wide text-bone/70 uppercase transition-colors duration-300 hover:text-red"
+            >
+              Ver dispositivos
+            </a>
           </motion.div>
         </motion.div>
 

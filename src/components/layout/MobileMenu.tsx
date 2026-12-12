@@ -86,11 +86,11 @@ export function MobileMenu({ id, open, links, onClose }: MobileMenuProps) {
 
             <motion.a
               variants={item}
-              href="/#productos"
+              href="/#consejos"
               onClick={onClose}
               className="mt-auto rounded-full bg-red px-6 py-4 text-center font-semibold text-bone shadow-[0_0_32px_-8px] shadow-red/60 transition-colors hover:bg-red-600"
             >
-              Ver tienda
+              Ver consejos
             </motion.a>
           </nav>
         </motion.div>
