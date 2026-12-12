@@ -26,15 +26,4 @@
   body {
     @apply bg-charcoal text-bone font-sans antialiased;
   }
-
-  /* Native cursor hidden while CustomCursor is active (fine pointers only) */
-  html.custom-cursor,
-  html.custom-cursor * {
-    cursor: none;
-  }
-
-  /* Text fields keep the native caret cursor */
-  html.custom-cursor :is(input, textarea, [contenteditable="true"]) {
-    cursor: text;
-  }
 }

@@ -1,5 +1,4 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
-import { CustomCursor } from './components/layout/CustomCursor'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
 import { Preloader } from './components/layout/Preloader'
@@ -31,7 +30,6 @@ export default function App() {
           <Footer />
         </div>
         <ScrollManager />
-        <CustomCursor />
       </PreloaderProvider>
     </BrowserRouter>
   )

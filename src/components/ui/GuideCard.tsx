@@ -39,7 +39,6 @@ export function GuideCard({ guide, index }: GuideCardProps) {
   return (
     <motion.article
       ref={ref}
-      data-cursor="guide"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       style={reduceMotion ? undefined : { rotateX, rotateY, transformPerspective: 900 }}

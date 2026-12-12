@@ -33,7 +33,6 @@ export function MagneticButton({ href, onClick, children, className, strength = 
     onPointerLeave: handlePointerLeave,
     style: { x, y },
     className: `inline-block ${className ?? ''}`,
-    'data-cursor': 'button',
   }
 
   if (href !== undefined) {
