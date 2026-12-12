@@ -1,10 +1,10 @@
 import { placeholderImage } from '../lib/placeholderImage'
 import type { Post } from '../types/post'
+import { ARTICLES } from './articles'
 
 const POST_ENTRIES: Omit<Post, 'image'>[] = [
   {
     id: 'guia-notebook-2027',
-    href: '/guias/notebook',
     title: 'Cómo elegir tu notebook ideal en 2027',
     excerpt:
       'Procesador, RAM, pantalla y batería: lo que de verdad importa según si estudias, trabajas o juegas, y en qué no vale la pena gastar de más.',
@@ -16,7 +16,6 @@ const POST_ENTRIES: Omit<Post, 'image'>[] = [
   },
   {
     id: 'cuidar-bateria',
-    href: '/guias/celular',
     title: '7 hábitos para cuidar la batería de tu celular',
     excerpt: 'Carga inteligente, temperatura y ajustes clave para que tu batería dure años.',
     category: 'tips',
@@ -26,7 +25,6 @@ const POST_ENTRIES: Omit<Post, 'image'>[] = [
   },
   {
     id: 'elegir-audifonos',
-    href: '/guias/audifonos',
     title: 'Audífonos: in-ear, on-ear u over-ear',
     excerpt: 'Comodidad, aislamiento y cancelación de ruido: cuál formato va contigo.',
     category: 'comparison',
@@ -45,7 +43,6 @@ const POST_ENTRIES: Omit<Post, 'image'>[] = [
   },
   {
     id: 'notebook-vs-tablet',
-    href: '/comparar/estudiar',
     title: 'Notebook vs. tablet para estudiar',
     excerpt: 'Ventajas, límites y la combinación que recomendamos según tu carrera.',
     category: 'comparison',
@@ -67,4 +64,10 @@ const POST_ENTRIES: Omit<Post, 'image'>[] = [
 export const POSTS: Post[] = POST_ENTRIES.map((post) => ({
   ...post,
   image: `/posts/${post.id}.webp`,
+  // Posts with article content get their own page; others keep their manual href (or none)
+  href: post.id in ARTICLES ? `/tips/${post.id}` : post.href,
 }))
+
+export function findPost(slug: string | undefined): Post | undefined {
+  return POSTS.find((post) => post.id === slug)
+}

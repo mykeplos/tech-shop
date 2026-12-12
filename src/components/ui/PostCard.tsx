@@ -1,19 +1,10 @@
+import { formatDate } from '../../lib/formatDate'
 import { POST_CATEGORY_LABELS, type Post } from '../../types/post'
 import { FallbackImage } from './FallbackImage'
 
 type PostCardProps = {
   post: Post
   featured?: boolean
-}
-
-const dateFormatter = new Intl.DateTimeFormat('es-CL', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-})
-
-function formatDate(isoDate: string): string {
-  return dateFormatter.format(new Date(`${isoDate}T00:00:00`))
 }
 
 export function PostCard({ post, featured = false }: PostCardProps) {

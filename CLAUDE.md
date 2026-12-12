@@ -21,11 +21,11 @@ src/
   components/  componentes UI reutilizables (layout/, ui/)
   config/      configuración del sitio (site.ts: nombre del sitio)
   features/    módulos por dominio: home/, contact/, guides/
-  pages/       vistas de nivel ruta (HomePage, GuidePage, NotFoundPage)
+  pages/       vistas de nivel ruta (HomePage, GuidePage, ComparePage, ArticlePage, NotFoundPage)
   hooks/       hooks compartidos (useX)
   lib/         utilidades y helpers puros
   types/       tipos compartidos
-  data/        datos mock (posts, guides, guideModels: modelos y rangos CLP verificados)
+  data/        datos mock (posts, articles: contenido de /tips, guides, guideModels: modelos y rangos CLP verificados, comparisons)
   App.tsx
   main.tsx
   index.css
@@ -35,7 +35,7 @@ public/        estáticos servidos tal cual (posts/, compare/, models/)
 ## Sitio
 - Nombre en `src/config/site.ts`: `SITE_NAME` ("TechUso") y `SITE_NAME_BASE` + `SITE_NAME_ACCENT` para el logo ("Tech" bone + "Uso" rojo). No hardcodear el nombre en componentes; `index.html` (title/meta) se edita a mano.
 - Contacto por `mailto:` (sin backend); email y redes en `src/features/contact/contactInfo.ts`.
-- Rutas con `react-router`: `/`, `/guias/:slug`, 404. `ScrollManager` enruta los `<a href>` internos y maneja el scroll (hash, arriba, back/forward).
+- Rutas con `react-router`: `/`, `/guias/:slug`, `/tips/:slug`, `/comparar`, `/comparar/:slug`, 404. `ScrollManager` enruta los `<a href>` internos y maneja el scroll (hash, arriba, back/forward).
 - Links internos con `/#seccion` (no `#seccion`) para funcionar fuera de la home.
 
 ## Orden

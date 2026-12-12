@@ -26,7 +26,7 @@ npm run preview  # sirve el build localmente
 
 ## Contenido
 
-- Posts: `src/data/posts.ts` (imágenes opcionales en `public/posts/{id}.webp`). `href` opcional lleva la tarjeta a una guía o comparativa; sin `href` muestra "Próximamente".
+- Posts: `src/data/posts.ts` (imágenes opcionales en `public/posts/{id}.webp`). Si el post tiene contenido en `src/data/articles.ts` (misma clave que su `id`), la tarjeta abre `/tips/{id}`; si no, usa su `href` opcional o muestra "Próximamente".
 - Guías: `src/data/guides.ts` y modelos recomendados con rangos CLP en `src/data/guideModels.ts` (fotos en `public/models/{id}.webp`).
 - Comparativas por uso: `src/data/comparisons.ts` (fotos en `public/compare/`).
 - Contacto: el formulario abre el cliente de correo (`mailto:`); email y redes en `src/features/contact/contactInfo.ts`.
