@@ -1,7 +1,9 @@
 import type { CartItem } from '../../types/cart'
 import type { Product } from '../../types/product'
 
-export const MAX_QUANTITY = 99
+import { MAX_ITEM_QUANTITY } from '../../../shared/catalog'
+
+export const MAX_QUANTITY = MAX_ITEM_QUANTITY
 
 export type CartAction =
   | { type: 'add'; product: Product; quantity?: number }

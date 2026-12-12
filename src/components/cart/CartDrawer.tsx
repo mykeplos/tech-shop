@@ -7,11 +7,13 @@ import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
 import { formatPrice } from '../../lib/formatPrice'
 import { env } from '../../lib/env'
 import { buildOrderMessage, buildWhatsAppUrl } from '../../features/cart/whatsapp'
+import { useCheckout } from '../../features/cart/useCheckout'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
 export function CartDrawer() {
   const { items, count, total, isOpen, close, remove, setQty } = useCart()
+  const { checkout, isLoading: isCheckingOut, error: checkoutError } = useCheckout()
   const reduceMotion = useReducedMotion()
   useLockBodyScroll(isOpen)
 
@@ -170,12 +172,27 @@ export function CartDrawer() {
                   )}
                   <button
                     type="button"
-                    disabled
-                    className="rounded-full border border-bone/20 px-6 py-3 text-sm font-semibold tracking-wide text-bone uppercase disabled:cursor-not-allowed disabled:opacity-50"
+                    onClick={() => checkout(items)}
+                    disabled={isCheckingOut}
+                    aria-busy={isCheckingOut}
+                    aria-describedby={checkoutError ? 'checkout-error' : undefined}
+                    className="flex items-center justify-center gap-2 rounded-full border border-bone/20 px-6 py-3 text-sm font-semibold tracking-wide text-bone uppercase transition-colors hover:border-red hover:bg-red/10 disabled:cursor-wait disabled:opacity-60"
                   >
-                    Pagar online
+                    {isCheckingOut && (
+                      <span
+                        aria-hidden="true"
+                        className="size-4 animate-spin rounded-full border-2 border-bone/30 border-t-bone motion-reduce:animate-none"
+                      />
+                    )}
+                    {isCheckingOut ? 'Redirigiendo…' : 'Pagar online'}
                   </button>
-                  <p className="text-center text-xs text-bone/40">Pago online pronto disponible</p>
+                  {checkoutError ? (
+                    <p id="checkout-error" role="alert" className="text-center text-xs text-red">
+                      {checkoutError}
+                    </p>
+                  ) : (
+                    <p className="text-center text-xs text-bone/40">Pago seguro con Mercado Pago</p>
+                  )}
                 </footer>
               </>
             )}

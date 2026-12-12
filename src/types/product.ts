@@ -1,15 +1,9 @@
-export type ProductCategory = 'laptops' | 'phones' | 'audio' | 'accessories'
+import type { CatalogProduct, ProductCategory } from '../../shared/catalog'
 
-export type Product = {
-  id: string
-  name: string
-  category: ProductCategory
-  /** Price in CLP */
-  price: number
-  /** Previous price in CLP, shown struck through */
-  oldPrice?: number
+export type { ProductCategory }
+
+export type Product = CatalogProduct & {
   image: string
-  badge?: string
 }
 
 export const CATEGORY_LABELS: Record<ProductCategory, string> = {

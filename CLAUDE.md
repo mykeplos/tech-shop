@@ -8,8 +8,9 @@ Tech Shop: tienda web de productos tecnológicos con un blog de consejos (guías
 - Vite
 - Tailwind CSS v4 (plugin `@tailwindcss/vite`, sin `tailwind.config`)
 - npm
+- API (`server/`): Express 5 + TypeScript + zod + SDK `mercadopago` + dotenv (paquete npm propio)
 
-Comandos: `npm run dev` · `npm run build` · `npm run preview`
+Comandos: `npm run dev` · `npm run dev:all` (web + API con concurrently) · `npm run build` · `npm run preview` · `npm --prefix server run dev|build|start`
 
 ## Estructura
 ```
@@ -21,12 +22,22 @@ src/
   hooks/       hooks compartidos (useX)
   lib/         utilidades y helpers puros
   types/       tipos compartidos
-  data/        datos mock (productos, posts)
+  data/        datos mock (productos = catálogo compartido + imagen, posts)
   App.tsx
   main.tsx
   index.css
+shared/        código sin dependencias usado por web y API (catalog.ts: productos y precios)
+server/        API Express: src/routes, src/middleware, src/lib, env.ts (validado con zod)
 public/        estáticos servidos tal cual
 ```
+
+## Pagos (Mercado Pago Checkout Pro)
+- Precios SIEMPRE desde `shared/catalog.ts` en el servidor; el cliente solo envía `{ id, quantity }`.
+- `POST /api/checkout` crea la preferencia y devuelve `init_point`; `POST /api/webhooks/mercadopago` solo loguea (pendiente: validar firma y persistir).
+- Retorno: `/?status=success|failure|pending` → `src/pages/CheckoutResultPage.tsx` (success vacía el carrito).
+- Errores de la API: mensajes genéricos al cliente, detalle solo en log. CORS solo `FRONTEND_URL`.
+- Vite proxy `/api` → `localhost:3001`. Secretos solo en `server/.env` (ver `.env.example`).
+- Links internos con `/#seccion` (no `#seccion`) para funcionar fuera de la home.
 
 ## Orden
 - Cada sección de la home en `src/features/home/sections/`.
