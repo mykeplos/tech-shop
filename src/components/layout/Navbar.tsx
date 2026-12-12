@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { useScrolled } from '../../hooks/useScrolled'
-import { SITE_NAME } from '../../config/site'
+import { SITE_NAME_ACCENT, SITE_NAME_BASE } from '../../config/site'
 import { MenuToggle } from './MenuToggle'
 import { MobileMenu } from './MobileMenu'
 
@@ -45,7 +45,8 @@ export function Navbar() {
 
         <nav className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
           <a href="/" onClick={closeMenu} className="font-display text-2xl tracking-wide text-bone uppercase">
-            {SITE_NAME}<span className="text-red">.</span>
+            {SITE_NAME_BASE}
+            <span className="text-red">{SITE_NAME_ACCENT}</span>
           </a>
 
           <ul className="hidden items-center gap-8 md:flex">

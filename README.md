@@ -1,10 +1,10 @@
-# Tech
+# TechUso
 
 Sitio de consejos de tecnología: guías de compra, tips y comparativas de dispositivos.
 
 **Stack:** React + TypeScript + Vite + Tailwind CSS + motion.
 
-El nombre del sitio es provisional y se define en `src/config/site.ts` (`SITE_NAME`).
+El nombre del sitio se define en `src/config/site.ts` (`SITE_NAME`, y `SITE_NAME_BASE` + `SITE_NAME_ACCENT` para el logo "Tech" + "Uso" en rojo).
 
 ## Requisitos
 

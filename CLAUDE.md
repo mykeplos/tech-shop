@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## Objetivo
-Sitio de consejos de tecnología: guías de compra, tips y comparativas de dispositivos. No es tienda: sin precios, carrito ni pagos.
+TechUso: sitio de consejos de tecnología: guías de compra, tips y comparativas de dispositivos. No es tienda: sin precios, carrito ni pagos.
 La versión tienda está respaldada en el tag `v0-shop`.
 
 ## Stack
@@ -18,7 +18,7 @@ Comandos: `npm run dev` · `npm run build` · `npm run preview`
 src/
   assets/      imágenes y estáticos importados
   components/  componentes UI reutilizables (layout/, ui/)
-  config/      configuración del sitio (site.ts: SITE_NAME)
+  config/      configuración del sitio (site.ts: nombre del sitio)
   features/    módulos por dominio: home/, contact/
   pages/       vistas de nivel ruta (BlogPostPage...)
   hooks/       hooks compartidos (useX)
@@ -32,7 +32,7 @@ public/        estáticos servidos tal cual (posts/, devices/)
 ```
 
 ## Sitio
-- Nombre provisional en `src/config/site.ts` (`SITE_NAME`); no hardcodear el nombre en componentes.
+- Nombre en `src/config/site.ts`: `SITE_NAME` ("TechUso") y `SITE_NAME_BASE` + `SITE_NAME_ACCENT` para el logo ("Tech" bone + "Uso" rojo). No hardcodear el nombre en componentes; `index.html` (title/meta) se edita a mano.
 - Contacto por `mailto:` (sin backend); email y redes en `src/features/contact/contactInfo.ts`.
 - Links internos con `/#seccion` (no `#seccion`) para funcionar fuera de la home.
 

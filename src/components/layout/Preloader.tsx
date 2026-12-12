@@ -1,10 +1,23 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, type Variants } from 'motion/react'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
-import { SITE_NAME } from '../../config/site'
+import { SITE_NAME_ACCENT, SITE_NAME_BASE } from '../../config/site'
 import { usePreloader } from '../../hooks/usePreloader'
 
-const WORD = SITE_NAME.toUpperCase()
+type Letter = {
+  char: string
+  accent: boolean
+}
+
+const toLetters = (word: string, accent: boolean): Letter[] =>
+  word.toUpperCase().split('').map((char) => ({ char, accent }))
+
+// "TECH USO": base in bone, accent in red
+const LETTERS: Letter[] = [
+  ...toLetters(SITE_NAME_BASE, false),
+  { char: ' ', accent: false },
+  ...toLetters(SITE_NAME_ACCENT, true),
+]
 const HOLD_MS = 700 // letters reveal, then the curtain lifts (~0.5s) → ~1.2s total
 const EASE = [0.76, 0, 0.24, 1] as const
 
@@ -45,8 +58,12 @@ export function Preloader() {
             animate="visible"
             className="flex overflow-hidden font-display text-6xl leading-none tracking-wide text-bone uppercase md:text-8xl"
           >
-            {WORD.split('').map((char, index) => (
-              <motion.span key={index} variants={letter} className={char === ' ' ? 'inline-block w-[0.3em]' : 'inline-block'}>
+            {LETTERS.map(({ char, accent }, index) => (
+              <motion.span
+                key={index}
+                variants={letter}
+                className={`inline-block ${char === ' ' ? 'w-[0.3em]' : ''} ${accent ? 'text-red' : ''}`}
+              >
                 {char === ' ' ? ' ' : char}
               </motion.span>
             ))}

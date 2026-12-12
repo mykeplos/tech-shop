@@ -1,4 +1,4 @@
-import { SITE_NAME } from '../../config/site'
+import { SITE_NAME, SITE_NAME_ACCENT, SITE_NAME_BASE } from '../../config/site'
 import { CONTACT_EMAIL, SOCIAL_LINKS } from '../../features/contact/contactInfo'
 import { SocialIcon } from '../ui/SocialIcon'
 
@@ -23,8 +23,8 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
         <div className="flex flex-col gap-4">
           <a href="/" className="font-display text-3xl tracking-wide text-bone uppercase">
-            {SITE_NAME}
-            <span className="text-red">.</span>
+            {SITE_NAME_BASE}
+            <span className="text-red">{SITE_NAME_ACCENT}</span>
           </a>
           <p className="max-w-xs text-sm text-bone/50">
             Guías, comparativas y consejos claros para elegir y aprovechar mejor tu tecnología.
