@@ -17,7 +17,7 @@ function formatDate(isoDate: string): string {
 }
 
 export function PostCard({ post, featured = false }: PostCardProps) {
-  const { id, title, excerpt, category, readingMinutes, date, image, fallbackImage } = post
+  const { title, excerpt, category, readingMinutes, date, image, fallbackImage, href } = post
 
   return (
     <article className="group relative h-full rounded-card motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:hover:-translate-y-1.5">
@@ -70,9 +70,13 @@ export function PostCard({ post, featured = false }: PostCardProps) {
             featured ? 'text-2xl font-semibold md:text-4xl' : 'text-xl font-semibold'
           }`}
         >
-          <a href={`#${id}`} className="after:absolute after:inset-0 focus-visible:outline-none">
-            {title}
-          </a>
+          {href ? (
+            <a href={href} className="after:absolute after:inset-0 focus-visible:outline-none">
+              {title}
+            </a>
+          ) : (
+            title
+          )}
         </h3>
 
         <p className={`max-w-prose leading-body text-bone/70 ${featured ? 'text-base md:text-lg' : 'text-base'}`}>
@@ -88,16 +92,20 @@ export function PostCard({ post, featured = false }: PostCardProps) {
             <time dateTime={date} className="font-mono text-xs text-bone/70">
               {formatDate(date)}
             </time>
-            <span className="flex items-center gap-2 text-base font-semibold text-bone">
-              Leer
-              <svg
-                viewBox="0 0 20 20"
-                aria-hidden="true"
-                className="size-4 fill-none stroke-red stroke-2 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1.5"
-              >
-                <path d="M4 10h12M11 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
+            {href ? (
+              <span className="flex items-center gap-2 text-base font-semibold text-bone">
+                Leer
+                <svg
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                  className="size-4 fill-none stroke-red stroke-2 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1.5"
+                >
+                  <path d="M4 10h12M11 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+            ) : (
+              <span className="font-mono text-xs tracking-[0.12em] text-bone/50 uppercase">Próximamente</span>
+            )}
           </div>
         </div>
       </div>

@@ -26,8 +26,9 @@ npm run preview  # sirve el build localmente
 
 ## Contenido
 
-- Posts: `src/data/posts.ts` (imágenes opcionales en `public/posts/{id}.webp`).
-- Dispositivos: `src/data/devices.ts` (imágenes opcionales en `public/devices/{id}.webp`).
+- Posts: `src/data/posts.ts` (imágenes opcionales en `public/posts/{id}.webp`). `href` opcional lleva la tarjeta a una guía o comparativa; sin `href` muestra "Próximamente".
+- Guías: `src/data/guides.ts` y modelos recomendados con rangos CLP en `src/data/guideModels.ts` (fotos en `public/models/{id}.webp`).
+- Comparativas por uso: `src/data/comparisons.ts` (fotos en `public/compare/`).
 - Contacto: el formulario abre el cliente de correo (`mailto:`); email y redes en `src/features/contact/contactInfo.ts`.
 
 La versión anterior (tienda con carrito y Mercado Pago) quedó respaldada en el tag `v0-shop`.

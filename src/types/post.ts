@@ -12,6 +12,8 @@ export type Post = {
   image: string
   /** Used when `image` fails to load */
   fallbackImage: string
+  /** Internal route the card links to (e.g. /guias/notebook); without it the card shows "Próximamente" */
+  href?: string
   featured?: boolean
 }
 
