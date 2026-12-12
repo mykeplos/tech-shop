@@ -22,7 +22,7 @@ export function Footer() {
     <footer className="border-t border-bone/10 bg-charcoal-700">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
         <div className="flex flex-col gap-4">
-          <a href="/" className="font-display text-3xl tracking-wide text-bone uppercase">
+          <a href="/" data-cursor="link" className="font-display text-3xl tracking-wide text-bone uppercase">
             {SITE_NAME_BASE}
             <span className="text-red">{SITE_NAME_ACCENT}</span>
           </a>
@@ -34,6 +34,7 @@ export function Footer() {
               <li key={network}>
                 <a
                   href={href}
+                  data-cursor="link"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
@@ -51,7 +52,7 @@ export function Footer() {
           <ul className="flex flex-col gap-2 text-sm">
             {SITE_LINKS.map(({ label, href }) => (
               <li key={href}>
-                <a href={href} className={LINK_CLASS}>
+                <a href={href} data-cursor="link" className={LINK_CLASS}>
                   {label}
                 </a>
               </li>
@@ -63,7 +64,7 @@ export function Footer() {
           <p className="mb-4 text-xs font-semibold tracking-[0.3em] text-bone/40 uppercase">Contacto</p>
           <ul className="flex flex-col gap-2 text-sm">
             <li>
-              <a href={`mailto:${CONTACT_EMAIL}`} className={LINK_CLASS}>
+              <a href={`mailto:${CONTACT_EMAIL}`} data-cursor="link" className={LINK_CLASS}>
                 {CONTACT_EMAIL}
               </a>
             </li>

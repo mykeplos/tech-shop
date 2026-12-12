@@ -32,4 +32,9 @@
   html.custom-cursor * {
     cursor: none;
   }
+
+  /* Text fields keep the native caret cursor */
+  html.custom-cursor :is(input, textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
 }

@@ -47,7 +47,7 @@ export function Navbar() {
         />
 
         <nav className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-          <a href="/" onClick={closeMenu} className="font-display text-2xl tracking-wide text-bone uppercase">
+          <a href="/" onClick={closeMenu} data-cursor="link" className="font-display text-2xl tracking-wide text-bone uppercase">
             {SITE_NAME_BASE}
             <span className="text-red">{SITE_NAME_ACCENT}</span>
           </a>
@@ -59,6 +59,7 @@ export function Navbar() {
                 <li key={link.href}>
                   <a
                     href={link.href}
+                    data-cursor="link"
                     aria-current={active ? 'location' : undefined}
                     className={`relative block py-1 text-sm font-medium transition-colors hover:text-bone ${
                       active ? 'text-bone' : 'text-bone/70'
@@ -83,6 +84,7 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href="/#consejos"
+              data-cursor="button"
               className="hidden rounded-full bg-red px-5 py-2 text-sm font-semibold text-bone shadow-[0_0_24px_-6px] shadow-red/60 transition-colors hover:bg-red-600 md:inline-block"
             >
               Ver consejos
