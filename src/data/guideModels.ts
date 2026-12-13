@@ -15,7 +15,7 @@ function model(input: ModelInput): RecommendedModel {
 }
 
 /*
- * Specs come from the manufacturer's spec sheet (`specsSource`) or, when there is none,
+ * Specs come from the manufacturer's spec sheet (`specsSources`) or, when there is none,
  * only from what the model name itself states. Anything not verified is left out.
  */
 
@@ -39,7 +39,7 @@ const MACBOOK_AIR_M4 = model({
     connectivity: 'Wi-Fi 7, Bluetooth 6',
     os: 'macOS',
   },
-  specsSource: { label: 'Apple: especificaciones del MacBook Air 13" (M4)', url: 'https://support.apple.com/en-au/122209' },
+  specsSources: [],
 })
 
 /** Recommended models per guide slug */
@@ -55,11 +55,22 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
       highlights: ['SSD de 512 GB', 'Pantalla Full HD de 15,6"', 'Buen precio para estudiar y oficina'],
       why: 'Cubre lo esencial sin gastar de más: SSD amplio, pantalla Full HD y un Ryzen 5 que se mueve bien en Office, clases online y navegación.',
       specs: {
-        cpu: 'AMD Ryzen 5',
-        ram: '8 GB',
+        cpu: 'AMD Ryzen 5 7520U (4 núcleos / 8 hilos)',
+        ram: '8 GB LPDDR5',
         storage: '512 GB SSD',
         display: '15,6" Full HD',
+        durability: 'Probado bajo norma MIL-STD-810H',
       },
+      specsSources: [
+        {
+          label: 'Lenovo PSREF: IdeaPad Slim 3 15AMN8',
+          url: 'https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15AMN8/IdeaPad_Slim_3_15AMN8_Spec.html',
+        },
+        {
+          label: 'Solotodo: IdeaPad Slim 3 15AMN8 (82XQ005YCL), versión vendida en Chile',
+          url: 'https://www.solotodo.cl/products/278226',
+        },
+      ],
     }),
     model({
       id: 'asus-vivobook-15',
@@ -78,10 +89,12 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         battery: '42 Wh',
         weight: '1,7 kg',
       },
-      specsSource: {
-        label: 'ASUS: especificaciones del Vivobook 15 (M1502)',
-        url: 'https://www.asus.com/us/laptops/for-home/vivobook/vivobook-15-m1502/techspec/',
-      },
+      specsSources: [
+        {
+          label: 'ASUS: especificaciones del Vivobook 15 (M1502)',
+          url: 'https://www.asus.com/us/laptops/for-home/vivobook/vivobook-15-m1502/techspec/',
+        },
+      ],
     }),
     MACBOOK_AIR_M4,
   ],
@@ -104,7 +117,7 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         weight: '200 g',
         connectivity: '4G',
       },
-      specsSource: { label: 'Xiaomi: especificaciones del Redmi Note 14', url: 'https://www.mi.com/global/product/redmi-note-14/specs/' },
+      specsSources: [],
     }),
     model({
       id: 'samsung-galaxy-a56',
@@ -126,7 +139,7 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         connectivity: '5G',
         durability: 'IP67, Gorilla Glass Victus+',
       },
-      specsSource: { label: 'GSMArena: ficha del Samsung Galaxy A56', url: 'https://www.gsmarena.com/samsung_galaxy_a56-13603.php' },
+      specsSources: [],
     }),
     model({
       id: 'apple-iphone-17',
@@ -147,7 +160,7 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         connectivity: '5G',
         os: 'iOS',
       },
-      specsSource: { label: 'Apple: especificaciones del iPhone 17', url: 'https://www.apple.com/iphone-17/specs/' },
+      specsSources: [],
     }),
   ],
   tablet: [
@@ -170,7 +183,7 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         weight: '510 g',
         os: 'Xiaomi HyperOS 2',
       },
-      specsSource: { label: 'Xiaomi: especificaciones del Redmi Pad 2', url: 'https://www.mi.com/global/product/redmi-pad-2/specs' },
+      specsSources: [],
     }),
     model({
       id: 'samsung-galaxy-tab-s10-fe',
@@ -188,12 +201,16 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         display: '10,9" LCD (2304 × 1440)',
         refreshRate: 'Hasta 90 Hz',
         battery: '8.000 mAh · carga de 45 W',
+        weight: '497 g (Wi-Fi)',
         durability: 'IP68',
       },
-      specsSource: {
-        label: 'Samsung Newsroom: Galaxy Tab S10 FE',
-        url: 'https://news.samsung.com/global/galaxy-tab-s10-fe-series-brings-intelligent-experiences-to-the-forefront-with-premium-versatile-design',
-      },
+      specsSources: [
+        { label: 'GSMArena: ficha del Samsung Galaxy Tab S10 FE', url: 'https://www.gsmarena.com/samsung_galaxy_tab_s10_fe-13761.php' },
+        {
+          label: 'Samsung Newsroom: Galaxy Tab S10 FE',
+          url: 'https://news.samsung.com/global/galaxy-tab-s10-fe-series-brings-intelligent-experiences-to-the-forefront-with-premium-versatile-design',
+        },
+      ],
     }),
     model({
       id: 'apple-ipad-air-m3',
@@ -213,7 +230,7 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         connectivity: 'Wi-Fi',
         os: 'iPadOS',
       },
-      specsSource: { label: 'Apple: especificaciones del iPad Air', url: 'https://www.apple.com/ipad-air/specs/' },
+      specsSources: [],
     }),
   ],
   audifonos: [
@@ -234,7 +251,7 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         weight: '157 g',
         connectivity: 'Bluetooth 5.3, multipunto',
       },
-      specsSource: { label: 'JBL: Tune 520BT', url: 'https://global.jbl.com/on-ear-headphones/TUNE520BT.html' },
+      specsSources: [],
     }),
     model({
       id: 'soundcore-space-one',
@@ -252,7 +269,7 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         battery: 'Hasta 40 h con ANC (55 h sin ANC)',
         connectivity: 'Bluetooth 5.3',
       },
-      specsSource: { label: 'Soundcore: Space One', url: 'https://www.soundcore.com/uk/products/space-one-a3035021' },
+      specsSources: [],
     }),
     model({
       id: 'sony-wh-1000xm6',
@@ -272,7 +289,7 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         weight: '254 g',
         connectivity: 'Bluetooth 5.3, multipunto',
       },
-      specsSource: { label: 'Sony: especificaciones del WH-1000XM6', url: 'https://www.sony.co.uk/headphones/products/wh-1000xm6/spec' },
+      specsSources: [],
     }),
   ],
   monitor: [
@@ -290,7 +307,7 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         refreshRate: '100 Hz',
         ports: 'HDMI',
       },
-      specsSource: { label: 'LG: 24MR400-B', url: 'https://lg.com/my/monitors/lg-24mr400-b' },
+      specsSources: [],
     }),
     model({
       id: 'samsung-odyssey-g5-g50f',
@@ -306,10 +323,12 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         refreshRate: '180 Hz',
         ports: 'HDMI y DisplayPort',
       },
-      specsSource: {
-        label: 'Samsung: Odyssey G5 G50F 27"',
-        url: 'https://www.samsung.com/ca/monitors/gaming/odyssey-g5-g50f-27-inch-180hz-qhd-ls27fg500enxza/',
-      },
+      specsSources: [
+        {
+          label: 'Samsung: Odyssey G5 G50F 27"',
+          url: 'https://www.samsung.com/ca/monitors/gaming/odyssey-g5-g50f-27-inch-180hz-qhd-ls27fg500enxza/',
+        },
+      ],
     }),
     model({
       id: 'dell-ultrasharp-u2724de',
@@ -326,10 +345,12 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         weight: '5,2 kg (sin base)',
         ports: 'Thunderbolt 4 / USB-C con carga de 90 W, HDMI, red RJ-45, hub USB',
       },
-      specsSource: {
-        label: 'Dell: ficha técnica del UltraSharp U2724DE',
-        url: 'https://www.delltechnologies.com/asset/sv-se/products/electronics-and-accessories/technical-support/dell-ultrasharp-27-thunderbolt-hub-monitor-u2724de-datasheet.pdf',
-      },
+      specsSources: [
+        {
+          label: 'Dell: ficha técnica del UltraSharp U2724DE',
+          url: 'https://www.delltechnologies.com/asset/sv-se/products/electronics-and-accessories/technical-support/dell-ultrasharp-27-thunderbolt-hub-monitor-u2724de-datasheet.pdf',
+        },
+      ],
     }),
   ],
   smartwatch: [
@@ -350,7 +371,7 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         durability: '5 ATM',
         os: 'Compatible con Android 8.0+ e iOS 12.0+',
       },
-      specsSource: { label: 'Xiaomi: especificaciones del Redmi Watch 5', url: 'https://www.mi.com/global/product/redmi-watch-5/specs/' },
+      specsSources: [],
     }),
     model({
       id: 'samsung-galaxy-watch8',
@@ -370,10 +391,12 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         weight: '30 g',
         os: 'Wear OS 6 (One UI 8 Watch)',
       },
-      specsSource: {
-        label: 'Samsung Newsroom: Galaxy Watch8',
-        url: 'https://news.samsung.com/us/samsung-galaxy-watch8-series-ultra-comfort-from-sleep-to-workout/',
-      },
+      specsSources: [
+        {
+          label: 'Samsung Newsroom: Galaxy Watch8',
+          url: 'https://news.samsung.com/us/samsung-galaxy-watch8-series-ultra-comfort-from-sleep-to-workout/',
+        },
+      ],
     }),
     model({
       id: 'apple-watch-series-11',
@@ -393,7 +416,7 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         durability: 'Resistente al agua hasta 50 m',
         os: 'watchOS (requiere iPhone)',
       },
-      specsSource: { label: 'Apple: especificaciones del Apple Watch Series 11', url: 'https://www.apple.com/apple-watch-series-11/specs/' },
+      specsSources: [],
     }),
   ],
   'pc-escritorio': [
@@ -410,8 +433,15 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         cpu: 'AMD Ryzen 7',
         ram: '16 GB',
         storage: '512 GB SSD',
-        display: '24" integrada (todo en uno)',
+        display: '23,8" Full HD integrada (todo en uno)',
+        ports: '2 USB 3.2, 2 USB 2.0, salida HDMI 1.4, Ethernet RJ-45',
       },
+      specsSources: [
+        {
+          label: 'Lenovo PSREF: IdeaCentre AIO 3 24ALC6',
+          url: 'https://psref.lenovo.com/syspool/Sys/PDF/IdeaCentre/IdeaCentre_AIO_3_24ALC6/IdeaCentre_AIO_3_24ALC6_Spec.html',
+        },
+      ],
     }),
     model({
       id: 'apple-mac-mini-m4',
@@ -431,7 +461,7 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         ports: '3 Thunderbolt 4, HDMI, Ethernet Gigabit, 2 USB-C frontales, audífonos 3,5 mm',
         os: 'macOS',
       },
-      specsSource: { label: 'Apple: especificaciones del Mac mini', url: 'https://www.apple.com/mac-mini/specs/' },
+      specsSources: [],
     }),
     model({
       id: 'hp-omen-25l',
@@ -465,7 +495,7 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         display: 'Juegos hasta 1440p y 120 FPS (en la tele)',
         weight: '1,93 kg',
       },
-      specsSource: { label: 'Xbox: Xbox Series S', url: 'https://www.xbox.com/en-us/consoles/xbox-series-s' },
+      specsSources: [],
     }),
     model({
       id: 'nintendo-switch-2',
@@ -483,10 +513,12 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         battery: 'Entre 2 y 6,5 h según el juego',
         weight: '534 g con Joy-Con 2 (401 g sin ellos)',
       },
-      specsSource: {
-        label: 'Nintendo: especificaciones de Switch 2',
-        url: 'https://www.nintendo.com/us/gaming-systems/switch-2/tech-specs/',
-      },
+      specsSources: [
+        {
+          label: 'Nintendo: especificaciones de Switch 2',
+          url: 'https://www.nintendo.com/us/gaming-systems/switch-2/tech-specs/',
+        },
+      ],
     }),
     model({
       id: 'sony-ps5-pro',
@@ -504,7 +536,7 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         ports: '2 USB-A, 2 USB-C',
         connectivity: 'Wi-Fi 7 (según región), Bluetooth 5.1',
       },
-      specsSource: { label: 'TechRadar: especificaciones de PS5 Pro', url: 'https://www.techradar.com/gaming/ps5-pro-specs' },
+      specsSources: [],
     }),
   ],
   'sistemas-operativos': [
@@ -523,10 +555,12 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         weight: '1,6 kg',
         os: 'ChromeOS',
       },
-      specsSource: {
-        label: 'Acer: Chromebook 315 (CB315-4H)',
-        url: 'https://www.acer.com/us-en/chromebooks/acer-chromebook-315-cb315-4h-cb315-4ht/pdp/NX.KV2AA.001',
-      },
+      specsSources: [
+        {
+          label: 'Acer: Chromebook 315 (CB315-4H)',
+          url: 'https://www.acer.com/us-en/chromebooks/acer-chromebook-315-cb315-4h-cb315-4ht/pdp/NX.KV2AA.001',
+        },
+      ],
     }),
     model({
       id: 'hp-15-fd0259la',
@@ -538,11 +572,19 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
       highlights: ['Windows 11: compatible con casi todo', '16 GB de RAM', 'SSD de 512 GB'],
       why: 'Windows corre prácticamente cualquier programa: la opción más compatible para trabajo, estudio y juegos livianos.',
       specs: {
-        cpu: 'Intel Core i5',
-        ram: '16 GB',
+        cpu: 'Intel Core i5-1334U (10 núcleos, hasta 4,6 GHz)',
+        gpu: 'Intel Iris Xe (integrada)',
+        ram: '16 GB DDR4-3200 (2 × 8 GB)',
         storage: '512 GB SSD',
-        os: 'Windows 11',
+        display: '15,6" Full HD (1920 × 1080) IPS antirreflejo',
+        os: 'Windows 11 Home',
       },
+      specsSources: [
+        {
+          label: 'HP Chile: Notebook HP 15-fd0259la (B9TX7LA)',
+          url: 'https://www.hp.com/cl-es/shop/hp-laptop-15-fd0259la-b9tx7la.html',
+        },
+      ],
     }),
     MACBOOK_AIR_M4,
   ],
@@ -557,9 +599,15 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
       highlights: ['Compacto y resistente', 'Hasta 12 h de batería', 'Graves potentes para su tamaño'],
       why: 'Chico, resistente y con graves que sorprenden: para la mochila, el paseo o la pieza.',
       specs: {
+        audio: 'Tweeter de 16 mm + woofer de 83 × 42 mm',
         battery: 'Hasta 12 h',
-        connectivity: 'Bluetooth',
+        weight: '650 g',
+        connectivity: 'Bluetooth 5.3, emparejamiento estéreo',
+        durability: 'IP67 (con la tapa cerrada)',
       },
+      specsSources: [
+        { label: 'Sony: especificaciones del ULT Field 1', url: 'https://www.sony.co.uk/wireless-speakers/products/ult-field-1/spec' },
+      ],
     }),
     model({
       id: 'jbl-flip-7',
@@ -577,7 +625,7 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
         connectivity: 'Bluetooth 5.4, Auracast',
         durability: 'IP68',
       },
-      specsSource: { label: 'JBL: Flip 7', url: 'https://global.jbl.com/FLIP-7.html' },
+      specsSources: [],
     }),
     model({
       id: 'marshall-stanmore-iii',
@@ -589,9 +637,15 @@ export const GUIDE_MODELS: Record<string, RecommendedModel[]> = {
       highlights: ['Parlante de casa con sonido amplio', 'Bluetooth + entrada RCA', 'Diseño clásico'],
       why: 'Para llenar el living con buen sonido y verse bien haciéndolo. Conecta el celular o un tocadiscos.',
       specs: {
-        ports: 'Entrada RCA',
-        connectivity: 'Bluetooth',
+        audio: '80 W (woofer de 50 W + 2 tweeters de 15 W)',
+        battery: 'Sin batería: funciona enchufado',
+        weight: '4,25 kg',
+        ports: 'Entrada RCA, auxiliar 3,5 mm',
+        connectivity: 'Bluetooth 5.2',
       },
+      specsSources: [
+        { label: 'Marshall: Stanmore III', url: 'https://www.marshall.com/us/en/product/stanmore-iii' },
+      ],
     }),
   ],
 }

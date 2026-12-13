@@ -76,8 +76,8 @@ export type RecommendedModel = {
   specs: ModelSpecs
   /** Why we recommend it, in plain words */
   why: string
-  /** Official spec sheet backing `specs`; listed in the guide's sources */
-  specsSource?: GuideSource
+  /** Spec sheets backing `specs` (official or recognized reviews); listed in the guide sources */
+  specsSources?: GuideSource[]
 }
 
 export type ModelSpecKey =

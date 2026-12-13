@@ -265,7 +265,7 @@ function GuideBlock({ id, eyebrow, title, children }: GuideBlockProps) {
 
 /** Guide sources plus the spec sheets of its models, without duplicates */
 function guideSources(guide: Guide): GuideSource[] {
-  const specSheets = guide.models.flatMap((model) => (model.specsSource ? [model.specsSource] : []))
+  const specSheets = guide.models.flatMap((model) => model.specsSources ?? [])
   const seen = new Set<string>()
   return [...guide.sources, ...specSheets].filter((source) => {
     if (seen.has(source.url)) return false
