@@ -2,7 +2,7 @@ import { motion, useReducedMotion, type Variants } from 'motion/react'
 import { GuideCard } from '../../../components/ui/GuideCard'
 import { ParallaxWord } from '../../../components/ui/ParallaxWord'
 import { Reveal } from '../../../components/ui/Reveal'
-import { GUIDES } from '../../../data/guides'
+import { GUIDE_CARDS } from '../../../data/guideCards'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -43,7 +43,7 @@ export function Guides() {
           viewport={{ once: true, amount: 0.15 }}
           className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {GUIDES.map((guide, index) => (
+          {GUIDE_CARDS.map((guide, index) => (
             <motion.div key={guide.slug} variants={item}>
               <GuideCard guide={guide} index={index} />
             </motion.div>

@@ -2,11 +2,11 @@ import { useRef, type PointerEvent } from 'react'
 import { Link } from 'react-router'
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import { placeholderImage } from '../../lib/placeholderImage'
-import type { Guide } from '../../types/guide'
+import type { GuideCardData } from '../../types/guide'
 import { FallbackImage } from './FallbackImage'
 
 type GuideCardProps = {
-  guide: Guide
+  guide: GuideCardData
   index: number
 }
 

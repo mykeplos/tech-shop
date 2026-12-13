@@ -25,7 +25,7 @@ src/
   hooks/       hooks compartidos (useX)
   lib/         utilidades y helpers puros
   types/       tipos compartidos
-  data/        datos mock (posts, guides, guideModels: modelos, rangos CLP y specs verificadas; models: índice)
+  data/        datos mock (posts; guideCards: datos livianos de guías para la home; guides + guideModels + models: contenido completo, solo en rutas lazy)
   App.tsx
   main.tsx
   index.css
@@ -36,6 +36,7 @@ public/        estáticos servidos tal cual (posts/, compare/, models/)
 - Nombre en `src/config/site.ts`: `SITE_NAME` ("TechUso") y `SITE_NAME_BASE` + `SITE_NAME_ACCENT` para el logo ("Tech" bone + "Uso" rojo). No hardcodear el nombre en componentes; `index.html` (title/meta) se edita a mano.
 - Specs de modelos: solo datos verificados (fichas oficiales o reseñas reconocidas en `specsSources`); si no se verifica, se omite.
 - Contacto por `mailto:` (sin backend); email y redes en `src/features/contact/contactInfo.ts`.
+- La home no debe importar `data/guides`, `data/guideModels` ni `data/models` (usar `guideCards`) para mantener el bundle principal bajo 500 kB.
 - Rutas con `react-router` (todas lazy salvo la home): `/`, `/guias/:slug`, `/comparar[/:slug]`, `/modelos/:id`, `/comparar-modelos?ids=a,b,c`, 404. Estado del comparador en la URL (`KEEP_SCROLL_STATE` evita saltar arriba). `ScrollManager` enruta los `<a href>` internos y maneja el scroll (hash, arriba, back/forward).
 - Links internos con `/#seccion` (no `#seccion`) para funcionar fuera de la home.
 

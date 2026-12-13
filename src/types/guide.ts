@@ -24,11 +24,15 @@ export type GuideNote = {
   body: string
 }
 
-export type Guide = {
+/** Light guide fields used by home cards (see data/guideCards.ts) */
+export type GuideCardData = {
   slug: string
   name: string
   icon: PlaceholderIcon
   summary: string
+}
+
+export type Guide = GuideCardData & {
   uses: string[]
   specs: GuideSpec[]
   profiles: GuideProfile[]

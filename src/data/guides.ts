@@ -1,15 +1,13 @@
-import type { Guide } from '../types/guide'
+import type { Guide, GuideCardData } from '../types/guide'
+import { GUIDE_CARDS } from './guideCards'
 import { GUIDE_MODELS, PRICES_UPDATED_AT } from './guideModels'
 
-type GuideContent = Omit<Guide, 'models' | 'pricesUpdatedAt'>
+/** Full content; slug links it to its light card data in guideCards.ts */
+type GuideContent = Omit<Guide, keyof GuideCardData | 'models' | 'pricesUpdatedAt'> & { slug: string }
 
 const GUIDE_CONTENT: GuideContent[] = [
   {
     slug: 'notebook',
-    name: 'Notebook',
-    icon: 'laptops',
-    summary:
-      'Tu computador para todo: estudiar, trabajar, jugar o crear. Elegir bien depende más de cómo lo vas a usar que de tener el modelo más caro.',
     uses: [
       'Estudiar y trabajar desde cualquier lugar: documentos, planillas y videollamadas.',
       'Navegar con muchas pestañas abiertas y usar apps web pesadas.',
@@ -157,10 +155,6 @@ const GUIDE_CONTENT: GuideContent[] = [
   },
   {
     slug: 'celular',
-    name: 'Celular',
-    icon: 'phones',
-    summary:
-      'El equipo que más usas en el día. Cámara, batería y años de actualizaciones pesan más que las cifras llamativas de la caja.',
     uses: [
       'Comunicarte: mensajería, llamadas y videollamadas.',
       'Sacar fotos y grabar video sin cargar una cámara aparte.',
@@ -299,10 +293,6 @@ const GUIDE_CONTENT: GuideContent[] = [
   },
   {
     slug: 'tablet',
-    name: 'Tablet',
-    icon: 'tablets',
-    summary:
-      'Más grande que un celular y más cómoda que un notebook para leer, ver y dibujar. Clave: saber si la usarás para consumir o para producir.',
     uses: [
       'Ver series, leer y navegar en una pantalla más cómoda que la del celular.',
       'Tomar apuntes a mano con lápiz digital y estudiar con PDF.',
@@ -433,10 +423,6 @@ const GUIDE_CONTENT: GuideContent[] = [
   },
   {
     slug: 'audifonos',
-    name: 'Audífonos',
-    icon: 'audio',
-    summary:
-      'De los que van en la oreja a los que la cubren entera. Comodidad, cancelación de ruido y uso real importan más que la potencia de los bajos.',
     uses: [
       'Escuchar música y podcasts en el transporte público.',
       'Concentrarte en la oficina o en casa aislando el ruido.',
@@ -573,10 +559,6 @@ const GUIDE_CONTENT: GuideContent[] = [
   },
   {
     slug: 'monitor',
-    name: 'Monitor',
-    icon: 'monitors',
-    summary:
-      'Una buena pantalla externa mejora tu productividad y tu postura. Tamaño, resolución y frecuencia deben ir de la mano con tu uso.',
     uses: [
       'Ampliar el espacio de trabajo del notebook con una segunda pantalla.',
       'Trabajar con planillas, código o documentos lado a lado.',
@@ -707,10 +689,6 @@ const GUIDE_CONTENT: GuideContent[] = [
   },
   {
     slug: 'smartwatch',
-    name: 'Smartwatch',
-    icon: 'watches',
-    summary:
-      'Notificaciones, salud y deporte en la muñeca. Antes de elegir, confirma que sea compatible con tu celular y piensa cuánto te importa la batería.',
     uses: [
       'Ver notificaciones y responder mensajes sin sacar el celular.',
       'Medir pasos, sueño, ritmo cardíaco y actividad diaria.',
@@ -846,10 +824,6 @@ const GUIDE_CONTENT: GuideContent[] = [
   },
   {
     slug: 'pc-escritorio',
-    name: 'PC de escritorio',
-    icon: 'desktops',
-    summary:
-      'El equipo con más potencia por peso invertido y el único que puedes mejorar pieza por pieza. Ideal si trabajas, estudias o juegas siempre en el mismo lugar.',
     uses: [
       'Trabajar o estudiar muchas horas con monitores grandes y periféricos cómodos.',
       'Jugar títulos actuales con la mejor calidad gráfica y fluidez.',
@@ -997,10 +971,6 @@ const GUIDE_CONTENT: GuideContent[] = [
   },
   {
     slug: 'consola',
-    name: 'Consola',
-    icon: 'consoles',
-    summary:
-      'Enchufar y jugar en la TV del living. Antes de elegir, piensa en qué juegos quieres, con quién juegas y qué pantalla tienes.',
     uses: [
       'Jugar en la TV del living sin configurar nada.',
       'Partidas locales en familia o con amigos en la misma pantalla.',
@@ -1140,10 +1110,6 @@ const GUIDE_CONTENT: GuideContent[] = [
   },
   {
     slug: 'sistemas-operativos',
-    name: 'Sistemas operativos',
-    icon: 'os',
-    summary:
-      'Windows, macOS, Linux (Ubuntu) o ChromeOS: el sistema define qué programas y juegos puedes usar. Elige según lo que haces a diario, no por moda.',
     uses: [
       'Windows: el más compatible con programas de oficina, software específico de trabajo y juegos de PC.',
       'macOS: integración con iPhone/iPad, edición de video, foto y música, y equipos muy eficientes en batería.',
@@ -1277,10 +1243,6 @@ const GUIDE_CONTENT: GuideContent[] = [
   },
   {
     slug: 'parlantes',
-    name: 'Parlantes',
-    icon: 'speakers',
-    summary:
-      'Desde un parlante Bluetooth para la mochila hasta una barra de sonido para la TV. Lo importante es el lugar donde los usarás y cómo los conectas.',
     uses: [
       'Escuchar música en casa o en el escritorio con mejor sonido que el del computador.',
       'Llevar música a la playa, el parque o un asado con un parlante portátil.',
@@ -1414,11 +1376,16 @@ const GUIDE_CONTENT: GuideContent[] = [
   },
 ]
 
-export const GUIDES: Guide[] = GUIDE_CONTENT.map((guide) => ({
-  ...guide,
-  models: GUIDE_MODELS[guide.slug] ?? [],
-  pricesUpdatedAt: PRICES_UPDATED_AT,
-}))
+export const GUIDES: Guide[] = GUIDE_CARDS.map((card) => {
+  const content = GUIDE_CONTENT.find((guide) => guide.slug === card.slug)
+  if (!content) throw new Error(`Missing content for guide ${card.slug}`)
+  return {
+    ...card,
+    ...content,
+    models: GUIDE_MODELS[card.slug] ?? [],
+    pricesUpdatedAt: PRICES_UPDATED_AT,
+  }
+})
 
 export function findGuide(slug: string | undefined): Guide | undefined {
   return GUIDES.find((guide) => guide.slug === slug)
