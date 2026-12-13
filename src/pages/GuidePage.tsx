@@ -1,15 +1,14 @@
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
-import { motion, useReducedMotion, type Variants } from 'motion/react'
 import { Accordion } from '../components/ui/Accordion'
-import { ParallaxWord } from '../components/ui/ParallaxWord'
+import { PageHero } from '../components/ui/PageHero'
 import { Reveal } from '../components/ui/Reveal'
+import { SectionHeader } from '../components/ui/SectionHeader'
 import { findGuide, GUIDES } from '../data/guides'
 import { GuideToc, type GuideSection } from '../features/guides/GuideToc'
 import { ProfileTabs } from '../features/guides/ProfileTabs'
 import { RecommendedModels } from '../features/guides/RecommendedModels'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import { usePreloader } from '../hooks/usePreloader'
 import type { Guide, GuideSource } from '../types/guide'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -22,18 +21,6 @@ const SECTIONS: GuideSection[] = [
   { id: 'mitos', label: 'Mitos' },
   { id: 'fuentes', label: 'Fuentes' },
 ]
-
-const EASE = [0.22, 1, 0.36, 1] as const
-
-const heroContainer: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
-}
-
-const heroItem: Variants = {
-  hidden: { opacity: 0, y: 32, filter: 'blur(8px)' },
-  visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.8, ease: EASE } },
-}
 
 export function GuidePage() {
   const { slug } = useParams()
@@ -48,58 +35,13 @@ type GuideContentProps = {
 }
 
 function GuideContent({ guide }: GuideContentProps) {
-  const { done } = usePreloader()
-  const reduceMotion = useReducedMotion()
   const otherGuides = GUIDES.filter((other) => other.slug !== guide.slug)
   useDocumentTitle(`Guía: ${guide.name}`)
   const sources = guideSources(guide)
 
   return (
     <>
-      <section className="relative isolate overflow-hidden pt-16 pb-16 md:pt-24 md:pb-24">
-        <div
-          aria-hidden="true"
-          className="absolute top-0 left-1/2 -z-10 size-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-red/20 blur-3xl"
-        />
-        <ParallaxWord
-          distance={-20}
-          className="absolute top-1/2 left-0 -z-10 -translate-y-1/2 font-display text-[32vw] leading-none whitespace-nowrap text-bone/[0.04] uppercase md:text-[22vw]"
-        >
-          {guide.name}
-        </ParallaxWord>
-
-        <motion.div
-          variants={heroContainer}
-          initial={reduceMotion ? false : 'hidden'}
-          animate={done ? 'visible' : 'hidden'}
-          className="mx-auto max-w-7xl px-6"
-        >
-          <motion.nav variants={heroItem} aria-label="Ruta" className="mb-6 text-xs font-semibold tracking-[0.3em] uppercase">
-            <Link to="/#guias" className="text-bone/60 transition-colors duration-300 hover:text-red">
-              Guías
-            </Link>
-            <span className="mx-3 text-bone/30">/</span>
-            <span className="text-red-soft">{guide.name}</span>
-          </motion.nav>
-
-          <motion.h1
-            variants={heroItem}
-            className="font-display text-6xl leading-[0.9] tracking-wide text-bone uppercase sm:text-7xl md:text-9xl"
-          >
-            {guide.name}
-          </motion.h1>
-
-          <motion.p variants={heroItem} className="mt-6 max-w-2xl text-base text-bone/70 md:text-xl">
-            {guide.summary}
-          </motion.p>
-
-          <motion.ul variants={heroItem} className="mt-8 flex flex-wrap gap-3 text-sm text-bone/60">
-            <li className="rounded-full border border-bone/15 px-4 py-1.5">{guide.specs.length} specs explicadas</li>
-            <li className="rounded-full border border-bone/15 px-4 py-1.5">{guide.profiles.length} perfiles de uso</li>
-            <li className="rounded-full border border-bone/15 px-4 py-1.5">{guide.models.length} modelos recomendados</li>
-          </motion.ul>
-        </motion.div>
-      </section>
+      <PageHero crumbs={[{ label: 'Guías', href: '/#guias' }, { label: guide.name }]} title={guide.name} intro={guide.summary} />
 
       <div className="mx-auto grid max-w-7xl gap-10 px-6 pb-24 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">
         <aside className="hidden lg:block">
@@ -113,7 +55,7 @@ function GuideContent({ guide }: GuideContentProps) {
             className="sticky top-16 z-10 -mx-6 border-b border-bone/10 bg-charcoal/85 px-6 py-3 backdrop-blur-md lg:hidden"
           />
 
-          <GuideBlock id="para-que-sirve" eyebrow="Usos principales" title="Para qué sirve">
+          <GuideBlock id="para-que-sirve" title="Para qué sirve">
             <ol className="grid gap-4 md:grid-cols-2">
               {guide.uses.map((use, index) => (
                 <li key={use}>
@@ -126,7 +68,7 @@ function GuideContent({ guide }: GuideContentProps) {
             </ol>
           </GuideBlock>
 
-          <GuideBlock id="que-mirar" eyebrow="Specs clave, en simple" title="Qué mirar al elegir">
+          <GuideBlock id="que-mirar" title="Qué mirar al elegir">
             <div className="grid gap-4 md:grid-cols-2">
               {guide.specs.map((spec, index) => (
                 <Reveal
@@ -149,19 +91,19 @@ function GuideContent({ guide }: GuideContentProps) {
             </div>
           </GuideBlock>
 
-          <GuideBlock id="perfiles" eyebrow="Lo recomendado para ti" title="Según tu perfil">
+          <GuideBlock id="perfiles" title="Según tu perfil">
             <Reveal amount={0.2}>
               <ProfileTabs profiles={guide.profiles} />
             </Reveal>
           </GuideBlock>
 
-          <GuideBlock id="modelos" eyebrow="Marcas y precios en Chile" title="Modelos recomendados">
+          <GuideBlock id="modelos" title="Modelos recomendados">
             <Reveal amount={0.1}>
               <RecommendedModels models={guide.models} pricesUpdatedAt={guide.pricesUpdatedAt} icon={guide.icon} />
             </Reveal>
           </GuideBlock>
 
-          <GuideBlock id="errores" eyebrow="Para no arrepentirte" title="Errores comunes">
+          <GuideBlock id="errores" title="Errores comunes">
             <Reveal amount={0.2}>
               <Accordion
                 items={guide.mistakes.map((mistake, index) => ({
@@ -173,7 +115,7 @@ function GuideContent({ guide }: GuideContentProps) {
             </Reveal>
           </GuideBlock>
 
-          <GuideBlock id="mitos" eyebrow="Lo que se dice vs. la realidad" title="Mitos">
+          <GuideBlock id="mitos" title="Mitos">
             <Reveal amount={0.2}>
               <Accordion
                 items={guide.myths.map((myth, index) => ({
@@ -195,7 +137,7 @@ function GuideContent({ guide }: GuideContentProps) {
             </Reveal>
           </GuideBlock>
 
-          <GuideBlock id="fuentes" eyebrow="Para profundizar" title="Fuentes">
+          <GuideBlock id="fuentes" title="Fuentes">
             <Reveal amount={0.2}>
               <ul className="flex flex-col gap-3">
                 {sources.map((source) => (
@@ -228,7 +170,7 @@ function GuideContent({ guide }: GuideContentProps) {
                 <li key={other.slug}>
                   <Link
                     to={`/guias/${other.slug}`}
-                    className="block rounded-full border border-bone/15 px-5 py-2 text-sm font-semibold text-bone/70 transition-[border-color,color,box-shadow] duration-300 hover:border-red hover:text-bone hover:shadow-[0_0_16px_-4px_rgba(179,38,30,0.7)]"
+                    className="flex min-h-11 items-center rounded-full border border-bone/15 px-5 py-2 text-sm font-semibold text-bone/70 transition-[border-color,color,box-shadow] duration-300 hover:border-red hover:text-bone hover:shadow-[0_0_16px_-4px_rgba(179,38,30,0.7)]"
                   >
                     {other.name}
                   </Link>
@@ -244,20 +186,14 @@ function GuideContent({ guide }: GuideContentProps) {
 
 type GuideBlockProps = {
   id: string
-  eyebrow: string
   title: string
   children: ReactNode
 }
 
-function GuideBlock({ id, eyebrow, title, children }: GuideBlockProps) {
+function GuideBlock({ id, title, children }: GuideBlockProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16 lg:scroll-mt-8">
-      <Reveal className="mb-8">
-        <p className="mb-3 text-xs font-semibold font-mono tracking-[0.2em] text-red-soft uppercase">{eyebrow}</p>
-        <h2 id={`${id}-title`} className="font-display text-4xl leading-none text-bone uppercase md:text-6xl">
-          {title}
-        </h2>
-      </Reveal>
+      <SectionHeader id={`${id}-title`} title={title} size="md" />
       {children}
     </section>
   )

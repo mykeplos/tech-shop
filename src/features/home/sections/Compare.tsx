@@ -1,7 +1,8 @@
 import { motion, useReducedMotion, type Variants } from 'motion/react'
 import { ComparisonCard } from '../../../components/ui/ComparisonCard'
-import { ParallaxWord } from '../../../components/ui/ParallaxWord'
 import { Reveal } from '../../../components/ui/Reveal'
+import { SectionHeader } from '../../../components/ui/SectionHeader'
+import { TextLink } from '../../../components/ui/TextLink'
 import { COMPARISONS } from '../../../data/comparisons'
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -20,31 +21,14 @@ export function Compare() {
   const reduceMotion = useReducedMotion()
 
   return (
-    <section id="comparar" className="relative isolate overflow-hidden py-20 md:py-28">
+    <section id="comparar" aria-labelledby="comparar-title" className="py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="relative mb-12 flex flex-col items-center gap-6 text-center md:flex-row md:items-end md:justify-between md:text-left">
-          <ParallaxWord className="absolute -top-6 left-1/2 -z-10 -translate-x-1/2 font-display text-[22vw] leading-none whitespace-nowrap text-bone/3 uppercase md:left-0 md:translate-x-0 md:text-[14vw]">
-            Versus
-          </ParallaxWord>
-          <div>
-            <Reveal>
-              <p className="mb-3 font-mono text-xs font-semibold tracking-[0.2em] text-red-soft uppercase">
-                Según cómo lo vas a usar
-              </p>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <h2 className="font-display text-5xl leading-none text-bone uppercase md:text-7xl">Comparar</h2>
-            </Reveal>
-          </div>
-          <Reveal delay={0.2}>
-            <a
-              href="/comparar"
-              className="inline-block rounded-full border border-bone/15 px-6 py-3 text-base font-semibold text-bone transition-[border-color,box-shadow] duration-300 hover:border-red hover:shadow-[0_0_16px_-4px_rgba(179,38,30,0.7)]"
-            >
-              Ver todas
-            </a>
-          </Reveal>
-        </div>
+        <SectionHeader
+          id="comparar-title"
+          title="Comparar"
+          intro="Según cómo lo vas a usar, qué tipo de equipo conviene."
+          action={<TextLink href="/comparar">Ver todas</TextLink>}
+        />
 
         <motion.ul
           variants={grid}
@@ -53,12 +37,22 @@ export function Compare() {
           viewport={{ once: true, amount: 0.15 }}
           className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {COMPARISONS.map((comparison, index) => (
-            <motion.li key={comparison.slug} variants={item}>
-              <ComparisonCard comparison={comparison} index={index} />
+          {COMPARISONS.map((comparison) => (
+            <motion.li key={comparison.slug} variants={item} className="h-full">
+              <ComparisonCard comparison={comparison} />
             </motion.li>
           ))}
         </motion.ul>
+
+        <Reveal className="mt-12 flex flex-col items-center gap-4 text-center">
+          <p className="text-bone/70">¿Ya tienes modelos en mente? Ponlos lado a lado.</p>
+          <a
+            href="/comparar-modelos"
+            className="inline-flex min-h-11 items-center rounded-full bg-red px-8 py-3.5 text-base font-semibold text-bone shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-colors duration-300 hover:bg-red-600"
+          >
+            Comparar modelos
+          </a>
+        </Reveal>
       </div>
     </section>
   )

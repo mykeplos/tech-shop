@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, type Variants } from 'motion/react'
-import { ParallaxWord } from '../../../components/ui/ParallaxWord'
 import { Reveal } from '../../../components/ui/Reveal'
+import { SectionHeader } from '../../../components/ui/SectionHeader'
 
 type Step = {
   title: string
@@ -43,27 +43,13 @@ export function HowItWorks() {
   const reduceMotion = useReducedMotion()
 
   return (
-    <section id="como-funciona" className="relative isolate overflow-hidden py-20 md:py-28">
+    <section id="como-funciona" aria-labelledby="como-funciona-title" className="py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="relative mb-12 text-center md:text-left">
-          <ParallaxWord className="absolute -top-6 left-1/2 -z-10 -translate-x-1/2 font-display text-[22vw] leading-none whitespace-nowrap text-bone/3 uppercase md:left-0 md:translate-x-0 md:text-[14vw]">
-            Pasos
-          </ParallaxWord>
-          <Reveal>
-            <p className="mb-3 font-mono text-xs font-semibold tracking-[0.2em] text-red-soft uppercase">
-              En tres pasos
-            </p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="font-display text-5xl leading-none text-bone uppercase md:text-7xl">Cómo funciona</h2>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mx-auto mt-5 max-w-prose text-base leading-body text-bone/70 md:mx-0 md:text-lg">
-              Elegir un equipo no debería ser complicado. Te acompañamos desde lo que necesitas hasta el
-              modelo que te conviene.
-            </p>
-          </Reveal>
-        </div>
+        <SectionHeader
+          id="como-funciona-title"
+          title="Cómo funciona"
+          intro="Elegir un equipo no debería ser complicado. Te acompañamos desde lo que necesitas hasta el modelo que te conviene."
+        />
 
         <motion.ol
           variants={grid}
@@ -100,7 +86,7 @@ export function HowItWorks() {
         <Reveal delay={0.1} className="mt-10 flex justify-center">
           <a
             href="/comparar"
-            className="group inline-flex items-center gap-2 rounded-full bg-red px-8 py-3.5 text-base font-semibold text-bone shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-colors duration-300 hover:bg-red-600"
+            className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-red px-8 py-3.5 text-base font-semibold text-bone shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-colors duration-300 hover:bg-red-600"
           >
             Empieza a comparar
             <svg

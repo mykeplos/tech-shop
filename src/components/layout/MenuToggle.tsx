@@ -20,7 +20,7 @@ export function MenuToggle({ open, onToggle, controls }: MenuToggleProps) {
       aria-expanded={open}
       aria-controls={controls}
       aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-      className="relative -mr-2 flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-bone/5 md:hidden"
+      className="relative -mr-2 flex size-11 items-center justify-center rounded-full transition-colors hover:bg-bone/5 md:hidden"
     >
       <span className="relative block h-4 w-6">
         <motion.span

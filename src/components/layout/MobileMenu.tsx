@@ -12,12 +12,13 @@ type MobileMenuProps = {
   id: string
   open: boolean
   links: MobileMenuLink[]
+  cta: MobileMenuLink
   onClose: () => void
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
-export function MobileMenu({ id, open, links, onClose }: MobileMenuProps) {
+export function MobileMenu({ id, open, links, cta, onClose }: MobileMenuProps) {
   const reduceMotion = useReducedMotion()
   useLockBodyScroll(open)
 
@@ -58,14 +59,6 @@ export function MobileMenu({ id, open, links, onClose }: MobileMenuProps) {
           exit="exit"
           className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-charcoal px-6 pt-24 pb-10 md:hidden"
         >
-          {/* Giant background word */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-6 bottom-0 font-display text-[40vw] leading-none text-bone/[0.03] uppercase select-none"
-          >
-            Menú
-          </span>
-
           <nav className="relative flex flex-1 flex-col">
             <ul className="flex flex-col gap-2">
               {links.map((link, index) => (
@@ -73,7 +66,7 @@ export function MobileMenu({ id, open, links, onClose }: MobileMenuProps) {
                   <a
                     href={link.href}
                     onClick={onClose}
-                    className="group flex items-baseline gap-4 py-2 font-display text-5xl tracking-wide text-bone uppercase transition-colors hover:text-red sm:text-6xl"
+                    className="group flex items-baseline gap-4 min-h-11 py-2 font-display text-4xl tracking-wide text-bone uppercase transition-colors hover:text-red sm:text-5xl"
                   >
                     <span className="font-sans text-sm text-bone/30 transition-colors group-hover:text-red">
                       0{index + 1}
@@ -86,11 +79,11 @@ export function MobileMenu({ id, open, links, onClose }: MobileMenuProps) {
 
             <motion.a
               variants={item}
-              href="/#consejos"
+              href={cta.href}
               onClick={onClose}
               className="mt-auto rounded-full bg-red px-6 py-4 text-center font-semibold text-bone shadow-[0_0_32px_-8px] shadow-red/60 transition-colors hover:bg-red-600"
             >
-              Ver consejos
+              {cta.label}
             </motion.a>
           </nav>
         </motion.div>

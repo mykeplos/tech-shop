@@ -3,21 +3,14 @@ import { motion, useReducedMotion } from 'motion/react'
 import { useLocation } from 'react-router'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { useScrolled } from '../../hooks/useScrolled'
+import { NAV_CTA, NAV_LINKS } from '../../config/navigation'
 import { SITE_NAME_ACCENT, SITE_NAME_BASE } from '../../config/site'
 import { MenuToggle } from './MenuToggle'
 import { MobileMenu } from './MobileMenu'
 
-type NavLink = {
-  label: string
-  href: string
-}
 
-const NAV_LINKS: NavLink[] = [
-  { label: 'Consejos', href: '/#consejos' },
-  { label: 'Guías', href: '/#guias' },
-  { label: 'Comparar', href: '/comparar' },
-  { label: 'Contacto', href: '/#contacto' },
-]
+/** Exact route or one of its sub-routes (so /comparar doesn't match /comparar-modelos) */
+const onRoute = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
 const sectionId = (href: string) => href.split('#')[1] ?? ''
 // Route links also light up while their home section (same id as the path) is in view
@@ -27,7 +20,7 @@ export function Navbar() {
   const scrolled = useScrolled()
   const { pathname } = useLocation()
   const sectionInView = useActiveSection(SECTION_IDS)
-  const activeSection = pathname.startsWith('/guias/') ? 'guias' : sectionInView
+  const activeSection = pathname.startsWith('/guias/') || pathname.startsWith('/modelos/') ? 'guias' : sectionInView
   const reduceMotion = useReducedMotion()
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
@@ -54,18 +47,18 @@ export function Navbar() {
             <span className="text-red">{SITE_NAME_ACCENT}</span>
           </a>
 
-          <ul className="hidden items-center gap-8 md:flex">
+          <ul className="hidden items-center gap-6 md:flex lg:gap-8">
             {NAV_LINKS.map((link) => {
               // Section links ("/#id") follow scroll; route links follow the pathname
               const active = link.href.includes('#')
                 ? activeSection === sectionId(link.href)
-                : pathname.startsWith(link.href) || activeSection === link.href.slice(1)
+                : onRoute(pathname, link.href) || activeSection === link.href.slice(1)
               return (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     aria-current={active ? 'location' : undefined}
-                    className={`relative block py-1 text-sm font-medium transition-colors hover:text-bone ${
+                    className={`relative flex min-h-11 items-center text-sm font-medium transition-colors hover:text-bone ${
                       active ? 'text-bone' : 'text-bone/70'
                     }`}
                   >
@@ -76,7 +69,7 @@ export function Navbar() {
                         transition={
                           reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 32 }
                         }
-                        className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-red shadow-[0_0_8px_var(--color-red)]"
+                        className="absolute inset-x-0 bottom-2 h-0.5 rounded-full bg-red shadow-[0_0_8px_var(--color-red)]"
                       />
                     )}
                   </a>
@@ -87,10 +80,11 @@ export function Navbar() {
 
           <div className="flex items-center gap-3">
             <a
-              href="/#consejos"
-              className="hidden rounded-full bg-red px-5 py-2 text-sm font-semibold text-bone shadow-[0_0_24px_-6px] shadow-red/60 transition-colors hover:bg-red-600 md:inline-block"
+              href={NAV_CTA.href}
+              aria-current={onRoute(pathname, NAV_CTA.href) ? 'page' : undefined}
+              className="hidden min-h-11 items-center rounded-full bg-red px-5 text-sm font-semibold text-bone shadow-[0_0_24px_-6px] shadow-red/60 transition-colors hover:bg-red-600 md:inline-flex"
             >
-              Ver consejos
+              {NAV_CTA.label}
             </a>
 
             <MenuToggle
@@ -102,7 +96,7 @@ export function Navbar() {
         </nav>
       </motion.header>
 
-      <MobileMenu id="mobile-menu" open={menuOpen} links={NAV_LINKS} onClose={closeMenu} />
+      <MobileMenu id="mobile-menu" open={menuOpen} links={NAV_LINKS} cta={NAV_CTA} onClose={closeMenu} />
     </>
   )
 }

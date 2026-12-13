@@ -2,8 +2,9 @@ import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 import { motion, useReducedMotion, type Variants } from 'motion/react'
 import { FallbackImage } from '../components/ui/FallbackImage'
-import { ParallaxWord } from '../components/ui/ParallaxWord'
 import { Reveal } from '../components/ui/Reveal'
+import { SectionHeader } from '../components/ui/SectionHeader'
+import { TextLink } from '../components/ui/TextLink'
 import { compareUrl, findModel, type ModelEntry } from '../data/models'
 import { SpecTable } from '../features/models/SpecTable'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -51,18 +52,7 @@ function ModelContent({ entry }: ModelContentProps) {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24">
-        <div
-          aria-hidden="true"
-          className="absolute top-0 left-1/2 -z-10 size-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-red/20 blur-3xl"
-        />
-        <ParallaxWord
-          distance={-20}
-          className="absolute top-1/2 left-0 -z-10 -translate-y-1/2 font-display text-[32vw] leading-none whitespace-nowrap text-bone/[0.04] uppercase md:text-[22vw]"
-        >
-          {model.brand}
-        </ParallaxWord>
-
+      <section className="pt-12 pb-16 md:pt-20 md:pb-24">
         <motion.div
           variants={heroContainer}
           initial={reduceMotion ? false : 'hidden'}
@@ -94,11 +84,11 @@ function ModelContent({ entry }: ModelContentProps) {
 
           <div className="flex min-w-0 flex-col">
             <motion.nav variants={heroItem} aria-label="Ruta" className="mb-6 text-xs font-semibold tracking-[0.3em] uppercase">
-              <Link to="/#guias" className="text-bone/60 transition-colors duration-300 hover:text-red">
+              <Link to="/#guias" className="inline-flex min-h-11 items-center text-bone/60 transition-colors duration-300 hover:text-red">
                 Guías
               </Link>
               <span className="mx-3 text-bone/30">/</span>
-              <Link to={`/guias/${guide.slug}#modelos`} className="text-bone/60 transition-colors duration-300 hover:text-red">
+              <Link to={`/guias/${guide.slug}#modelos`} className="inline-flex min-h-11 items-center text-bone/60 transition-colors duration-300 hover:text-red">
                 {guide.name}
               </Link>
               <span className="mx-3 text-bone/30">/</span>
@@ -144,32 +134,27 @@ function ModelContent({ entry }: ModelContentProps) {
               </ul>
             </motion.div>
 
-            <motion.div variants={heroItem} className="mt-8 flex flex-wrap gap-3">
+            <motion.div variants={heroItem} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
                 to={compareUrl([model.id])}
-                className="rounded-full bg-red px-6 py-3 text-sm font-semibold text-bone shadow-[0_0_20px_-4px_rgba(179,38,30,0.7)] transition-colors duration-300 hover:bg-red-600"
+                className="inline-flex min-h-11 items-center rounded-full bg-red px-6 py-3 text-sm font-semibold text-bone shadow-[0_0_20px_-4px_rgba(179,38,30,0.7)] transition-colors duration-300 hover:bg-red-600"
               >
                 Comparar
               </Link>
-              <Link
-                to={`/guias/${guide.slug}`}
-                className="rounded-full border border-bone/20 px-6 py-3 text-sm font-semibold text-bone transition-[border-color,color] duration-300 hover:border-red hover:text-red-soft"
-              >
-                Ver guía de {guide.name.toLowerCase()}
-              </Link>
+              <TextLink href={`/guias/${guide.slug}`}>Ver guía de {guide.name.toLowerCase()}</TextLink>
             </motion.div>
           </div>
         </motion.div>
       </section>
 
       <div className="mx-auto flex max-w-7xl flex-col gap-20 px-6 pb-24 md:gap-28">
-        <ModelBlock id="por-que" eyebrow="Nuestra opinión" title="Por qué lo recomendamos">
+        <ModelBlock id="por-que" title="Por qué lo recomendamos">
           <Reveal amount={0.3}>
             <p className="max-w-3xl border-l-2 border-red pl-6 text-lg text-bone/85 md:text-2xl">{model.why}</p>
           </Reveal>
         </ModelBlock>
 
-        <ModelBlock id="specs" eyebrow="Datos del fabricante" title="Ficha técnica">
+        <ModelBlock id="specs" title="Ficha técnica">
           <Reveal amount={0.1}>
             <SpecTable specs={model.specs} />
             <p className="mt-4 text-sm text-bone/50">
@@ -192,7 +177,7 @@ function ModelContent({ entry }: ModelContentProps) {
                 <li key={other.id} className="flex">
                   <Link
                     to={`/modelos/${other.id}`}
-                    className="block rounded-full border border-bone/15 px-5 py-2 text-sm font-semibold text-bone/70 transition-[border-color,color,box-shadow] duration-300 hover:border-red hover:text-bone hover:shadow-[0_0_16px_-4px_rgba(179,38,30,0.7)]"
+                    className="flex min-h-11 items-center rounded-full border border-bone/15 px-5 py-2 text-sm font-semibold text-bone/70 transition-[border-color,color,box-shadow] duration-300 hover:border-red hover:text-bone hover:shadow-[0_0_16px_-4px_rgba(179,38,30,0.7)]"
                   >
                     {other.brand} {other.model}
                   </Link>
@@ -201,7 +186,7 @@ function ModelContent({ entry }: ModelContentProps) {
               <li className="flex">
                 <Link
                   to={compareUrl(guide.models.map((other) => other.id).slice(0, 3))}
-                  className="block rounded-full border border-red/50 px-5 py-2 text-sm font-semibold text-red-soft transition-[border-color,color] duration-300 hover:border-red hover:text-bone"
+                  className="flex min-h-11 items-center rounded-full border border-red/50 px-5 py-2 text-sm font-semibold text-red-soft transition-[border-color,color] duration-300 hover:border-red hover:text-bone"
                 >
                   Comparar los {Math.min(guide.models.length, 3)}
                 </Link>
@@ -216,20 +201,14 @@ function ModelContent({ entry }: ModelContentProps) {
 
 type ModelBlockProps = {
   id: string
-  eyebrow: string
   title: string
   children: ReactNode
 }
 
-function ModelBlock({ id, eyebrow, title, children }: ModelBlockProps) {
+function ModelBlock({ id, title, children }: ModelBlockProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20">
-      <Reveal className="mb-8">
-        <p className="mb-3 text-xs font-semibold font-mono tracking-[0.2em] text-red-soft uppercase">{eyebrow}</p>
-        <h2 id={`${id}-title`} className="font-display text-4xl leading-none text-bone uppercase md:text-6xl">
-          {title}
-        </h2>
-      </Reveal>
+      <SectionHeader id={`${id}-title`} title={title} size="md" />
       {children}
     </section>
   )

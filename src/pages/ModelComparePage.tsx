@@ -1,31 +1,20 @@
 import { useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { FallbackImage } from '../components/ui/FallbackImage'
-import { ParallaxWord } from '../components/ui/ParallaxWord'
-import { Reveal } from '../components/ui/Reveal'
+import { PageHero } from '../components/ui/PageHero'
+import { SectionHeader } from '../components/ui/SectionHeader'
 import { findModel, MAX_COMPARE, type ModelEntry } from '../data/models'
 import { ChooseSummary } from '../features/models/ChooseSummary'
 import { CompareTable } from '../features/models/CompareTable'
 import { ModelPicker } from '../features/models/ModelPicker'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import { usePreloader } from '../hooks/usePreloader'
 import { formatClp } from '../lib/formatClp'
 import { KEEP_SCROLL_STATE } from '../lib/keepScroll'
 import { placeholderImage } from '../lib/placeholderImage'
 import { MODEL_TIER_LABELS } from '../types/guide'
 
 const EASE = [0.22, 1, 0.36, 1] as const
-
-const heroContainer: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
-}
-
-const heroItem: Variants = {
-  hidden: { opacity: 0, y: 32, filter: 'blur(8px)' },
-  visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.8, ease: EASE } },
-}
 
 /** Valid, unique ids from `?ids=a,b,c`, capped at MAX_COMPARE */
 function parseIds(raw: string | null): ModelEntry[] {
@@ -35,7 +24,6 @@ function parseIds(raw: string | null): ModelEntry[] {
 
 export function ModelComparePage() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const { done } = usePreloader()
   const reduceMotion = useReducedMotion()
   const [copied, setCopied] = useState(false)
   const entries = parseIds(searchParams.get('ids'))
@@ -61,45 +49,15 @@ export function ModelComparePage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden pt-16 pb-12 md:pt-24 md:pb-16">
-        <div
-          aria-hidden="true"
-          className="absolute top-0 left-1/2 -z-10 size-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-red/20 blur-3xl"
-        />
-        <ParallaxWord
-          distance={-20}
-          className="absolute top-1/2 left-0 -z-10 -translate-y-1/2 font-display text-[32vw] leading-none whitespace-nowrap text-bone/[0.04] uppercase md:text-[22vw]"
-        >
-          Specs
-        </ParallaxWord>
-
-        <motion.div
-          variants={heroContainer}
-          initial={reduceMotion ? false : 'hidden'}
-          animate={done ? 'visible' : 'hidden'}
-          className="mx-auto max-w-7xl px-6"
-        >
-          <motion.nav variants={heroItem} aria-label="Ruta" className="mb-6 text-xs font-semibold tracking-[0.3em] uppercase">
-            <Link to="/" className="text-bone/60 transition-colors duration-300 hover:text-red">
-              Inicio
-            </Link>
-            <span className="mx-3 text-bone/30">/</span>
-            <span className="text-red-soft">Comparar modelos</span>
-          </motion.nav>
-
-          <motion.h1
-            variants={heroItem}
-            className="font-display text-6xl leading-[0.9] tracking-wide text-bone uppercase sm:text-7xl md:text-9xl"
-          >
+      <PageHero
+        crumbs={[{ label: 'Inicio', href: '/' }, { label: 'Comparar modelos' }]}
+        title={
+          <>
             Comparar <span className="text-red-soft">modelos</span>
-          </motion.h1>
-
-          <motion.p variants={heroItem} className="mt-6 max-w-2xl text-base text-bone/70 md:text-xl">
-            Elige hasta {MAX_COMPARE} modelos recomendados y míralos lado a lado: specs verificadas, precio referencial y cuál
-            conviene según tu uso.
-          </motion.p>
-        </motion.div>
-      </section>
+          </>
+        }
+        intro={`Elige hasta ${MAX_COMPARE} modelos recomendados y míralos lado a lado: specs verificadas, precio referencial y cuál conviene según tu uso.`}
+      />
 
       <div className="mx-auto flex max-w-7xl flex-col gap-16 px-6 pb-24 md:gap-24">
         <section aria-labelledby="elegidos-title">
@@ -112,14 +70,14 @@ export function ModelComparePage() {
                 <button
                   type="button"
                   onClick={copyLink}
-                  className="rounded-full border border-bone/20 px-4 py-2 text-sm font-semibold text-bone transition-[border-color,color] duration-300 hover:border-red hover:text-red-soft"
+                  className="min-h-11 px-2 text-sm font-semibold text-bone/80 transition-colors duration-300 hover:text-bone"
                 >
                   {copied ? '✓ Enlace copiado' : 'Copiar enlace'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setIds([])}
-                  className="rounded-full px-4 py-2 text-sm font-semibold text-bone/60 transition-colors duration-300 hover:text-bone"
+                  className="min-h-11 px-2 text-sm font-semibold text-bone/60 transition-colors duration-300 hover:text-bone"
                 >
                   Limpiar
                 </button>
@@ -157,7 +115,7 @@ export function ModelComparePage() {
         </section>
 
         {entries.length < MAX_COMPARE && (
-          <ComparePageBlock id="agregar" eyebrow="Buscador" title="Agregar modelos">
+          <ComparePageBlock id="agregar" title="Agregar modelos">
             <ModelPicker
               selectedIds={ids}
               initialType={entries[0]?.guide.slug ?? null}
@@ -168,7 +126,7 @@ export function ModelComparePage() {
 
         {canCompare ? (
           <>
-            <ComparePageBlock id="comparacion" eyebrow="Lado a lado" title="Comparación">
+            <ComparePageBlock id="comparacion" title="Comparación">
               <CompareTable entries={entries} />
               <p className="mt-4 text-sm text-bone/50">
                 Resaltamos la mejor celda solo cuando el dato es comparable (más RAM, más batería, menos peso, menor precio).
@@ -176,7 +134,7 @@ export function ModelComparePage() {
               </p>
             </ComparePageBlock>
 
-            <ComparePageBlock id="cual-elegir" eyebrow="Según tu uso" title="Cuál elegir">
+            <ComparePageBlock id="cual-elegir" title="Cuál elegir">
               <ChooseSummary entries={entries} />
             </ComparePageBlock>
           </>
@@ -208,7 +166,7 @@ function SelectedCard({ entry, onRemove }: SelectedCardProps) {
           fallbackClassName="size-full object-contain p-4 opacity-80 sm:p-10"
         />
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-1 pr-8 sm:p-4 sm:pt-0 sm:pr-4">
+      <div className="flex min-w-0 flex-1 flex-col gap-1 pr-12 sm:p-4 sm:pt-0 sm:pr-4">
         <p className="text-xs font-mono tracking-[0.15em] text-bone/50 uppercase">
           {guide.name} · {MODEL_TIER_LABELS[model.tier]}
         </p>
@@ -226,7 +184,7 @@ function SelectedCard({ entry, onRemove }: SelectedCardProps) {
         type="button"
         onClick={onRemove}
         aria-label={`Quitar ${model.model}`}
-        className="absolute top-2 right-2 grid size-8 place-items-center rounded-full border border-bone/20 bg-charcoal/80 text-bone/70 backdrop-blur-sm transition-[background-color,color,border-color] duration-300 hover:border-red hover:bg-red hover:text-bone"
+        className="absolute top-2 right-2 grid size-11 place-items-center rounded-full border border-bone/20 bg-charcoal/80 text-bone/70 backdrop-blur-sm transition-[background-color,color,border-color] duration-300 hover:border-red hover:bg-red hover:text-bone"
       >
         ×
       </button>
@@ -236,20 +194,14 @@ function SelectedCard({ entry, onRemove }: SelectedCardProps) {
 
 type ComparePageBlockProps = {
   id: string
-  eyebrow: string
   title: string
   children: ReactNode
 }
 
-function ComparePageBlock({ id, eyebrow, title, children }: ComparePageBlockProps) {
+function ComparePageBlock({ id, title, children }: ComparePageBlockProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20">
-      <Reveal className="mb-8">
-        <p className="mb-3 text-xs font-semibold font-mono tracking-[0.2em] text-red-soft uppercase">{eyebrow}</p>
-        <h2 id={`${id}-title`} className="font-display text-4xl leading-none text-bone uppercase md:text-6xl">
-          {title}
-        </h2>
-      </Reveal>
+      <SectionHeader id={`${id}-title`} title={title} size="md" />
       {children}
     </section>
   )

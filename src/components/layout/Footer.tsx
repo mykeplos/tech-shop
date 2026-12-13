@@ -1,20 +1,9 @@
+import { NAV_CTA, NAV_LINKS } from '../../config/navigation'
 import { SITE_NAME, SITE_NAME_ACCENT, SITE_NAME_BASE } from '../../config/site'
 import { CONTACT_EMAIL, SOCIAL_LINKS } from '../../features/contact/contactInfo'
 import { SocialIcon } from '../ui/SocialIcon'
 
-type FooterLink = {
-  label: string
-  href: string
-}
-
-const SITE_LINKS: FooterLink[] = [
-  { label: 'Consejos', href: '/#consejos' },
-  { label: 'Guías', href: '/#guias' },
-  { label: 'Comparar', href: '/comparar' },
-  { label: 'Contacto', href: '/#contacto' },
-]
-
-const LINK_CLASS = 'text-bone/60 transition-colors duration-300 hover:text-red'
+const LINK_CLASS = 'inline-flex min-h-11 items-center break-all text-bone/60 transition-colors duration-300 hover:text-red'
 
 export function Footer() {
   const year = new Date().getFullYear()
@@ -38,7 +27,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex size-10 items-center justify-center rounded-full border border-bone/15 text-bone/70 transition-[border-color,color,box-shadow] duration-300 hover:border-red hover:text-bone hover:shadow-[0_0_16px_-4px_rgba(179,38,30,0.7)]"
+                  className="flex size-11 items-center justify-center rounded-full border border-bone/15 text-bone/70 transition-[border-color,color,box-shadow] duration-300 hover:border-red hover:text-bone hover:shadow-[0_0_16px_-4px_rgba(179,38,30,0.7)]"
                 >
                   <SocialIcon network={network} className="size-4" />
                 </a>
@@ -49,8 +38,8 @@ export function Footer() {
 
         <nav aria-label="Secciones">
           <p className="mb-4 text-xs font-semibold font-mono tracking-[0.2em] text-bone/60 uppercase">Explorar</p>
-          <ul className="flex flex-col gap-2 text-sm">
-            {SITE_LINKS.map(({ label, href }) => (
+          <ul className="flex flex-col text-sm">
+            {[...NAV_LINKS, NAV_CTA].map(({ label, href }) => (
               <li key={href}>
                 <a href={href} className={LINK_CLASS}>
                   {label}
@@ -62,7 +51,7 @@ export function Footer() {
 
         <div>
           <p className="mb-4 text-xs font-semibold font-mono tracking-[0.2em] text-bone/60 uppercase">Contacto</p>
-          <ul className="flex flex-col gap-2 text-sm">
+          <ul className="flex flex-col text-sm">
             <li>
               <a href={`mailto:${CONTACT_EMAIL}`} className={LINK_CLASS}>
                 {CONTACT_EMAIL}

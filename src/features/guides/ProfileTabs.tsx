@@ -59,7 +59,7 @@ export function ProfileTabs({ profiles }: ProfileTabsProps) {
               aria-controls={panelId}
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveIndex(index)}
-              className={`relative rounded-full border px-5 py-2 text-sm font-semibold tracking-wide transition-colors duration-300 ${
+              className={`relative min-h-11 rounded-full border px-5 text-sm font-semibold tracking-wide transition-colors duration-300 ${
                 selected ? 'border-transparent text-bone' : 'border-bone/15 text-bone/60 hover:text-bone'
               }`}
             >

@@ -54,7 +54,7 @@ export function GuideToc({ sections, orientation, className }: GuideTocProps) {
                 className={`relative block text-sm font-medium whitespace-nowrap transition-colors duration-300 ${
                   vertical
                     ? `py-2 pl-5 ${current ? 'text-bone' : 'text-bone/60 hover:text-bone'}`
-                    : `rounded-full border px-4 py-2 ${
+                    : `flex min-h-11 items-center rounded-full border px-4 ${
                         current ? 'border-transparent text-bone' : 'border-bone/15 text-bone/60 hover:text-bone'
                       }`
                 }`}

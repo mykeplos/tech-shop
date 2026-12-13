@@ -18,17 +18,17 @@ const LETTERS: Letter[] = [
   { char: ' ', accent: false },
   ...toLetters(SITE_NAME_ACCENT, true),
 ]
-const HOLD_MS = 700 // letters reveal, then the curtain lifts (~0.5s) → ~1.2s total
+const HOLD_MS = 150 // quick letter reveal, then the curtain lifts (0.25s) → ~0.4s total
 const EASE = [0.76, 0, 0.24, 1] as const
 
 const letters: Variants = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.04, delayChildren: 0.05 } },
+  visible: { transition: { staggerChildren: 0.015, delayChildren: 0 } },
 }
 
 const letter: Variants = {
   hidden: { y: '110%', opacity: 0 },
-  visible: { y: '0%', opacity: 1, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
+  visible: { y: '0%', opacity: 1, transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] } },
 }
 
 export function Preloader() {
@@ -49,7 +49,7 @@ export function Preloader() {
         <motion.div
           aria-hidden="true"
           exit={{ y: '-100%' }}
-          transition={{ duration: 0.5, ease: EASE }}
+          transition={{ duration: 0.25, ease: EASE }}
           className="fixed inset-0 z-[70] flex items-center justify-center bg-charcoal"
         >
           <motion.span

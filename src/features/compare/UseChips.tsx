@@ -38,7 +38,7 @@ export function UseChips({ activeSlug, anchor }: UseChipsProps) {
             <Link
               to={chip.href}
               aria-current={chip.active ? 'page' : undefined}
-              className={`relative isolate block rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-300 ${
+              className={`relative isolate flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors duration-300 ${
                 chip.active
                   ? 'border-red text-bone'
                   : 'border-bone/15 text-bone/70 hover:border-red/60 hover:text-bone'

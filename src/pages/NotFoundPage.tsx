@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, type Variants } from 'motion/react'
 import { MagneticButton } from '../components/ui/MagneticButton'
-import { ParallaxWord } from '../components/ui/ParallaxWord'
+import { TextLink } from '../components/ui/TextLink'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { usePreloader } from '../hooks/usePreloader'
 
@@ -22,27 +22,13 @@ export function NotFoundPage() {
   useDocumentTitle('Página no encontrada')
 
   return (
-    <section className="relative isolate flex min-h-[75vh] items-center overflow-hidden py-24">
-      <div
-        aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -z-10 size-[32rem] -translate-1/2 rounded-full bg-red/20 blur-3xl"
-      />
-      <ParallaxWord
-        distance={-20}
-        className="absolute top-1/2 left-1/2 -z-10 -translate-1/2 font-display text-[45vw] leading-none text-bone/[0.04] md:text-[32vw]"
-      >
-        404
-      </ParallaxWord>
-
+    <section className="flex min-h-[75vh] items-center py-24">
       <motion.div
         variants={container}
         initial={reduceMotion ? false : 'hidden'}
         animate={done ? 'visible' : 'hidden'}
         className="mx-auto max-w-3xl px-6 text-center"
       >
-        <motion.p variants={item} className="mb-4 text-xs font-semibold font-mono tracking-[0.2em] text-red-soft uppercase">
-          Error 404
-        </motion.p>
         <motion.h1
           variants={item}
           className="font-display text-6xl leading-[0.9] tracking-wide text-bone uppercase md:text-8xl"
@@ -59,12 +45,7 @@ export function NotFoundPage() {
           >
             Volver al inicio
           </MagneticButton>
-          <a
-            href="/#guias"
-            className="text-base font-semibold text-bone/70 transition-colors duration-300 hover:text-red"
-          >
-            Ver guías
-          </a>
+          <TextLink href="/#guias">Ver guías</TextLink>
         </motion.div>
       </motion.div>
     </section>

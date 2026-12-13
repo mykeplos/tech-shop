@@ -1,10 +1,11 @@
-import { Reveal } from '../../../components/ui/Reveal'
-import { ParallaxWord } from '../../../components/ui/ParallaxWord'
 import { motion, useReducedMotion, type Variants } from 'motion/react'
 import { PostCard } from '../../../components/ui/PostCard'
+import { SectionHeader } from '../../../components/ui/SectionHeader'
+import { TextLink } from '../../../components/ui/TextLink'
 import { POSTS } from '../../../data/posts'
 
 const EASE = [0.22, 1, 0.36, 1] as const
+const STRIP_SIZE = 3
 
 const item: Variants = {
   hidden: { opacity: 0, y: 32 },
@@ -16,58 +17,35 @@ const grid: Variants = {
   visible: { transition: { staggerChildren: 0.1 } },
 }
 
-const featuredPost = POSTS.find((post) => post.featured) ?? POSTS[0]
-const latestPosts = POSTS.filter((post) => post.id !== featuredPost.id).slice(0, 3)
+const stripPosts = POSTS.slice(0, STRIP_SIZE)
 
+/** Small strip with the latest tips; the full list lives at /consejos */
 export function Tips() {
   const reduceMotion = useReducedMotion()
-  const initial = reduceMotion ? false : 'hidden'
 
   return (
-    <section id="consejos" className="relative isolate overflow-hidden py-20 md:py-28">
+    <section id="consejos" aria-labelledby="consejos-title" className="py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="relative mb-10 text-center md:text-left">
-          <ParallaxWord
-            distance={15}
-            className="absolute -top-6 left-1/2 -z-10 -translate-x-1/2 font-display text-[22vw] leading-none whitespace-nowrap text-bone/3 uppercase md:left-0 md:translate-x-0 md:text-[14vw]"
-          >
-            Consejos
-          </ParallaxWord>
-          <Reveal>
-            <p className="mb-3 text-xs font-semibold font-mono tracking-[0.2em] text-red-soft uppercase">
-              Aprende antes de comprar
-            </p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="font-display text-5xl leading-none text-bone uppercase md:text-7xl">
-              Consejos
-            </h2>
-          </Reveal>
-        </div>
+        <SectionHeader
+          id="consejos-title"
+          size="md"
+          title="Consejos"
+          action={<TextLink href="/consejos">Ver todos</TextLink>}
+        />
 
-        <motion.div
-          variants={item}
-          initial={initial}
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.25 }}
-          className="mb-6"
-        >
-          <PostCard post={featuredPost} featured />
-        </motion.div>
-
-        <motion.div
+        <motion.ul
           variants={grid}
-          initial={initial}
+          initial={reduceMotion ? false : 'hidden'}
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
           className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {latestPosts.map((post) => (
-            <motion.div key={post.id} variants={item}>
-              <PostCard post={post} />
-            </motion.div>
+          {stripPosts.map((post) => (
+            <motion.li key={post.id} variants={item} className="h-full">
+              <PostCard post={post} href={`/consejos#${post.id}`} />
+            </motion.li>
           ))}
-        </motion.div>
+        </motion.ul>
       </div>
     </section>
   )

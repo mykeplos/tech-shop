@@ -73,7 +73,6 @@ const TITLE: TitleWord[] = [{ text: '¿Qué' }, { text: 'equipo' }, { text: 'nec
 
 const EASE = [0.22, 1, 0.36, 1] as const
 const TILT_DEG = 12
-const GLOW_SIZE = 640
 const SPRING = { stiffness: 120, damping: 20, mass: 0.5 }
 
 const container: Variants = {
@@ -115,11 +114,6 @@ export function Hero() {
   const imageX = useTransform(pointerX, [-0.5, 0.5], [-16, 16])
   const imageY = useTransform(pointerY, [-0.5, 0.5], [-16, 16])
 
-  // Glow position in px relative to the section
-  const glowX = useSpring(useMotionValue(0), SPRING)
-  const glowY = useSpring(useMotionValue(0), SPRING)
-  const glowOpacity = useSpring(0, { stiffness: 80, damping: 20 })
-
   function handlePointerMove(event: PointerEvent<HTMLElement>) {
     if (reduceMotion || event.pointerType !== 'mouse' || !sectionRef.current) return
     const rect = sectionRef.current.getBoundingClientRect()
@@ -127,15 +121,11 @@ export function Hero() {
     const localY = event.clientY - rect.top
     pointerX.set(localX / rect.width - 0.5)
     pointerY.set(localY / rect.height - 0.5)
-    glowX.set(localX - GLOW_SIZE / 2)
-    glowY.set(localY - GLOW_SIZE / 2)
-    glowOpacity.set(1)
   }
 
   function handlePointerLeave() {
     pointerX.set(0)
     pointerY.set(0)
-    glowOpacity.set(0)
   }
 
   const initial = reduceMotion ? false : 'hidden'
@@ -148,15 +138,6 @@ export function Hero() {
       onPointerLeave={handlePointerLeave}
       className="relative isolate overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24"
     >
-      {/* Cursor-following red glow */}
-      {!reduceMotion && (
-        <motion.div
-          aria-hidden="true"
-          style={{ x: glowX, y: glowY, opacity: glowOpacity, width: GLOW_SIZE, height: GLOW_SIZE }}
-          className="pointer-events-none absolute top-0 left-0 -z-10 rounded-full bg-[radial-gradient(circle,rgba(179,38,30,0.22)_0%,transparent_65%)]"
-        />
-      )}
-
       {/* Giant background word with scroll parallax */}
       <motion.div
         aria-hidden="true"
@@ -179,16 +160,6 @@ export function Hero() {
           animate={entrance}
           className="text-center md:text-left"
         >
-          <motion.p
-            variants={item}
-            className="mb-4 text-xs font-semibold font-mono tracking-[0.2em] text-red-soft uppercase"
-          >
-            <span className="inline-flex items-center gap-2 rounded-full border border-bone/10 px-3 py-1.5 glass">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-red-soft" />
-              Guías y consejos sin tecnicismos
-            </span>
-          </motion.p>
-
           <motion.h1
             variants={titleWords}
             className="font-display text-5xl leading-[0.95] text-bone uppercase sm:text-6xl lg:text-7xl"
@@ -216,7 +187,7 @@ export function Hero() {
 
           <motion.div
             variants={item}
-            className="mt-8 flex flex-col items-center gap-4 sm:flex-row md:justify-start"
+            className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:gap-6 md:justify-start"
           >
             <MagneticButton
               href="/#guias"
@@ -227,9 +198,9 @@ export function Hero() {
 
             <a
               href="/comparar"
-              className="group inline-flex items-center gap-2 rounded-full border border-bone/15 px-7 py-3.5 text-base font-semibold text-bone glass transition-colors duration-300 hover:border-red-soft/60"
+              className="group inline-flex min-h-11 items-center gap-2 px-2 text-base font-semibold text-bone/80 transition-colors duration-300 hover:text-bone"
             >
-              Comparar
+              Comparar por uso
               <svg
                 viewBox="0 0 20 20"
                 aria-hidden="true"

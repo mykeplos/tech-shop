@@ -62,7 +62,7 @@ export function ModelPicker({ selectedIds, initialType, onAdd }: ModelPickerProp
               type="button"
               aria-pressed={selected}
               onClick={() => setType(option.slug)}
-              className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition-[border-color,color,background-color,box-shadow] duration-300 ${
+              className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition-[border-color,color,background-color,box-shadow] duration-300 ${
                 selected
                   ? 'border-red bg-red text-bone shadow-[0_0_16px_-4px_rgba(179,38,30,0.7)]'
                   : 'border-bone/15 text-bone/60 hover:border-red/60 hover:text-bone'

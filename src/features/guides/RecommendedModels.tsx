@@ -67,7 +67,7 @@ export function RecommendedModels({ models, pricesUpdatedAt, icon }: Recommended
           No hay modelos para esa combinación. Prueba con otra gama o perfil.
         </p>
       ) : (
-        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           <AnimatePresence initial={false} mode="popLayout">
             {visible.map((model) => (
               <motion.li
@@ -133,7 +133,7 @@ function FilterGroup<T extends string>({ label, options, value, onChange }: Filt
             type="button"
             aria-pressed={selected}
             onClick={() => onChange(option.id === 'all' ? null : (option.id as T))}
-            className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition-[border-color,color,background-color,box-shadow] duration-300 ${
+            className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition-[border-color,color,background-color,box-shadow] duration-300 ${
               selected
                 ? 'border-red bg-red text-bone shadow-[0_0_16px_-4px_rgba(179,38,30,0.7)]'
                 : 'border-bone/15 text-bone/60 hover:border-red/60 hover:text-bone'
@@ -174,7 +174,7 @@ function ModelCard({ model, fallback, comparing, compareFull, onToggleCompare }:
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-4 p-5">
+      <div className="flex flex-1 flex-col gap-3 p-6">
         <div>
           <p className="text-xs font-semibold font-mono tracking-[0.2em] text-red-soft uppercase">{model.brand}</p>
           <h3 className="mt-1 text-lg leading-tight font-semibold text-bone">
@@ -188,30 +188,11 @@ function ModelCard({ model, fallback, comparing, compareFull, onToggleCompare }:
           {formatClp(min)} <span className="text-bone/40">–</span> {formatClp(max)}
         </p>
 
-        <ul className="flex flex-col gap-1.5 text-sm text-bone/75">
-          {model.highlights.map((highlight) => (
-            <li key={highlight} className="flex gap-2">
-              <span aria-hidden="true" className="text-red-soft">
-                ·
-              </span>
-              {highlight}
-            </li>
-          ))}
-        </ul>
-
-        <ul aria-label="Ideal para" className="flex flex-wrap gap-1.5">
-          {model.bestFor.map((id) => (
-            <li key={id} className="rounded-full border border-bone/15 px-3 py-0.5 text-xs text-bone/60">
-              {GUIDE_PROFILE_LABELS[id]}
-            </li>
-          ))}
-        </ul>
-
         <div className="mt-auto flex flex-col gap-3 pt-2">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <Link
               to={`/modelos/${model.id}`}
-              className="group inline-flex items-center gap-2 rounded-full border border-bone/20 px-4 py-1.5 text-sm font-semibold text-bone transition-[border-color,color] duration-300 hover:border-red hover:text-red-soft"
+              className="group inline-flex min-h-11 items-center gap-2 px-1 text-sm font-semibold text-bone transition-colors duration-300 hover:text-red-soft"
             >
               Ver ficha
               <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
@@ -224,7 +205,7 @@ function ModelCard({ model, fallback, comparing, compareFull, onToggleCompare }:
               disabled={!comparing && compareFull}
               onClick={onToggleCompare}
               title={!comparing && compareFull ? `Máximo ${MAX_COMPARE} modelos` : undefined}
-              className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition-[border-color,color,background-color,box-shadow] duration-300 disabled:cursor-not-allowed disabled:opacity-40 ${
+              className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition-[border-color,color,background-color,box-shadow] duration-300 disabled:cursor-not-allowed disabled:opacity-40 ${
                 comparing
                   ? 'border-red bg-red text-bone shadow-[0_0_16px_-4px_rgba(179,38,30,0.7)]'
                   : 'border-bone/15 text-bone/70 enabled:hover:border-red/60 enabled:hover:text-bone'

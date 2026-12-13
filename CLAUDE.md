@@ -19,7 +19,7 @@ Comandos: `npm run dev` · `npm run build` · `npm run preview`
 src/
   assets/      imágenes y estáticos importados
   components/  componentes UI reutilizables (layout/, ui/)
-  config/      configuración del sitio (site.ts: nombre del sitio)
+  config/      configuración del sitio (site.ts: nombre; navigation.ts: links del navbar/footer + CTA)
   features/    módulos por dominio: home/, contact/, guides/, compare/, models/
   pages/       vistas de nivel ruta (HomePage, GuidePage, ComparePage, ModelPage, ModelComparePage, NotFoundPage)
   hooks/       hooks compartidos (useX)
@@ -37,7 +37,7 @@ public/        estáticos servidos tal cual (posts/, compare/, models/)
 - Specs de modelos: solo datos verificados (fichas oficiales o reseñas reconocidas en `specsSources`); si no se verifica, se omite.
 - Contacto por `mailto:` (sin backend); email y redes en `src/features/contact/contactInfo.ts`.
 - La home no debe importar `data/guides`, `data/guideModels` ni `data/models` (usar `guideCards`) para mantener el bundle principal bajo 500 kB.
-- Rutas con `react-router` (todas lazy salvo la home): `/`, `/guias/:slug`, `/comparar[/:slug]`, `/modelos/:id`, `/comparar-modelos?ids=a,b,c`, 404. Estado del comparador en la URL (`KEEP_SCROLL_STATE` evita saltar arriba). `ScrollManager` enruta los `<a href>` internos y maneja el scroll (hash, arriba, back/forward).
+- Rutas con `react-router` (todas lazy salvo la home): `/`, `/guias/:slug`, `/comparar[/:slug]`, `/consejos`, `/modelos/:id`, `/comparar-modelos?ids=a,b,c`, 404. Estado del comparador en la URL (`KEEP_SCROLL_STATE` evita saltar arriba). `ScrollManager` enruta los `<a href>` internos y maneja el scroll (hash, arriba, back/forward).
 - Links internos con `/#seccion` (no `#seccion`) para funcionar fuera de la home.
 
 ## Orden
@@ -51,13 +51,16 @@ public/        estáticos servidos tal cual (posts/, compare/, models/)
   - bone `#EDE6D8`: texto y superficies claras.
   - red `#B3261E`: acento (CTAs, hover, detalles).
 - Estilo dark premium: mucho contraste, bordes sutiles, glow rojo leve.
-- Tipografía display enorme como recurso de fondo (estilo palabra gigante tipo "BARBER").
+- Tipografía display enorme como recurso de fondo (palabra gigante tipo "BARBER"): solo en el Hero de la home.
+- UI limpia: sin etiquetas chicas sobre los títulos (usar `SectionHeader`/`PageHero`), un solo glow rojo (Hero), un botón principal por sección y los secundarios como `TextLink`.
+- Cards con `CardShell`: título + 1 línea + acción, misma altura.
+- Navbar: máximo 4 links + 1 CTA (`config/navigation.ts`). Tap targets de mínimo 44px (`min-h-11`/`size-11`).
 
 ## Animaciones
 - Librería `motion`.
 - Fluidas: ease suave, 60fps, animar solo `transform` y `opacity`.
 - Excepción: `filter: blur` permitido solo en reveals de una sola vez (entradas, no loops ni scroll continuo).
-- Entradas del hero esperan al Preloader (`usePreloader().done`); sin preloader (reduced-motion) no hay delay.
+- Entradas del hero esperan al Preloader corto (~0,4 s, `usePreloader().done`); sin preloader (reduced-motion) no hay delay.
 - Respetar `prefers-reduced-motion`.
 
 ## Convenciones

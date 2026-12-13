@@ -5,7 +5,6 @@ import { Navbar } from './components/layout/Navbar'
 import { Preloader } from './components/layout/Preloader'
 import { PreloaderProvider } from './components/layout/PreloaderContext'
 import { ScrollManager } from './components/layout/ScrollManager'
-import { ScrollProgress } from './components/layout/ScrollProgress'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { HomePage } from './pages/HomePage'
 
@@ -16,6 +15,7 @@ const ModelPage = lazy(() => import('./pages/ModelPage').then((module) => ({ def
 const ModelComparePage = lazy(() =>
   import('./pages/ModelComparePage').then((module) => ({ default: module.ModelComparePage })),
 )
+const TipsPage = lazy(() => import('./pages/TipsPage').then((module) => ({ default: module.TipsPage })))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })))
 
 export default function App() {
@@ -25,7 +25,6 @@ export default function App() {
     <BrowserRouter>
       <PreloaderProvider>
         <Preloader />
-        <ScrollProgress />
         <div className="flex min-h-screen flex-col">
           <Navbar />
           <main className="flex-1">
@@ -35,6 +34,7 @@ export default function App() {
                 <Route path="/guias/:slug" element={<GuidePage />} />
                 <Route path="/comparar" element={<ComparePage />} />
                 <Route path="/comparar/:slug" element={<ComparePage />} />
+                <Route path="/consejos" element={<TipsPage />} />
                 <Route path="/modelos/:id" element={<ModelPage />} />
                 <Route path="/comparar-modelos" element={<ModelComparePage />} />
                 <Route path="*" element={<NotFoundPage />} />

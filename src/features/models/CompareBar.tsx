@@ -34,14 +34,14 @@ export function CompareBar({ selected, onRemove, onClear }: CompareBarProps) {
               {selected.map((model) => (
                 <li
                   key={model.id}
-                  className="flex max-w-full items-center gap-2 rounded-full border border-bone/15 py-1 pr-1 pl-3 text-sm text-bone"
+                  className="flex max-w-full items-center gap-1 rounded-full border border-bone/15 pl-4 text-sm text-bone"
                 >
                   <span className="truncate">{model.model}</span>
                   <button
                     type="button"
                     onClick={() => onRemove(model.id)}
                     aria-label={`Quitar ${model.model}`}
-                    className="grid size-6 shrink-0 place-items-center rounded-full text-bone/60 transition-colors duration-300 hover:bg-red hover:text-bone"
+                    className="grid size-11 shrink-0 place-items-center rounded-full text-bone/60 transition-colors duration-300 hover:bg-red hover:text-bone"
                   >
                     ×
                   </button>
@@ -55,19 +55,19 @@ export function CompareBar({ selected, onRemove, onClear }: CompareBarProps) {
               <button
                 type="button"
                 onClick={onClear}
-                className="rounded-full px-4 py-2 text-sm font-semibold text-bone/60 transition-colors duration-300 hover:text-bone"
+                className="min-h-11 rounded-full px-4 text-sm font-semibold text-bone/60 transition-colors duration-300 hover:text-bone"
               >
                 Limpiar
               </button>
               {canCompare ? (
                 <Link
                   to={compareUrl(selected.map((model) => model.id))}
-                  className="flex-1 rounded-full bg-red px-5 py-2 text-center text-sm font-semibold text-bone shadow-[0_0_16px_-4px_rgba(179,38,30,0.7)] transition-colors duration-300 hover:bg-red-600 md:flex-none"
+                  className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-red px-5 text-center text-sm font-semibold text-bone shadow-[0_0_16px_-4px_rgba(179,38,30,0.7)] transition-colors duration-300 hover:bg-red-600 md:flex-none"
                 >
                   Comparar ({selected.length})
                 </Link>
               ) : (
-                <span className="flex-1 rounded-full border border-bone/15 px-5 py-2 text-center text-sm text-bone/50 md:flex-none">
+                <span className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-bone/15 px-5 text-center text-sm text-bone/50 md:flex-none">
                   Elige al menos 2
                 </span>
               )}
