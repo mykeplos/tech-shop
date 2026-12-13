@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
@@ -6,10 +7,16 @@ import { PreloaderProvider } from './components/layout/PreloaderContext'
 import { ScrollManager } from './components/layout/ScrollManager'
 import { ScrollProgress } from './components/layout/ScrollProgress'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
-import { ComparePage } from './pages/ComparePage'
-import { GuidePage } from './pages/GuidePage'
 import { HomePage } from './pages/HomePage'
-import { NotFoundPage } from './pages/NotFoundPage'
+
+// Home stays in the main bundle; the rest load on demand
+const GuidePage = lazy(() => import('./pages/GuidePage').then((module) => ({ default: module.GuidePage })))
+const ComparePage = lazy(() => import('./pages/ComparePage').then((module) => ({ default: module.ComparePage })))
+const ModelPage = lazy(() => import('./pages/ModelPage').then((module) => ({ default: module.ModelPage })))
+const ModelComparePage = lazy(() =>
+  import('./pages/ModelComparePage').then((module) => ({ default: module.ModelComparePage })),
+)
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })))
 
 export default function App() {
   useSmoothScroll()
@@ -22,13 +29,17 @@ export default function App() {
         <div className="flex min-h-screen flex-col">
           <Navbar />
           <main className="flex-1">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/guias/:slug" element={<GuidePage />} />
-              <Route path="/comparar" element={<ComparePage />} />
-              <Route path="/comparar/:slug" element={<ComparePage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
+            <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/guias/:slug" element={<GuidePage />} />
+                <Route path="/comparar" element={<ComparePage />} />
+                <Route path="/comparar/:slug" element={<ComparePage />} />
+                <Route path="/modelos/:id" element={<ModelPage />} />
+                <Route path="/comparar-modelos" element={<ModelComparePage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </Suspense>
           </main>
           <Footer />
         </div>

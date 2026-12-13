@@ -10,7 +10,7 @@ import { ProfileTabs } from '../features/guides/ProfileTabs'
 import { RecommendedModels } from '../features/guides/RecommendedModels'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { usePreloader } from '../hooks/usePreloader'
-import type { Guide } from '../types/guide'
+import type { Guide, GuideSource } from '../types/guide'
 import { NotFoundPage } from './NotFoundPage'
 
 const SECTIONS: GuideSection[] = [
@@ -52,6 +52,7 @@ function GuideContent({ guide }: GuideContentProps) {
   const reduceMotion = useReducedMotion()
   const otherGuides = GUIDES.filter((other) => other.slug !== guide.slug)
   useDocumentTitle(`Guía: ${guide.name}`)
+  const sources = guideSources(guide)
 
   return (
     <>
@@ -197,7 +198,7 @@ function GuideContent({ guide }: GuideContentProps) {
           <GuideBlock id="fuentes" eyebrow="Para profundizar" title="Fuentes">
             <Reveal amount={0.2}>
               <ul className="flex flex-col gap-3">
-                {guide.sources.map((source) => (
+                {sources.map((source) => (
                   <li key={source.url + source.label}>
                     <a
                       href={source.url}
@@ -260,4 +261,15 @@ function GuideBlock({ id, eyebrow, title, children }: GuideBlockProps) {
       {children}
     </section>
   )
+}
+
+/** Guide sources plus the spec sheets of its models, without duplicates */
+function guideSources(guide: Guide): GuideSource[] {
+  const specSheets = guide.models.flatMap((model) => (model.specsSource ? [model.specsSource] : []))
+  const seen = new Set<string>()
+  return [...guide.sources, ...specSheets].filter((source) => {
+    if (seen.has(source.url)) return false
+    seen.add(source.url)
+    return true
+  })
 }

@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## Objetivo
-TechUso: sitio de consejos de tecnología: guías de compra, tips y comparativas de dispositivos. No es tienda: sin carrito ni pagos; las guías muestran modelos recomendados con rangos de precio referenciales (CLP) y link a Solotodo.
+TechUso: sitio de consejos de tecnología: guías de compra, tips y comparativas de dispositivos. No es tienda: sin carrito ni pagos; las guías muestran modelos recomendados con rangos de precio referenciales (CLP), ficha propia y comparador dentro del sitio (sin links a retailers; las fuentes van solo en la sección Fuentes de cada guía).
 La versión tienda está respaldada en el tag `v0-shop`.
 
 ## Stack
@@ -20,12 +20,12 @@ src/
   assets/      imágenes y estáticos importados
   components/  componentes UI reutilizables (layout/, ui/)
   config/      configuración del sitio (site.ts: nombre del sitio)
-  features/    módulos por dominio: home/, contact/, guides/
-  pages/       vistas de nivel ruta (HomePage, GuidePage, NotFoundPage)
+  features/    módulos por dominio: home/, contact/, guides/, compare/, models/
+  pages/       vistas de nivel ruta (HomePage, GuidePage, ComparePage, ModelPage, ModelComparePage, NotFoundPage)
   hooks/       hooks compartidos (useX)
   lib/         utilidades y helpers puros
   types/       tipos compartidos
-  data/        datos mock (posts, guides, guideModels: modelos y rangos CLP verificados)
+  data/        datos mock (posts, guides, guideModels: modelos, rangos CLP y specs verificadas; models: índice)
   App.tsx
   main.tsx
   index.css
@@ -34,8 +34,9 @@ public/        estáticos servidos tal cual (posts/, compare/, models/)
 
 ## Sitio
 - Nombre en `src/config/site.ts`: `SITE_NAME` ("TechUso") y `SITE_NAME_BASE` + `SITE_NAME_ACCENT` para el logo ("Tech" bone + "Uso" rojo). No hardcodear el nombre en componentes; `index.html` (title/meta) se edita a mano.
+- Specs de modelos: solo datos verificados (ficha oficial en `specsSource`); si no se verifica, se omite.
 - Contacto por `mailto:` (sin backend); email y redes en `src/features/contact/contactInfo.ts`.
-- Rutas con `react-router`: `/`, `/guias/:slug`, 404. `ScrollManager` enruta los `<a href>` internos y maneja el scroll (hash, arriba, back/forward).
+- Rutas con `react-router` (todas lazy salvo la home): `/`, `/guias/:slug`, `/comparar[/:slug]`, `/modelos/:id`, `/comparar-modelos?ids=a,b,c`, 404. Estado del comparador en la URL (`KEEP_SCROLL_STATE` evita saltar arriba). `ScrollManager` enruta los `<a href>` internos y maneja el scroll (hash, arriba, back/forward).
 - Links internos con `/#seccion` (no `#seccion`) para funcionar fuera de la home.
 
 ## Orden

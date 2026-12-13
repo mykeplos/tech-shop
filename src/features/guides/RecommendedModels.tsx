@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { Link } from 'react-router'
 import { FallbackImage } from '../../components/ui/FallbackImage'
+import { MAX_COMPARE } from '../../data/models'
+import { CompareBar } from '../models/CompareBar'
 import { formatClp, formatDateEsCl } from '../../lib/formatClp'
 import { placeholderImage, type PlaceholderIcon } from '../../lib/placeholderImage'
 import {
@@ -25,6 +28,13 @@ export function RecommendedModels({ models, pricesUpdatedAt, icon }: Recommended
   const reduceMotion = useReducedMotion()
   const [tier, setTier] = useState<ModelTier | null>(null)
   const [profile, setProfile] = useState<GuideProfileId | null>(null)
+  const [compareIds, setCompareIds] = useState<string[]>([])
+  const compareModels = compareIds.flatMap((id) => models.filter((model) => model.id === id))
+
+  const toggleCompare = (id: string) =>
+    setCompareIds((current) =>
+      current.includes(id) ? current.filter((other) => other !== id) : current.length < MAX_COMPARE ? [...current, id] : current,
+    )
   const fallback = placeholderImage(icon)
 
   const visible = models.filter(
@@ -67,7 +77,13 @@ export function RecommendedModels({ models, pricesUpdatedAt, icon }: Recommended
                 animate={{ opacity: 1, scale: 1, transition: { duration: 0.35, ease: EASE } }}
                 exit={{ opacity: 0, scale: reduceMotion ? 1 : 0.96, transition: { duration: 0.2, ease: EASE } }}
               >
-                <ModelCard model={model} fallback={fallback} />
+                <ModelCard
+                  model={model}
+                  fallback={fallback}
+                  comparing={compareIds.includes(model.id)}
+                  compareFull={compareIds.length >= MAX_COMPARE}
+                  onToggleCompare={() => toggleCompare(model.id)}
+                />
               </motion.li>
             ))}
           </AnimatePresence>
@@ -75,9 +91,19 @@ export function RecommendedModels({ models, pricesUpdatedAt, icon }: Recommended
       )}
 
       <p className="text-sm text-bone/60">
-        Precios referenciales al {formatDateEsCl(pricesUpdatedAt)}, pueden variar. Rangos vistos en retailers chilenos
-        (Solotodo, PC Factory, Paris, Falabella).
+        Precios referenciales al {formatDateEsCl(pricesUpdatedAt)}, pueden variar. Rangos vistos en retailers chilenos;
+        las fichas técnicas están en las{' '}
+        <a href="#fuentes" className="underline transition-colors duration-300 hover:text-bone">
+          fuentes
+        </a>
+        .
       </p>
+
+      <CompareBar
+        selected={compareModels}
+        onRemove={(id) => setCompareIds((current) => current.filter((other) => other !== id))}
+        onClear={() => setCompareIds([])}
+      />
     </div>
   )
 }
@@ -124,9 +150,13 @@ function FilterGroup<T extends string>({ label, options, value, onChange }: Filt
 type ModelCardProps = {
   model: RecommendedModel
   fallback: string
+  comparing: boolean
+  /** Comparison already has the max number of models */
+  compareFull: boolean
+  onToggleCompare: () => void
 }
 
-function ModelCard({ model, fallback }: ModelCardProps) {
+function ModelCard({ model, fallback, comparing, compareFull, onToggleCompare }: ModelCardProps) {
   const [min, max] = model.priceRangeCLP
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-card border border-bone/10 glass transition-[border-color] duration-300 hover:border-red/40">
@@ -147,7 +177,11 @@ function ModelCard({ model, fallback }: ModelCardProps) {
       <div className="flex flex-1 flex-col gap-4 p-5">
         <div>
           <p className="text-xs font-semibold font-mono tracking-[0.2em] text-red-soft uppercase">{model.brand}</p>
-          <h3 className="mt-1 text-lg leading-tight font-semibold text-bone">{model.model}</h3>
+          <h3 className="mt-1 text-lg leading-tight font-semibold text-bone">
+            <Link to={`/modelos/${model.id}`} className="transition-colors duration-300 hover:text-red-soft">
+              {model.model}
+            </Link>
+          </h3>
         </div>
 
         <p className="font-mono text-base text-bone">
@@ -173,19 +207,32 @@ function ModelCard({ model, fallback }: ModelCardProps) {
           ))}
         </ul>
 
-        <div className="mt-auto flex flex-col gap-2 pt-2">
-          <a
-            href={model.searchUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-sm font-semibold text-bone transition-colors duration-300 hover:text-red-soft"
-          >
-            Comparar precios en Solotodo
-            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
-              ↗
-            </span>
-            <span className="sr-only">(se abre en una pestaña nueva)</span>
-          </a>
+        <div className="mt-auto flex flex-col gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              to={`/modelos/${model.id}`}
+              className="group inline-flex items-center gap-2 rounded-full border border-bone/20 px-4 py-1.5 text-sm font-semibold text-bone transition-[border-color,color] duration-300 hover:border-red hover:text-red-soft"
+            >
+              Ver ficha
+              <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
+            <button
+              type="button"
+              aria-pressed={comparing}
+              disabled={!comparing && compareFull}
+              onClick={onToggleCompare}
+              title={!comparing && compareFull ? `Máximo ${MAX_COMPARE} modelos` : undefined}
+              className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition-[border-color,color,background-color,box-shadow] duration-300 disabled:cursor-not-allowed disabled:opacity-40 ${
+                comparing
+                  ? 'border-red bg-red text-bone shadow-[0_0_16px_-4px_rgba(179,38,30,0.7)]'
+                  : 'border-bone/15 text-bone/70 enabled:hover:border-red/60 enabled:hover:text-bone'
+              }`}
+            >
+              {comparing ? '✓ Comparando' : '+ Comparar'}
+            </button>
+          </div>
           {model.credit && (
             <p className="text-xs text-bone/40">
               Foto:{' '}

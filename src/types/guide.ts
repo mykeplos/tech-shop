@@ -72,9 +72,62 @@ export type RecommendedModel = {
   image: string
   /** null until a real photo is added */
   credit: PhotoCredit | null
-  /** External price search (Solotodo) */
-  searchUrl: string
+  /** Verified specs only; unknown values are left out */
+  specs: ModelSpecs
+  /** Why we recommend it, in plain words */
+  why: string
+  /** Official spec sheet backing `specs`; listed in the guide's sources */
+  specsSource?: GuideSource
 }
+
+export type ModelSpecKey =
+  | 'cpu'
+  | 'gpu'
+  | 'ram'
+  | 'storage'
+  | 'display'
+  | 'refreshRate'
+  | 'battery'
+  | 'weight'
+  | 'format'
+  | 'audio'
+  | 'noiseCancelling'
+  | 'codecs'
+  | 'ports'
+  | 'connectivity'
+  | 'durability'
+  | 'os'
+
+export type ModelSpecs = Partial<Record<ModelSpecKey, string>>
+
+export const MODEL_SPEC_LABELS: Record<ModelSpecKey, string> = {
+  cpu: 'Procesador',
+  gpu: 'Gráficos',
+  ram: 'RAM',
+  storage: 'Almacenamiento',
+  display: 'Pantalla',
+  refreshRate: 'Tasa de refresco',
+  battery: 'Batería',
+  weight: 'Peso',
+  format: 'Formato',
+  audio: 'Sonido',
+  noiseCancelling: 'Cancelación de ruido',
+  codecs: 'Códecs',
+  ports: 'Puertos',
+  connectivity: 'Conectividad',
+  durability: 'Resistencia',
+  os: 'Sistema operativo',
+}
+
+/** Spec groups, in display order */
+export const MODEL_SPEC_GROUPS: { label: string; keys: ModelSpecKey[] }[] = [
+  { label: 'Rendimiento', keys: ['cpu', 'gpu', 'ram', 'storage'] },
+  { label: 'Pantalla', keys: ['display', 'refreshRate'] },
+  { label: 'Batería y peso', keys: ['battery', 'weight'] },
+  { label: 'Sonido', keys: ['format', 'audio', 'noiseCancelling', 'codecs'] },
+  { label: 'Conexiones', keys: ['ports', 'connectivity'] },
+  { label: 'Sistema y resistencia', keys: ['os', 'durability'] },
+]
 
 export const MODEL_TIER_LABELS: Record<ModelTier, string> = {
   entrada: 'Entrada',
