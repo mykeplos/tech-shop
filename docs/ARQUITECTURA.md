@@ -1,0 +1,79 @@
+# Arquitectura de TechUso
+
+Sitio estático en React + Vite. No hay backend: todos los datos están en archivos `.ts` dentro de `src/data` y se compilan junto con el código.
+
+## Carpetas de `src/`
+
+| Carpeta | Qué contiene |
+| --- | --- |
+| `data/` | El "contenido": guías, modelos, comparativas y posts, como arreglos de objetos TypeScript. |
+| `types/` | La forma de esos datos (`Guide`, `RecommendedModel`, `Comparison`…). |
+| `pages/` | Una vista por ruta (`GuidePage`, `ModelComparePage`…). Leen la URL, buscan el dato y arman la pantalla. |
+| `features/` | Bloques grandes de cada dominio (`guides/`, `models/`, `compare/`, `home/sections/`). |
+| `components/` | Piezas reutilizables: `layout/` (Navbar, Footer, ScrollManager, Preloader) y `ui/` (cards, botones, títulos). |
+| `hooks/` | Lógica de React reutilizable (`useDocumentTitle`, `useMediaQuery`…). |
+| `lib/` | Funciones puras sin React (`formatClp`, `specValue`, `keepScroll`…). |
+| `config/` | Nombre del sitio y links del menú. |
+| `assets/` | Imágenes importadas desde el código. Las fotos de modelos están en `public/models/`. |
+
+## Cómo viaja un dato hasta la pantalla
+
+```
+data/guideCards.ts ─┐
+data/guides.ts ─────┼─► GUIDES (guía completa) ─► data/models.ts: MODELS (índice de modelos)
+data/guideModels.ts ┘                                   │
+                                                        ▼
+                         pages/*Page.tsx  ─► features/*  ─► components/ui/*  ─► pantalla
+```
+
+1. **`data/guideCards.ts`**: datos livianos de cada guía (slug, nombre, ícono, resumen). Es lo único que carga la home.
+2. **`data/guideModels.ts`**: `GUIDE_MODELS`, los modelos recomendados por guía. La función `model()` completa `image` y `credit`.
+3. **`data/guides.ts`**: `GUIDES` une card + contenido + modelos en un objeto `Guide`. `findGuide(slug)` busca una.
+4. **`data/models.ts`**: `buildIndex()` recorre las guías y crea `MODELS`, una lista de modelos únicos (cada uno sabe a qué guía pertenece). `findModel(id)` busca uno.
+5. Una **página** toma el slug o id de la URL, llama a `findGuide` o `findModel` y pasa el resultado por props a los componentes.
+
+## Rutas
+
+Definidas en `App.tsx` con `react-router`. La home va en el bundle principal; el resto se carga con `lazy()` al visitarlas.
+
+| URL | Página | Qué lee de la URL |
+| --- | --- | --- |
+| `/` | `HomePage` | nada |
+| `/guias/:slug` | `GuidePage` | `slug` → `findGuide` |
+| `/comparar` y `/comparar/:slug` | `ComparePage` | `slug` → `findComparison` |
+| `/consejos` | `TipsPage` | nada |
+| `/modelos/:id` | `ModelPage` | `id` → `findModel` |
+| `/comparar-modelos?ids=a,b,c` | `ModelComparePage` | `ids` → `parseIds` |
+| `*` | `NotFoundPage` | — |
+
+`components/layout/ScrollManager.tsx` hace dos cosas:
+- Convierte los `<a href="/...">` internos en navegación del router, sin recargar la página.
+- Maneja el scroll: con `#hash` baja a la sección, con atrás/adelante restaura la posición y en los demás casos sube arriba. Si la navegación lleva `KEEP_SCROLL_STATE` (`lib/keepScroll.ts`), no mueve el scroll.
+
+## Cómo guarda el comparador su estado en la URL
+
+En `/comparar-modelos` la selección **no se guarda en `useState`**: vive en el parámetro `?ids=`.
+
+- **Leer:** `ModelComparePage` lee `searchParams.get('ids')` y `parseIds()` lo separa por comas, quita duplicados, descarta ids que no existen (`findModel`) y corta en `MAX_COMPARE` (3).
+- **Escribir:** `setIds(next)` llama a `setSearchParams({ ids: next.join(',') }, { replace: true, state: KEEP_SCROLL_STATE })`.
+  - `replace: true`: agregar o quitar un modelo no llena el historial de "atrás".
+  - `KEEP_SCROLL_STATE`: el `ScrollManager` no sube la página al cambiar la URL.
+- **Por qué sirve:** al recargar no se pierde nada, el link se puede compartir (botón "Copiar enlace") y cualquier página puede abrir el comparador ya armado con `compareUrl(ids)`.
+
+## Ejemplo real: guía de notebook → "Comparar" → `/comparar-modelos`
+
+| # | Qué pasa | Archivo · función |
+| --- | --- | --- |
+| 1 | En la home, clic en la card "Notebook". | `components/ui/GuideCard.tsx` · `GuideCard` (`<Link to="/guias/notebook">`) |
+| 2 | El router carga la página de guía. | `App.tsx` · `<Route path="/guias/:slug">` → `GuidePage` (lazy) |
+| 3 | Se lee el slug y se busca la guía. | `pages/GuidePage.tsx` · `GuidePage` → `useParams()` + `findGuide('notebook')` |
+| 4 | `findGuide` devuelve la guía ya armada con sus modelos. | `data/guides.ts` · `GUIDES` (une `GUIDE_CARDS` + contenido + `GUIDE_MODELS.notebook`) |
+| 5 | Se muestra la sección "Modelos recomendados". | `pages/GuidePage.tsx` · `GuideContent` → `<RecommendedModels models={guide.models} />` |
+| 6 | Clic en "+ Comparar" en 2 o 3 modelos. La selección es estado local. | `features/guides/RecommendedModels.tsx` · `toggleCompare` → `compareIds` (`useState`) |
+| 7 | Aparece la barra flotante con los elegidos. | `features/models/CompareBar.tsx` · `CompareBar` |
+| 8 | Clic en "Comparar (2)": se arma la URL. | `data/models.ts` · `compareUrl(ids)` → `/comparar-modelos?ids=lenovo-ideapad-slim-3,apple-macbook-air-m4` |
+| 9 | El router carga el comparador. | `App.tsx` · `<Route path="/comparar-modelos">` → `ModelComparePage` (lazy) |
+| 10 | Se leen los ids de la URL y se buscan los modelos. | `pages/ModelComparePage.tsx` · `parseIds()` → `findModel()` sobre `MODELS` |
+| 11 | Se dibuja la tabla y la mejor celda de cada fila. | `features/models/CompareTable.tsx` · `buildGroups()` → `lib/specValue.ts` · `bestIndexes()`, `cheapestIndexes()` |
+| 12 | Se muestra el resumen "Cuál elegir". | `features/models/ChooseSummary.tsx` · `ChooseSummary` |
+| 13 | Agregar o quitar un modelo reescribe la URL sin mover el scroll. | `pages/ModelComparePage.tsx` · `setIds()` + `ModelPicker` `onAdd` |
