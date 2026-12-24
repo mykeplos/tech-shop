@@ -5,6 +5,7 @@ import { TextLink } from '../../components/ui/TextLink'
 import { compareUrl } from '../../data/models'
 import { formatClp } from '../../lib/formatClp'
 import { placeholderImage } from '../../lib/placeholderImage'
+import { whereToBuyUrl } from '../models/WhereToBuy'
 import type { Recommendation, RecommendResult } from '../../lib/recommend'
 import { MODEL_TIER_LABELS } from '../../types/guide'
 
@@ -130,9 +131,10 @@ function ResultCard({ item }: ResultCardProps) {
             </li>
           ))}
         </ul>
-        <TextLink href={`/modelos/${model.id}`} className="mt-auto">
-          Ver ficha
-        </TextLink>
+        <div className="mt-auto flex flex-wrap gap-x-5">
+          <TextLink href={`/modelos/${model.id}`}>Ver ficha</TextLink>
+          <TextLink href={whereToBuyUrl(model.id)}>Dónde comprar</TextLink>
+        </div>
       </div>
     </article>
   )

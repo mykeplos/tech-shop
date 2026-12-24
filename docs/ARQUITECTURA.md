@@ -84,6 +84,16 @@ El CTA del hero ("Encuentra tu equipo") lleva aquí. Es un asistente que hace un
   - Los parámetros que no son válidos se limpian con `replace`.
 - **Resultado:** cada card tiene "Ver ficha" (`/modelos/:id`), y el botón "Comparar estos N" usa `compareUrl()`.
 
+## Dónde comprar
+
+El sitio no vende; solo lleva a la búsqueda de tiendas chilenas.
+
+- **`data/stores.ts`:** `STORES` guarda nombre, tipos que vende cada tienda y `searchUrl(query)`. Hoy son Falabella, Paris, Ripley y MercadoLibre; PC Factory quedó fuera porque su búsqueda no se pudo verificar.
+  - `storeQuery(model)` arma la búsqueda con marca + modelo, sin el texto entre paréntesis ni comillas. Por ejemplo, "Apple MacBook Air 13 M4".
+  - `storesFor(guideSlugs)` filtra las tiendas por tipo de equipo.
+- **`features/models/WhereToBuy.tsx`:** bloque `#donde-comprar` de la ficha (`ModelPage`) con botones "Buscar en X". Abren en una pestaña nueva con `rel="noopener noreferrer"` y no muestran precio ni stock.
+- **Links "Dónde comprar":** `whereToBuyUrl(id)` (→ `/modelos/:id#donde-comprar`) se usa en las cards del recomendador (`RecommendationList`) y del comparador (`SelectedCard` en `ModelComparePage`). `ScrollManager` baja al bloque por el hash.
+
 ## Ejemplo real: guía de notebook → "Comparar" → `/comparar-modelos`
 
 | # | Qué pasa | Archivo · función |

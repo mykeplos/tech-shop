@@ -7,6 +7,7 @@ import { SectionHeader } from '../components/ui/SectionHeader'
 import { TextLink } from '../components/ui/TextLink'
 import { compareUrl, findModel, MAX_COMPARE, type ModelEntry } from '../data/models'
 import { SpecTable } from '../features/models/SpecTable'
+import { WHERE_TO_BUY_ID, WhereToBuy } from '../features/models/WhereToBuy'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { usePreloader } from '../hooks/usePreloader'
 import { formatClp, formatDateEsCl } from '../lib/formatClp'
@@ -165,6 +166,10 @@ function ModelContent({ entry }: ModelContentProps) {
               .
             </p>
           </Reveal>
+        </ModelBlock>
+
+        <ModelBlock id={WHERE_TO_BUY_ID} title="Dónde comprar">
+          <WhereToBuy entry={entry} />
         </ModelBlock>
 
         {siblings.length > 0 && (

@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## Objetivo
-TechUso: sitio de consejos de tecnología: guías de compra, tips y comparativas de dispositivos. No es tienda: sin carrito ni pagos; las guías muestran modelos recomendados con rangos de precio referenciales (CLP), ficha propia y comparador dentro del sitio (sin links a retailers; las fuentes van solo en la sección Fuentes de cada guía).
+TechUso: sitio de consejos de tecnología: guías de compra, tips y comparativas de dispositivos. No es tienda: sin carrito ni pagos; las guías muestran modelos recomendados con rangos de precio referenciales (CLP), ficha propia y comparador dentro del sitio. Sí enlazamos a tiendas chilenas solo desde "Dónde comprar" (ficha del modelo, `data/stores.ts`): links a la búsqueda de cada tienda, sin precio ni stock por tienda; las fuentes de specs van en la sección Fuentes de cada guía.
 La versión tienda está respaldada en el tag `v0-shop`.
 
 ## Stack
@@ -25,7 +25,7 @@ src/
   hooks/       hooks compartidos (useX)
   lib/         utilidades y helpers puros
   types/       tipos compartidos
-  data/        datos mock (posts; guideCards: datos livianos de guías para la home; guides + guideModels + models: contenido completo, solo en rutas lazy)
+  data/        datos mock (posts; stores: tiendas y URL de búsqueda; guideCards: datos livianos de guías para la home; guides + guideModels + models: contenido completo, solo en rutas lazy)
   App.tsx
   main.tsx
   index.css

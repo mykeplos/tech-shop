@@ -4,6 +4,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { FallbackImage } from '../components/ui/FallbackImage'
 import { PageHero } from '../components/ui/PageHero'
 import { SectionHeader } from '../components/ui/SectionHeader'
+import { TextLink } from '../components/ui/TextLink'
+import { whereToBuyUrl } from '../features/models/WhereToBuy'
 import { compareUrl, findModel, MAX_COMPARE, type ModelEntry } from '../data/models'
 import { ChooseSummary } from '../features/models/ChooseSummary'
 import { CompareTable } from '../features/models/CompareTable'
@@ -188,6 +190,9 @@ function SelectedCard({ entry, onRemove }: SelectedCardProps) {
         <p className="font-mono text-sm text-bone/70">
           {formatClp(model.priceRangeCLP[0])} – {formatClp(model.priceRangeCLP[1])}
         </p>
+        <TextLink href={whereToBuyUrl(model.id)} className="self-start text-sm">
+          Dónde comprar
+        </TextLink>
       </div>
       <button
         type="button"
