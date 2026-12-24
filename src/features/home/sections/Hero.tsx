@@ -165,7 +165,7 @@ export function Hero() {
             className="font-display text-5xl leading-[0.95] text-bone uppercase sm:text-6xl lg:text-7xl"
           >
             {TITLE.map((word, index) => (
-              <span key={index} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+              <span key={index} className="-mt-[0.15em] inline-block overflow-hidden pt-[0.15em] pb-[0.08em] align-bottom">
                 <motion.span
                   variants={titleWord}
                   className={`inline-block ${word.accent ? 'text-red-soft' : ''}`}
@@ -190,10 +190,10 @@ export function Hero() {
             className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:gap-6 md:justify-start"
           >
             <MagneticButton
-              href="/#guias"
+              href="/recomendador"
               className="rounded-full bg-red px-8 py-3.5 text-base font-semibold text-bone shadow-[0_0_24px_-4px_rgba(179,38,30,0.6)] transition-colors duration-300 hover:bg-red-600"
             >
-              Ver guías
+              Encuentra tu equipo
             </MagneticButton>
 
             <a

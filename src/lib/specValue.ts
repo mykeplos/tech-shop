@@ -1,6 +1,6 @@
 import type { ModelSpecKey, ModelSpecs } from '../types/guide'
 
-type Unit = { pattern: RegExp; factor: number }
+type Unit = { suffix: string; pattern: RegExp; factor: number }
 
 /** Comparable dimensions: units are tried in order, the first one every value has wins */
 type Rule = { better: 'higher' | 'lower'; dimensions: Unit[][] }
@@ -8,7 +8,7 @@ type Rule = { better: 'higher' | 'lower'; dimensions: Unit[][] }
 const NUMBER = String.raw`(\d+(?:\.\d{3})*(?:,\d+)?)`
 
 function unit(suffix: string, factor = 1): Unit {
-  return { pattern: new RegExp(`${NUMBER}\\s*${suffix}(?![a-zA-Z])`, 'i'), factor }
+  return { suffix, pattern: new RegExp(`${NUMBER}\\s*${suffix}(?![a-zA-Z])`, 'i'), factor }
 }
 
 const RULES: Partial<Record<ModelSpecKey, Rule>> = {
@@ -77,4 +77,39 @@ export function betterHint(key: ModelSpecKey): string | null {
 /** Spec keys present in any of the given specs, in group order */
 export function presentKeys(keys: ModelSpecKey[], specs: ModelSpecs[]): ModelSpecKey[] {
   return keys.filter((key) => specs.some((spec) => spec[key] !== undefined))
+}
+
+/** A spec number in a common unit, plus the matched text (e.g. "5.500 mAh") */
+export type Measure = { value: number; text: string }
+
+export type Measures = {
+  /** First unit of the shared dimension, e.g. "mAh", "Wh", "h", "kg" */
+  unit: string
+  better: 'higher' | 'lower'
+  /** One per input value; null where the value is missing or in another unit */
+  measures: (Measure | null)[]
+}
+
+/**
+ * Measures in the first dimension that at least `min` values share.
+ * Values without data stay null: they are never guessed.
+ */
+export function comparableMeasures(key: ModelSpecKey, values: (string | undefined)[], min = 2): Measures | null {
+  const rule = RULES[key]
+  if (!rule) return null
+  for (const units of rule.dimensions) {
+    const measures = values.map((value) => (value === undefined ? null : measure(value, units)))
+    if (measures.filter((item) => item !== null).length >= min) {
+      return { unit: units[0].suffix, better: rule.better, measures }
+    }
+  }
+  return null
+}
+
+function measure(value: string, units: Unit[]): Measure | null {
+  for (const { pattern, factor } of units) {
+    const match = pattern.exec(value)
+    if (match) return { value: parseNumber(match[1]) * factor, text: match[0] }
+  }
+  return null
 }

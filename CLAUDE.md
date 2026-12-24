@@ -20,8 +20,8 @@ src/
   assets/      imágenes y estáticos importados
   components/  componentes UI reutilizables (layout/, ui/)
   config/      configuración del sitio (site.ts: nombre; navigation.ts: links del navbar/footer + CTA)
-  features/    módulos por dominio: home/, contact/, guides/, compare/, models/
-  pages/       vistas de nivel ruta (HomePage, GuidePage, ComparePage, ModelPage, ModelComparePage, NotFoundPage)
+  features/    módulos por dominio: home/, contact/, guides/, compare/, models/, recommender/
+  pages/       vistas de nivel ruta (HomePage, GuidePage, ComparePage, ModelPage, ModelComparePage, RecommenderPage, NotFoundPage)
   hooks/       hooks compartidos (useX)
   lib/         utilidades y helpers puros
   types/       tipos compartidos
@@ -37,7 +37,7 @@ public/        estáticos servidos tal cual (posts/, compare/, models/)
 - Specs de modelos: solo datos verificados (fichas oficiales o reseñas reconocidas en `specsSources`); si no se verifica, se omite.
 - Contacto por `mailto:` (sin backend); email y redes en `src/features/contact/contactInfo.ts`.
 - La home no debe importar `data/guides`, `data/guideModels` ni `data/models` (usar `guideCards`) para mantener el bundle principal bajo 500 kB.
-- Rutas con `react-router` (todas lazy salvo la home): `/`, `/guias/:slug`, `/comparar[/:slug]`, `/consejos`, `/modelos/:id`, `/comparar-modelos?ids=a,b,c`, 404. Estado del comparador en la URL (`KEEP_SCROLL_STATE` evita saltar arriba). `ScrollManager` enruta los `<a href>` internos y maneja el scroll (hash, arriba, back/forward).
+- Rutas con `react-router` (todas lazy salvo la home): `/`, `/guias/:slug`, `/comparar[/:slug]`, `/consejos`, `/recomendador?tipo&uso&presupuesto&prioridad`, `/modelos/:id`, `/comparar-modelos?ids=a,b,c`, 404. Estado del comparador en la URL (`KEEP_SCROLL_STATE` evita saltar arriba). `ScrollManager` enruta los `<a href>` internos y maneja el scroll (hash, arriba, back/forward).
 - Links internos con `/#seccion` (no `#seccion`) para funcionar fuera de la home.
 
 ## Orden

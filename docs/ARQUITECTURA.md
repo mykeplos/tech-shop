@@ -42,6 +42,7 @@ Definidas en `App.tsx` con `react-router`. La home va en el bundle principal; el
 | `/guias/:slug` | `GuidePage` | `slug` → `findGuide` |
 | `/comparar` y `/comparar/:slug` | `ComparePage` | `slug` → `findComparison` |
 | `/consejos` | `TipsPage` | nada |
+| `/recomendador?tipo&uso&presupuesto&prioridad` | `RecommenderPage` | respuestas → `validAnswers` |
 | `/modelos/:id` | `ModelPage` | `id` → `findModel` |
 | `/comparar-modelos?ids=a,b,c` | `ModelComparePage` | `ids` → `parseIds` |
 | `*` | `NotFoundPage` | — |
@@ -62,6 +63,25 @@ En `/comparar-modelos` la selección **no se guarda en `useState`**: vive en el 
 - **"Mejor":** `CompareTable` marca la mejor celda (`bestIndexes`; precio por punto medio del rango en `cheapestIndexes`). Si los modelos son de guías distintas, no marca ninguna y muestra un aviso.
 
 La guía usa el mismo patrón para su selección previa: `?comparar=a,b` en `RecommendedModels`.
+
+## Recomendador (`/recomendador`)
+
+El CTA del hero ("Encuentra tu equipo") lleva aquí. Es un asistente que hace una pregunta por pantalla.
+
+- **Lógica:** `lib/recommend.ts`, con funciones puras que reciben `MODELS` por parámetro y no tienen React.
+  - `useOptions`, `budgetOptions` y `priorityOptions` adaptan las opciones al tipo de equipo. Si una pregunta queda con una sola opción, se responde sola; pasa con la prioridad en monitor.
+  - `validAnswers` valida las respuestas de la URL en orden y se detiene en la primera que falte o no sea válida.
+  - `recommend` devuelve `matches` (calzan en presupuesto y uso) y `alternatives` (las más cercanas, hasta completar 3), con `reasons` y `misses` para cada una.
+- **Puntaje:**
+  - Uso: +3.
+  - Rango completo dentro del presupuesto: +1.
+  - Prioridad: de 0 a 2. Precio por punto medio, potencia por gama, batería y peso con `comparableMeasures` (`lib/specValue.ts`).
+  - Si falta un dato, suma 0 y no se menciona.
+- **Textos:** `features/recommender/questions.ts` arma cada pregunta con sus opciones. `QuestionStep` dibuja una pregunta y `RecommendationList` dibuja el resultado.
+- **Estado en la URL:** `RecommenderPage` deriva el paso actual de las respuestas.
+  - Cada respuesta agrega una entrada al historial (sin `replace`), así que el botón atrás del navegador funciona. "← Atrás" quita la última respuesta.
+  - Los parámetros que no son válidos se limpian con `replace`.
+- **Resultado:** cada card tiene "Ver ficha" (`/modelos/:id`), y el botón "Comparar estos N" usa `compareUrl()`.
 
 ## Ejemplo real: guía de notebook → "Comparar" → `/comparar-modelos`
 
