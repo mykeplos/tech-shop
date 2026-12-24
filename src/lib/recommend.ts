@@ -222,26 +222,36 @@ function priorityPoints(models: RecommendedModel[], priority: Priority, groupLab
   }
 
   const key = priority === 'bateria' ? 'battery' : 'weight'
-  const measured = comparableMeasures(
-    key,
-    models.map((model) => model.specs[key]),
-  )
-  if (!measured) return none
+  const values = models.map((model) => model.specs[key])
+  const measured = comparableMeasures(key, values)
+
+  // Fewer than 2 in the same unit: nothing to compare, so no points and only the plain value
+  if (!measured) {
+    const label = priority === 'bateria' ? 'Batería' : 'Peso'
+    return {
+      ...none,
+      reasons: values.map((value) => {
+        const own = comparableMeasures(key, [value], 1)?.measures[0]
+        return own ? `${label}: ${own.text}` : null
+      }),
+    }
+  }
 
   const ranked = rankPoints(
     measured.measures.map((item) => item?.value ?? null),
     measured.better,
   )
+  const scope = measured.measures.some((item) => item === null) ? ' entre los que pudimos comparar' : ''
   return {
     points: ranked.points,
     reasons: ranked.best.map((best, index) => {
       const text = measured.measures[index]?.text
       if (!best || !text) return null
-      if (priority === 'portabilidad') return `El más liviano: ${text}`
+      if (priority === 'portabilidad') return `El más liviano${scope}: ${text}`
       if (measured.unit === 'h') {
-        return `La que más dura según ${fromManufacturer(models[index]) ? 'el fabricante' : 'la fuente'}: ${text}`
+        return `La que más dura${scope} según ${fromManufacturer(models[index]) ? 'el fabricante' : 'la fuente'}: ${text}`
       }
-      return `La batería de mayor capacidad: ${text}`
+      return `La batería de mayor capacidad${scope}: ${text}`
     }),
   }
 }
