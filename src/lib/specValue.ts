@@ -43,10 +43,10 @@ export function bestIndexes(key: ModelSpecKey, values: (string | undefined)[]): 
   return pickBest(values, rule)
 }
 
-/** Best (lowest) price among [min, max] ranges */
+/** Best (lowest) price among [min, max] ranges, by midpoint */
 export function cheapestIndexes(ranges: [number, number][]): number[] {
   return bestOf(
-    ranges.map(([min]) => min),
+    ranges.map(([min, max]) => (min + max) / 2),
     'lower',
   )
 }

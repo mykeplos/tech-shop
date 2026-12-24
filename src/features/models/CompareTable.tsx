@@ -23,8 +23,14 @@ type Group = {
 
 const MISSING = '—'
 
-function buildGroups(entries: ModelEntry[]): Group[] {
+/** Models from different guides aren't comparable cell by cell */
+function isMixed(entries: ModelEntry[]): boolean {
+  return new Set(entries.map((entry) => entry.guide.slug)).size > 1
+}
+
+function buildGroups(entries: ModelEntry[], mixed: boolean): Group[] {
   const models = entries.map((entry) => entry.model)
+  const best = (indexes: number[]) => (mixed ? [] : indexes)
   const general: Group = {
     label: 'General',
     rows: [
@@ -33,7 +39,7 @@ function buildGroups(entries: ModelEntry[]): Group[] {
       {
         label: 'Precio referencial',
         values: models.map(({ priceRangeCLP: [min, max] }) => `${formatClp(min)} – ${formatClp(max)}`),
-        best: cheapestIndexes(models.map((model) => model.priceRangeCLP)),
+        best: best(cheapestIndexes(models.map((model) => model.priceRangeCLP))),
         hint: 'Menos es mejor',
       },
       {
@@ -49,7 +55,7 @@ function buildGroups(entries: ModelEntry[]): Group[] {
     label: group.label,
     rows: presentKeys(group.keys, specs).map((key) => {
       const values = specs.map((spec) => spec[key])
-      return { label: MODEL_SPEC_LABELS[key], values, best: bestIndexes(key, values), hint: betterHint(key) }
+      return { label: MODEL_SPEC_LABELS[key], values, best: best(bestIndexes(key, values)), hint: betterHint(key) }
     }),
   })).filter((group) => group.rows.length > 0)
 
@@ -58,11 +64,17 @@ function buildGroups(entries: ModelEntry[]): Group[] {
 
 /** Side-by-side specs; best cell per comparable row is highlighted */
 export function CompareTable({ entries }: CompareTableProps) {
-  const groups = buildGroups(entries)
+  const mixed = isMixed(entries)
+  const groups = buildGroups(entries, mixed)
   const names = entries.map(({ model }) => `${model.brand} ${model.model}`)
 
   return (
     <>
+      {mixed && (
+        <p className="mb-4 rounded-card border border-red/40 bg-red/10 p-4 text-sm text-bone/85">
+          Son equipos de distinto tipo, compáralos solo como referencia
+        </p>
+      )}
       {/* Desktop: table */}
       <div className="hidden overflow-x-auto rounded-card border border-bone/10 glass md:block">
         <table className="w-full table-fixed border-collapse text-sm">

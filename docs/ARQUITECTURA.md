@@ -54,11 +54,14 @@ Definidas en `App.tsx` con `react-router`. La home va en el bundle principal; el
 
 En `/comparar-modelos` la selección **no se guarda en `useState`**: vive en el parámetro `?ids=`.
 
-- **Leer:** `ModelComparePage` lee `searchParams.get('ids')` y `parseIds()` lo separa por comas, quita duplicados, descarta ids que no existen (`findModel`) y corta en `MAX_COMPARE` (3).
+- **Leer:** `ModelComparePage` lee `searchParams.get('ids')` y `parseIds()` lo separa por comas, quita duplicados, descarta ids que no existen (`findModel`) y corta en `MAX_COMPARE` (3). Si la lista limpia no coincide con la URL, un `useEffect` reescribe la URL.
 - **Escribir:** `setIds(next)` llama a `setSearchParams({ ids: next.join(',') }, { replace: true, state: KEEP_SCROLL_STATE })`.
   - `replace: true`: agregar o quitar un modelo no llena el historial de "atrás".
   - `KEEP_SCROLL_STATE`: el `ScrollManager` no sube la página al cambiar la URL.
-- **Por qué sirve:** al recargar no se pierde nada, el link se puede compartir (botón "Copiar enlace") y cualquier página puede abrir el comparador ya armado con `compareUrl(ids)`.
+- **Por qué sirve:** al recargar no se pierde nada, el link se puede compartir (botón "Copiar enlace", que copia `compareUrl(ids)`) y cualquier página puede abrir el comparador ya armado con `compareUrl(ids)`.
+- **"Mejor":** `CompareTable` marca la mejor celda (`bestIndexes`; precio por punto medio del rango en `cheapestIndexes`). Si los modelos son de guías distintas, no marca ninguna y muestra un aviso.
+
+La guía usa el mismo patrón para su selección previa: `?comparar=a,b` en `RecommendedModels`.
 
 ## Ejemplo real: guía de notebook → "Comparar" → `/comparar-modelos`
 
@@ -69,9 +72,9 @@ En `/comparar-modelos` la selección **no se guarda en `useState`**: vive en el 
 | 3 | Se lee el slug y se busca la guía. | `pages/GuidePage.tsx` · `GuidePage` → `useParams()` + `findGuide('notebook')` |
 | 4 | `findGuide` devuelve la guía ya armada con sus modelos. | `data/guides.ts` · `GUIDES` (une `GUIDE_CARDS` + contenido + `GUIDE_MODELS.notebook`) |
 | 5 | Se muestra la sección "Modelos recomendados". | `pages/GuidePage.tsx` · `GuideContent` → `<RecommendedModels models={guide.models} />` |
-| 6 | Clic en "+ Comparar" en 2 o 3 modelos. La selección es estado local. | `features/guides/RecommendedModels.tsx` · `toggleCompare` → `compareIds` (`useState`) |
-| 7 | Aparece la barra flotante con los elegidos. | `features/models/CompareBar.tsx` · `CompareBar` |
-| 8 | Clic en "Comparar (2)": se arma la URL. | `data/models.ts` · `compareUrl(ids)` → `/comparar-modelos?ids=lenovo-ideapad-slim-3,apple-macbook-air-m4` |
+| 6 | Clic en "+ Comparar" en 2 o 3 modelos. La selección se guarda en la URL de la guía (`/guias/notebook?comparar=a,b`), con `replace` y `KEEP_SCROLL_STATE`. | `features/guides/RecommendedModels.tsx` · `toggleCompare` → `setCompareIds` (`useSearchParams`) |
+| 7 | Aparece la barra flotante con los elegidos (leídos de `?comparar=`). | `features/models/CompareBar.tsx` · `CompareBar` |
+| 8 | Clic en "Comparar (2)": se arma la URL. Si vuelves atrás, la guía recupera la selección desde su URL. | `data/models.ts` · `compareUrl(ids)` → `/comparar-modelos?ids=lenovo-ideapad-slim-3,apple-macbook-air-m4` |
 | 9 | El router carga el comparador. | `App.tsx` · `<Route path="/comparar-modelos">` → `ModelComparePage` (lazy) |
 | 10 | Se leen los ids de la URL y se buscan los modelos. | `pages/ModelComparePage.tsx` · `parseIds()` → `findModel()` sobre `MODELS` |
 | 11 | Se dibuja la tabla y la mejor celda de cada fila. | `features/models/CompareTable.tsx` · `buildGroups()` → `lib/specValue.ts` · `bestIndexes()`, `cheapestIndexes()` |

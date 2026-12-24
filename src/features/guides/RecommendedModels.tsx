@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { FallbackImage } from '../../components/ui/FallbackImage'
 import { MAX_COMPARE } from '../../data/models'
 import { CompareBar } from '../models/CompareBar'
 import { formatClp, formatDateEsCl } from '../../lib/formatClp'
+import { KEEP_SCROLL_STATE } from '../../lib/keepScroll'
 import { placeholderImage, type PlaceholderIcon } from '../../lib/placeholderImage'
 import {
   GUIDE_PROFILE_LABELS,
@@ -23,17 +24,36 @@ type RecommendedModelsProps = {
 const EASE = [0.22, 1, 0.36, 1] as const
 const TIERS = Object.keys(MODEL_TIER_LABELS) as ModelTier[]
 const PROFILES = Object.keys(GUIDE_PROFILE_LABELS) as GuideProfileId[]
+const COMPARE_PARAM = 'comparar'
 
 export function RecommendedModels({ models, pricesUpdatedAt, icon }: RecommendedModelsProps) {
   const reduceMotion = useReducedMotion()
   const [tier, setTier] = useState<ModelTier | null>(null)
   const [profile, setProfile] = useState<GuideProfileId | null>(null)
-  const [compareIds, setCompareIds] = useState<string[]>([])
-  const compareModels = compareIds.flatMap((id) => models.filter((model) => model.id === id))
+  // Selection lives in `?comparar=a,b` so it survives going to the comparator and back
+  const [searchParams, setSearchParams] = useSearchParams()
+  const rawIds = [...new Set((searchParams.get(COMPARE_PARAM) ?? '').split(','))]
+  const compareModels = rawIds.flatMap((id) => models.filter((model) => model.id === id)).slice(0, MAX_COMPARE)
+  const compareIds = compareModels.map((model) => model.id)
+
+  const setCompareIds = (next: string[]) =>
+    setSearchParams(
+      (current) => {
+        const params = new URLSearchParams(current)
+        if (next.length) params.set(COMPARE_PARAM, next.join(','))
+        else params.delete(COMPARE_PARAM)
+        return params
+      },
+      { replace: true, state: KEEP_SCROLL_STATE },
+    )
 
   const toggleCompare = (id: string) =>
-    setCompareIds((current) =>
-      current.includes(id) ? current.filter((other) => other !== id) : current.length < MAX_COMPARE ? [...current, id] : current,
+    setCompareIds(
+      compareIds.includes(id)
+        ? compareIds.filter((other) => other !== id)
+        : compareIds.length < MAX_COMPARE
+          ? [...compareIds, id]
+          : compareIds,
     )
   const fallback = placeholderImage(icon)
 
@@ -101,7 +121,7 @@ export function RecommendedModels({ models, pricesUpdatedAt, icon }: Recommended
 
       <CompareBar
         selected={compareModels}
-        onRemove={(id) => setCompareIds((current) => current.filter((other) => other !== id))}
+        onRemove={(id) => setCompareIds(compareIds.filter((other) => other !== id))}
         onClear={() => setCompareIds([])}
       />
     </div>

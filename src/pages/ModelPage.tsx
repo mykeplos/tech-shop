@@ -5,7 +5,7 @@ import { FallbackImage } from '../components/ui/FallbackImage'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionHeader } from '../components/ui/SectionHeader'
 import { TextLink } from '../components/ui/TextLink'
-import { compareUrl, findModel, type ModelEntry } from '../data/models'
+import { compareUrl, findModel, MAX_COMPARE, type ModelEntry } from '../data/models'
 import { SpecTable } from '../features/models/SpecTable'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { usePreloader } from '../hooks/usePreloader'
@@ -185,10 +185,10 @@ function ModelContent({ entry }: ModelContentProps) {
               ))}
               <li className="flex">
                 <Link
-                  to={compareUrl(guide.models.map((other) => other.id).slice(0, 3))}
+                  to={compareUrl([model.id, ...siblings.map((other) => other.id)].slice(0, MAX_COMPARE))}
                   className="flex min-h-11 items-center rounded-full border border-red/50 px-5 py-2 text-sm font-semibold text-red-soft transition-[border-color,color] duration-300 hover:border-red hover:text-bone"
                 >
-                  Comparar los {Math.min(guide.models.length, 3)}
+                  Comparar los {Math.min(guide.models.length, MAX_COMPARE)}
                 </Link>
               </li>
             </ul>

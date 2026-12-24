@@ -1,10 +1,10 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { FallbackImage } from '../components/ui/FallbackImage'
 import { PageHero } from '../components/ui/PageHero'
 import { SectionHeader } from '../components/ui/SectionHeader'
-import { findModel, MAX_COMPARE, type ModelEntry } from '../data/models'
+import { compareUrl, findModel, MAX_COMPARE, type ModelEntry } from '../data/models'
 import { ChooseSummary } from '../features/models/ChooseSummary'
 import { CompareTable } from '../features/models/CompareTable'
 import { ModelPicker } from '../features/models/ModelPicker'
@@ -38,9 +38,18 @@ export function ModelComparePage() {
     setSearchParams(next.length ? { ids: next.join(',') } : {}, { replace: true, state: KEEP_SCROLL_STATE })
   }
 
+  // Rewrite duplicated, unknown or extra ids so the URL matches what is shown
+  const rawIds = searchParams.get('ids')
+  const cleanIds = ids.join(',')
+  useEffect(() => {
+    if (rawIds !== null && rawIds !== cleanIds) {
+      setSearchParams(cleanIds ? { ids: cleanIds } : {}, { replace: true, state: KEEP_SCROLL_STATE })
+    }
+  }, [rawIds, cleanIds, setSearchParams])
+
   const copyLink = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href)
+      await navigator.clipboard.writeText(`${window.location.origin}${compareUrl(ids)}`)
       setCopied(true)
     } catch {
       setCopied(false)
