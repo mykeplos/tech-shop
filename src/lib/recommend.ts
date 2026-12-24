@@ -143,11 +143,11 @@ export function recommend(answers: RecommenderAnswers, models: ModelEntry[]): Re
   const fitting = evaluated.filter((item) => item.fitsUse && item.over === 0)
   const others = evaluated.filter((item) => !(item.fitsUse && item.over === 0))
 
-  const matches = score(fitting, answers, 'de los que calzan')
+  const matches = score(fitting, answers)
     .sort((a, b) => b.points - a.points || midpoint(a.entry.model) - midpoint(b.entry.model))
     .slice(0, MAX_RESULTS)
 
-  const alternatives = score(others, answers, 'de estas alternativas')
+  const alternatives = score(others, answers)
     .sort(
       (a, b) =>
         a.misses.length - b.misses.length ||
@@ -157,16 +157,20 @@ export function recommend(answers: RecommenderAnswers, models: ModelEntry[]): Re
     )
     .slice(0, MAX_RESULTS - matches.length)
 
-  return { matches: matches.map(toRecommendation), alternatives: alternatives.map(toRecommendation) }
+  return {
+    matches: withPriorityReasons(matches, answers.priority, 'de los que calzan'),
+    alternatives: withPriorityReasons(alternatives, answers.priority, 'de estas alternativas'),
+  }
 }
 
 type Scored = Recommendation & { points: number; over: number }
 
-function score(group: Evaluated[], answers: RecommenderAnswers, groupLabel: string): Scored[] {
+/** Points use every candidate of the group; comparative reasons are added later, among visible ones only */
+function score(group: Evaluated[], answers: RecommenderAnswers): Scored[] {
   const priority = priorityPoints(
     group.map((item) => item.entry.model),
     answers.priority,
-    groupLabel,
+    '',
   )
   const useLabel = GUIDE_PROFILE_LABELS[answers.use]
 
@@ -190,15 +194,21 @@ function score(group: Evaluated[], answers: RecommenderAnswers, groupLabel: stri
       else reasons.push(`Parte en ${formatClp(min)}, dentro de tu presupuesto`)
     }
 
-    const priorityReason = priority.reasons[index]
-    if (priorityReason) reasons.push(priorityReason)
-
     return { entry, reasons, misses, points, over }
   })
 }
 
-function toRecommendation({ entry, reasons, misses }: Scored): Recommendation {
-  return { entry, reasons, misses }
+/** Adds the priority reason, worded only against the models shown in the same block */
+function withPriorityReasons(visible: Scored[], priority: Priority, groupLabel: string): Recommendation[] {
+  const { reasons } = priorityPoints(
+    visible.map(({ entry }) => entry.model),
+    priority,
+    groupLabel,
+  )
+  return visible.map(({ entry, reasons: base, misses }, index) => {
+    const extra = reasons[index]
+    return { entry, reasons: extra ? [...base, extra] : base, misses }
+  })
 }
 
 type PriorityScore = { points: number[]; reasons: (string | null)[] }

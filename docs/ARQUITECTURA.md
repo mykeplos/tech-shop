@@ -77,6 +77,7 @@ El CTA del hero ("Encuentra tu equipo") lleva aquí. Es un asistente que hace un
   - Rango completo dentro del presupuesto: +1.
   - Prioridad: de 0 a 2. Precio por punto medio, potencia por gama, batería y peso con `comparableMeasures` (`lib/specValue.ts`).
   - Si falta un dato, suma 0 y no se menciona.
+  - El puntaje usa todos los candidatos, pero los motivos comparativos ("el más liviano", "mayor capacidad"…) se redactan solo contra los modelos visibles del mismo bloque. Si ahí solo uno tiene el dato, se muestra neutro ("Batería: 53,8 Wh").
 - **Textos:** `features/recommender/questions.ts` arma cada pregunta con sus opciones. `QuestionStep` dibuja una pregunta y `RecommendationList` dibuja el resultado.
 - **Estado en la URL:** `RecommenderPage` deriva el paso actual de las respuestas.
   - Cada respuesta agrega una entrada al historial (sin `replace`), así que el botón atrás del navegador funciona. "← Atrás" quita la última respuesta.
